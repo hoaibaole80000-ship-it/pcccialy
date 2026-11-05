@@ -2940,7 +2940,24 @@ const cloud = {
 
   khoi() {
     const c = window.IALY_CLOUD;
-    if (!c || !c.url || !c.key) { this.trangThai('Chỉ lưu trong trình duyệt này'); return; }
+    if (!c || !c.url || !c.key) {
+      this.trangThai('Chỉ lưu trong trình duyệt này');
+      // Ban chia se khong noi dam may: may chua co du lieu thi nap ban ve chup san
+      // (data/ban_ve.json) de mo ra la thay du tuong, vach, binh tu ve...
+      if (!coKhoCu) {
+        fetch(duongDL('ban_ve.json'))
+          .then(r => (r.ok ? r.json() : null))
+          .then(d => {
+            if (!d || coThayDoi) return;
+            state.custom = d.custom || {};
+            state.edits = d.edits || {};
+            luuCucBo(); banDoiChua(false); rebuildMasses(); rebuildCustom(); buildExits();
+            this.trangThai('Đã nạp bản vẽ kèm theo — thay đổi chỉ lưu trong trình duyệt này');
+          })
+          .catch(() => { });
+      }
+      return;
+    }
     // Mỗi nhà máy một bản vẽ riêng trên đám mây.
     this.cfg = Object.assign({}, c, { doc: NM.doc });
     this.san = true;
@@ -4790,9 +4807,13 @@ function setMode(m) {
 }
 
 // Phai goi TRUOC buildScene(): neu khong, cac tuong/tu da xoa se hien lai sau khi tai lai trang.
+// Trinh duyet nay da tung luu ban ve chua (de biet co nap ban ve kem theo hay khong).
+// var KHONG gan gia tri: loadStore() duoc goi o dau tep, truoc dong nay.
+var coKhoCu;
 function loadStore() {
   try {
     const raw = localStorage.getItem(khoaKho('custom'));
+    coKhoCu = raw !== null || localStorage.getItem(khoaKho('edits')) !== null;
     if (raw) state.custom = JSON.parse(raw) || {};
     const raw2 = localStorage.getItem(khoaKho('edits'));
     if (raw2) state.edits = JSON.parse(raw2) || {};
