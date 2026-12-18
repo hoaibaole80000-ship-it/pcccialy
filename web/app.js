@@ -5210,7 +5210,7 @@ function showInfo(it) {
     ? `X ${viTriBinh(it)[0].toFixed(1)} m · Y ${viTriBinh(it)[1].toFixed(1)} m`
     : `X ${(viTriBinh(it)[0] * sM).toFixed(1)} m · Y ${(viTriBinh(it)[1] * sM).toFixed(1)} m`;
   veTheKiemTra('i:' + it.id, f.page, TEN_PT[lb] || t.label,
-    kyMaHieu(lb, f, it.ma || it.id, !!it.ma),
+    it.ky || kyMaHieu(lb, f, it.ma || it.id, !!it.ma),
     f.name + (it.room ? ' · ' + it.room : '') + ' — ' + pos);
 }
 
@@ -5257,7 +5257,7 @@ const VIET_TAT = { ABC8: 'BỘT', CO25: 'CO2', CO224: 'CO2', CO2: 'CO2', HONG: '
 // Ma khu viet tat, lay tu ten cao trinh khi ban ve khong ghi san.
 function maKhu(f) {
   const t = (f.name || '').toUpperCase();
-  if (t.includes('GIAN BIẾN ÁP')) return 'BA';
+  if (t.includes('GIAN BIẾN ÁP')) return 'GBA';          // ma khu chuan cua don vi (BỘT-▼327-GBA-005-PX1)
   if (t.includes('GIAN MÁY')) return 'GM';
   if (t.includes('NHÀ PK')) return 'PK';
   if (t.includes('CỬA NHẬN NƯỚC') || t.startsWith('CNN')) return 'CNN';
@@ -5525,7 +5525,7 @@ function dsPhuongTien(loc) {
     if (!f || editsOf(f.page).delItem.indexOf(it.id) >= 0) continue;
     const lb = loaiBinh(it), t = state.data.types[lb] || {};
     ra.push({ khoa: 'i:' + it.id, f, loai: lb, ten: TEN_PT[lb] || t.label || lb,
-              ky: kyMaHieu(lb, f, it.ma || it.id, !!it.ma), viTri: it.room || '' });
+              ky: it.ky || kyMaHieu(lb, f, it.ma || it.id, !!it.ma), viTri: it.room || '' });
   }
   for (const f of state.data.floors) {
     const dem = {};                                   // danh so giong ganMaSo()

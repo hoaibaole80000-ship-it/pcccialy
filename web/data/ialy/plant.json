@@ -1,1 +1,2718 @@
-{"project": "Nhà máy thuỷ điện Ialy — sơ đồ thoát nạn & phương tiện PCCC&CNCH", "source": "SD chi dan thoat nan va bo tri phuong tien PCCC&CNCH NMTD Ialy.pdf", "drawing": "Công ty Thuỷ điện Ialy — Tập đoàn Điện lực Việt Nam", "base_unit_spacing_pt": 220.0, "default_unit_spacing_m": 22.0, "types": {"ABC8": {"label": "Bình bột ABC chữa cháy xách tay", "color": "#e23b2e"}, "CO2": {"label": "Bình CO₂ chữa cháy xách tay", "color": "#2f74d0"}, "NUTBAO": {"label": "Nút ấn báo cháy", "color": "#e0a030"}}, "floors": [{"page": 0, "name": "EL. 309 — gian máy", "elevation": 309.0, "note": "", "image": "ialy00.png", "georef": "unit-axis", "scale": 1.0, "box": [-184.9, -408.8, 184.9, 408.8], "footprint": [-184.9, -408.8, 184.9, 408.8], "walls": [], "doors": [], "cabinets": []}, {"page": 1, "name": "EL. 303 — gian máy", "elevation": 303.0, "note": "", "image": "ialy01.png", "georef": "unit-axis", "scale": 1.0, "box": [-185.0, -407.1, 185.0, 407.1], "footprint": [-185.0, -407.1, 185.0, 407.1], "walls": [], "doors": [], "cabinets": []}, {"page": 2, "name": "EL. 299 — gian máy", "elevation": 299.0, "note": "", "image": "ialy02.png", "georef": "unit-axis", "scale": 1.0, "box": [-173.2, -375.0, 173.2, 375.0], "footprint": [-173.2, -375.0, 173.2, 375.0], "walls": [], "doors": [], "cabinets": []}, {"page": 3, "name": "EL. 295 — gian máy", "elevation": 295.0, "note": "", "image": "ialy03.png", "georef": "unit-axis", "scale": 1.0, "box": [-141.1, -392.9, 141.1, 392.9], "footprint": [-141.1, -392.9, 141.1, 392.9], "walls": [], "doors": [], "cabinets": []}, {"page": 4, "name": "EL. 292 — gian máy", "elevation": 292.0, "note": "", "image": "ialy04.png", "georef": "unit-axis", "scale": 1.0, "box": [-157.8, -363.5, 157.8, 363.5], "footprint": [-157.8, -363.5, 157.8, 363.5], "walls": [], "doors": [], "cabinets": []}, {"page": 5, "name": "EL. 288 — gian máy", "elevation": 288.0, "note": "", "image": "ialy05.png", "georef": "unit-axis", "scale": 1.0, "box": [-157.3, -378.0, 157.3, 378.0], "footprint": [-157.3, -378.0, 157.3, 378.0], "walls": [], "doors": [], "cabinets": []}, {"page": 6, "name": "EL. 284 — gian máy", "elevation": 284.0, "note": "", "image": "ialy06.png", "georef": "unit-axis", "scale": 1.0, "box": [-194.2, -259.3, 194.2, 259.3], "footprint": [-194.2, -259.3, 194.2, 259.3], "walls": [], "doors": [], "cabinets": []}, {"page": 7, "name": "EL. 277 — gian máy", "elevation": 277.0, "note": "", "image": "ialy07.png", "georef": "unit-axis", "scale": 1.0, "box": [-194.2, -293.9, 194.2, 293.9], "footprint": [-194.2, -293.9, 194.2, 293.9], "walls": [], "doors": [], "cabinets": []}, {"page": 8, "name": "EL. 521 — Cửa nhận nước MR", "elevation": 521.0, "note": "", "image": "ialy08.png", "georef": "unit-axis", "scale": 1.0, "box": [-176.4, -351.7, 176.4, 351.7], "footprint": [-176.4, -351.7, 176.4, 351.7], "walls": [], "doors": [], "cabinets": []}, {"page": 9, "name": "CNN IALY", "elevation": 96.0, "note": "", "image": "ialy09.png", "georef": "unit-axis", "scale": 1.0, "box": [-173.2, -310.4, 173.2, 310.4], "footprint": [-173.2, -310.4, 173.2, 310.4], "walls": [], "doors": [], "cabinets": []}, {"page": 10, "name": "EL. 332 — gian biến áp", "elevation": 332.0, "note": "", "image": "ialy10.png", "georef": "unit-axis", "scale": 1.0, "box": [-123.7, -413.2, 123.7, 413.2], "footprint": [-123.7, -413.2, 123.7, 413.2], "walls": [], "doors": [], "cabinets": []}, {"page": 11, "name": "EL. 327 — gian biến áp", "elevation": 327.0, "note": "", "image": "ialy11.png", "georef": "unit-axis", "scale": 1.0, "box": [-129.4, -409.2, 129.4, 409.2], "footprint": [-129.4, -409.2, 129.4, 409.2], "walls": [], "doors": [], "cabinets": []}, {"page": 12, "name": "EL. 323 — gian biến áp", "elevation": 323.0, "note": "", "image": "ialy12.png", "georef": "unit-axis", "scale": 1.0, "box": [-110.6, -409.7, 110.6, 409.7], "footprint": [-110.6, -409.7, 110.6, 409.7], "walls": [], "doors": [], "cabinets": []}, {"page": 13, "name": "TPP6KV", "elevation": 72.0, "note": "", "image": "ialy13.png", "georef": "unit-axis", "scale": 1.0, "box": [-159.9, -329.2, 159.9, 329.2], "footprint": [-159.9, -329.2, 159.9, 329.2], "walls": [], "doors": [], "cabinets": []}, {"page": 14, "name": "Hành lang", "elevation": 66.0, "note": "", "image": "ialy14.png", "georef": "unit-axis", "scale": 1.0, "box": [-197.0, -326.1, 197.0, 326.1], "footprint": [-197.0, -326.1, 197.0, 326.1], "walls": [], "doors": [], "cabinets": []}, {"page": 15, "name": "Nhà PK — tầng âm", "elevation": 236.0, "note": "", "image": "ialy15.png", "georef": "unit-axis", "scale": 1.0, "box": [-202.9, -313.9, 202.9, 313.9], "footprint": [-202.9, -313.9, 202.9, 313.9], "walls": [], "doors": [], "cabinets": []}, {"page": 16, "name": "Nhà PK — tầng 01", "elevation": 244.0, "note": "", "image": "ialy16.png", "georef": "unit-axis", "scale": 1.0, "box": [-202.9, -345.4, 202.9, 345.4], "footprint": [-202.9, -345.4, 202.9, 345.4], "walls": [], "doors": [], "cabinets": []}, {"page": 17, "name": "Nhà PK — tầng 02", "elevation": 248.0, "note": "", "image": "ialy17.png", "georef": "unit-axis", "scale": 1.0, "box": [-201.5, -344.9, 201.5, 344.9], "footprint": [-201.5, -344.9, 201.5, 344.9], "walls": [], "doors": [], "cabinets": []}, {"page": 18, "name": "Nhà PK — tầng 03", "elevation": 252.0, "note": "", "image": "ialy18.png", "georef": "unit-axis", "scale": 1.0, "box": [-201.1, -312.5, 201.1, 312.5], "footprint": [-201.1, -312.5, 201.1, 312.5], "walls": [], "doors": [], "cabinets": []}, {"page": 19, "name": "Nhà PK — tầng 04", "elevation": 256.0, "note": "", "image": "ialy19.png", "georef": "unit-axis", "scale": 1.0, "box": [-202.8, -331.0, 202.8, 331.0], "footprint": [-202.8, -331.0, 202.8, 331.0], "walls": [], "doors": [], "cabinets": []}, {"page": 20, "name": "Nhà PK — tầng 05", "elevation": 260.0, "note": "", "image": "ialy20.png", "georef": "unit-axis", "scale": 1.0, "box": [-199.7, -290.3, 199.7, 290.3], "footprint": [-199.7, -290.3, 199.7, 290.3], "walls": [], "doors": [], "cabinets": []}, {"page": 21, "name": "Nhà PK — tầng 06", "elevation": 264.0, "note": "", "image": "ialy21.png", "georef": "unit-axis", "scale": 1.0, "box": [-202.0, -279.9, 202.0, 279.9], "footprint": [-202.0, -279.9, 202.0, 279.9], "walls": [], "doors": [], "cabinets": []}, {"page": 22, "name": "Nhà PK — tầng 07", "elevation": 268.0, "note": "", "image": "ialy22.png", "georef": "unit-axis", "scale": 1.0, "box": [-201.5, -292.5, 201.5, 292.5], "footprint": [-201.5, -292.5, 201.5, 292.5], "walls": [], "doors": [], "cabinets": []}, {"page": 23, "name": "Nhà PK — tầng 08", "elevation": 272.0, "note": "", "image": "ialy23.png", "georef": "unit-axis", "scale": 1.0, "box": [-200.6, -301.7, 200.6, 301.7], "footprint": [-200.6, -301.7, 200.6, 301.7], "walls": [], "doors": [], "cabinets": []}, {"page": 24, "name": "Nhà PK — tầng 09", "elevation": 276.0, "note": "", "image": "ialy24.png", "georef": "unit-axis", "scale": 1.0, "box": [-202.0, -292.3, 202.0, 292.3], "footprint": [-202.0, -292.3, 202.0, 292.3], "walls": [], "doors": [], "cabinets": []}, {"page": 25, "name": "TRẠM LỌC NSH", "elevation": 0.0, "note": "", "image": "ialy25.png", "georef": "unit-axis", "scale": 1.0, "box": [-166.9, -364.8, 166.9, 364.8], "footprint": [-166.9, -364.8, 166.9, 364.8], "walls": [], "doors": [], "cabinets": []}, {"page": 26, "name": "THB6", "elevation": -6.0, "note": "", "image": "ialy26.png", "georef": "unit-axis", "scale": 1.0, "box": [-158.1, -373.2, 158.1, 373.2], "footprint": [-158.1, -373.2, 158.1, 373.2], "walls": [], "doors": [], "cabinets": []}, {"page": 27, "name": "TRẠM DIESEL", "elevation": -12.0, "note": "", "image": "ialy27.png", "georef": "unit-axis", "scale": 1.0, "box": [-143.5, -290.6, 143.5, 290.6], "footprint": [-143.5, -290.6, 143.5, 290.6], "walls": [], "doors": [], "cabinets": []}, {"page": 28, "name": "TRẠM KHỬ KHÍ", "elevation": -18.0, "note": "", "image": "ialy28.png", "georef": "unit-axis", "scale": 1.0, "box": [-134.5, -299.6, 134.5, 299.6], "footprint": [-134.5, -299.6, 134.5, 299.6], "walls": [], "doors": [], "cabinets": []}, {"page": 29, "name": "THÔNG GIÓ ĐẨY", "elevation": -24.0, "note": "", "image": "ialy29.png", "georef": "unit-axis", "scale": 1.0, "box": [-169.7, -383.1, 169.7, 383.1], "footprint": [-169.7, -383.1, 169.7, 383.1], "walls": [], "doors": [], "cabinets": []}, {"page": 30, "name": "THÔNG GIÓ HÚT", "elevation": -30.0, "note": "", "image": "ialy30.png", "georef": "unit-axis", "scale": 1.0, "box": [-151.0, -356.2, 151.0, 356.2], "footprint": [-151.0, -356.2, 151.0, 356.2], "walls": [], "doors": [], "cabinets": []}, {"page": 31, "name": "THB8", "elevation": -36.0, "note": "", "image": "ialy31.png", "georef": "unit-axis", "scale": 1.0, "box": [-150.7, -355.5, 150.7, 355.5], "footprint": [-150.7, -355.5, 150.7, 355.5], "walls": [], "doors": [], "cabinets": []}], "items": [{"id": "IA-EL309G-001", "floor": 0, "type": "CO2", "bx": 41.75, "by": 371.64, "room": null, "ma": "CO2-66"}, {"id": "IA-EL309G-002", "floor": 0, "type": "CO2", "bx": 4.43, "by": -346.2, "room": null, "ma": "CO2-63"}, {"id": "IA-EL309G-003", "floor": 0, "type": "CO2", "bx": -111.01, "by": -241.32, "room": null, "ma": "CO2-62"}, {"id": "IA-EL309G-004", "floor": 0, "type": "CO2", "bx": -111.01, "by": -232.56, "room": null, "ma": "CO2-61"}, {"id": "IA-EL309G-005", "floor": 0, "type": "CO2", "bx": -117.97, "by": 323.64, "room": null}, {"id": "IA-EL309G-006", "floor": 0, "type": "CO2", "bx": 21.35, "by": 290.52, "room": null, "ma": "CO2-65"}, {"id": "IA-EL309G-007", "floor": 0, "type": "CO2", "bx": 89.99, "by": 290.52, "room": null, "ma": "CO2-67"}, {"id": "IA-EL309G-008", "floor": 0, "type": "CO2", "bx": 99.11, "by": 290.52, "room": null, "ma": "CO2-68"}, {"id": "IA-EL309G-009", "floor": 0, "type": "CO2", "bx": 4.43, "by": -121.62, "room": null, "ma": "CO2-58"}, {"id": "IA-EL309G-010", "floor": 0, "type": "CO2", "bx": 4.43, "by": 106.98, "room": null, "ma": "CO2-55"}, {"id": "IA-EL309G-011", "floor": 0, "type": "CO2", "bx": -110.35, "by": -7.32, "room": null}, {"id": "IA-EL309G-012", "floor": 0, "type": "CO2", "bx": -110.35, "by": 1.38, "room": null, "ma": "CO2-64"}, {"id": "IA-EL309G-013", "floor": 0, "type": "NUTBAO", "bx": -138.13, "by": 118.14, "room": null}, {"id": "IA-EL309G-014", "floor": 0, "type": "NUTBAO", "bx": -12.43, "by": -389.88, "room": null}, {"id": "IA-EL309G-015", "floor": 0, "type": "NUTBAO", "bx": -110.35, "by": 308.04, "room": null}, {"id": "IA-EL309G-016", "floor": 0, "type": "NUTBAO", "bx": 13.19, "by": 313.56, "room": null}, {"id": "IA-EL309G-017", "floor": 0, "type": "NUTBAO", "bx": 52.85, "by": 313.44, "room": null}, {"id": "IA-EL303G-018", "floor": 1, "type": "ABC8", "bx": -57.85, "by": -203.46, "room": null, "ma": "B10"}, {"id": "IA-EL303G-019", "floor": 1, "type": "ABC8", "bx": -57.85, "by": -63.54, "room": null, "ma": "B11"}, {"id": "IA-EL303G-020", "floor": 1, "type": "ABC8", "bx": -57.85, "by": 228.66, "room": null, "ma": "B09"}, {"id": "IA-EL303G-021", "floor": 1, "type": "CO2", "bx": 77.27, "by": 136.38, "room": null, "ma": "CO2-33"}, {"id": "IA-EL303G-022", "floor": 1, "type": "CO2", "bx": 77.27, "by": -286.74, "room": null, "ma": "CO2-77"}, {"id": "IA-EL303G-023", "floor": 1, "type": "CO2", "bx": 77.27, "by": -296.46, "room": null, "ma": "CO2-46"}, {"id": "IA-EL303G-024", "floor": 1, "type": "CO2", "bx": -58.33, "by": 218.22, "room": null, "ma": "CO2-25"}, {"id": "IA-EL303G-025", "floor": 1, "type": "CO2", "bx": -172.57, "by": -98.58, "room": null}, {"id": "IA-EL303G-026", "floor": 1, "type": "CO2", "bx": 77.27, "by": -154.14, "room": null, "ma": "CO2-42"}, {"id": "IA-EL303G-027", "floor": 1, "type": "CO2", "bx": 77.27, "by": -13.5, "room": null, "ma": "CO2-38"}, {"id": "IA-EL303G-028", "floor": 1, "type": "CO2", "bx": -58.33, "by": 69.9, "room": null, "ma": "CO2-34"}, {"id": "IA-EL303G-029", "floor": 1, "type": "CO2", "bx": -58.33, "by": -213.9, "room": null, "ma": "CO2-45"}, {"id": "IA-EL303G-030", "floor": 1, "type": "CO2", "bx": -172.57, "by": -346.14, "room": null, "ma": "CO2-53"}, {"id": "IA-EL303G-031", "floor": 1, "type": "CO2", "bx": -172.57, "by": -240.66, "room": null, "ma": "CO2-52"}, {"id": "IA-EL303G-032", "floor": 1, "type": "CO2", "bx": -23.89, "by": -328.14, "room": null, "ma": "CO2-48"}, {"id": "IA-EL303G-033", "floor": 1, "type": "CO2", "bx": 77.27, "by": -144.48, "room": null, "ma": "CO2-43"}, {"id": "IA-EL303G-034", "floor": 1, "type": "CO2", "bx": 77.27, "by": -3.84, "room": null, "ma": "CO2-39"}, {"id": "IA-EL303G-035", "floor": 1, "type": "CO2", "bx": 77.27, "by": 126.72, "room": null, "ma": "CO2-37"}, {"id": "IA-EL303G-036", "floor": 1, "type": "CO2", "bx": -172.57, "by": 37.2, "room": null}, {"id": "IA-EL303G-037", "floor": 1, "type": "CO2", "bx": -58.33, "by": -73.92, "room": null, "ma": "CO2-41"}, {"id": "IA-EL303G-038", "floor": 1, "type": "CO2", "bx": -23.83, "by": -44.22, "room": null, "ma": "CO2-40"}, {"id": "IA-EL303G-039", "floor": 1, "type": "CO2", "bx": -23.83, "by": -184.14, "room": null, "ma": "CO2-44"}, {"id": "IA-EL303G-040", "floor": 1, "type": "CO2", "bx": -23.83, "by": 97.2, "room": null, "ma": "CO2-36"}, {"id": "IA-EL303G-041", "floor": 1, "type": "CO2", "bx": -154.75, "by": 253.8, "room": null, "ma": "CO2-49"}, {"id": "IA-EL303G-042", "floor": 1, "type": "NUTBAO", "bx": -39.79, "by": -377.04, "room": null}, {"id": "IA-EL303G-043", "floor": 1, "type": "NUTBAO", "bx": -28.75, "by": 288.36, "room": null}, {"id": "IA-EL303G-044", "floor": 1, "type": "NUTBAO", "bx": -129.49, "by": 254.82, "room": null}, {"id": "IA-EL299G-045", "floor": 2, "type": "ABC8", "bx": -77.78, "by": -130.8, "room": null, "ma": "B06"}, {"id": "IA-EL299G-046", "floor": 2, "type": "ABC8", "bx": -77.78, "by": 20.16, "room": null, "ma": "B03"}, {"id": "IA-EL299G-047", "floor": 2, "type": "ABC8", "bx": -77.42, "by": 171.24, "room": null, "ma": "B05"}, {"id": "IA-EL299G-048", "floor": 2, "type": "CO2", "bx": 23.8, "by": 190.86, "room": null, "ma": "CO2-23"}, {"id": "IA-EL299G-049", "floor": 2, "type": "CO2", "bx": -154.16, "by": -9.3, "room": null, "ma": "CO2-26"}, {"id": "IA-EL299G-050", "floor": 2, "type": "CO2", "bx": 23.8, "by": -248.7, "room": null, "ma": "CO2-30"}, {"id": "IA-EL299G-051", "floor": 2, "type": "CO2", "bx": -154.16, "by": -311.88, "room": null, "ma": "CO2-31"}, {"id": "IA-EL299G-052", "floor": 2, "type": "CO2", "bx": -109.4, "by": 306.36, "room": null, "ma": "CO2-21"}, {"id": "IA-EL299G-053", "floor": 2, "type": "CO2", "bx": 23.8, "by": -97.8, "room": null, "ma": "CO2-28"}, {"id": "IA-EL299G-054", "floor": 2, "type": "CO2", "bx": -78.26, "by": -142.02, "room": null, "ma": "CO2-29"}, {"id": "IA-EL299G-055", "floor": 2, "type": "CO2", "bx": -19.82, "by": 8.34, "room": null, "ma": "CO2-25"}, {"id": "IA-EL299G-056", "floor": 2, "type": "CO2", "bx": -77.9, "by": 160.02, "room": null, "ma": "CO2-24"}, {"id": "IA-EL299G-057", "floor": 2, "type": "CO2", "bx": -78.26, "by": 9.0, "room": null, "ma": "CO2-20"}, {"id": "IA-EL299G-058", "floor": 2, "type": "CO2", "bx": -19.82, "by": 18.72, "room": null, "ma": "CO2-06"}, {"id": "IA-EL295G-059", "floor": 3, "type": "CO2", "bx": 38.58, "by": 70.98, "room": null, "ma": "CO2-27"}, {"id": "IA-EL295G-060", "floor": 3, "type": "CO2", "bx": 38.58, "by": 361.98, "room": null, "ma": "CO2-32"}, {"id": "IA-EL295G-061", "floor": 3, "type": "CO2", "bx": -32.64, "by": -247.14, "room": null, "ma": "CO2-17"}, {"id": "IA-EL295G-062", "floor": 3, "type": "CO2", "bx": -40.92, "by": -284.22, "room": null, "ma": "CO2-18"}, {"id": "IA-EL295G-063", "floor": 3, "type": "CO2", "bx": -40.92, "by": -273.78, "room": null, "ma": "CO2-19"}, {"id": "IA-EL295G-064", "floor": 3, "type": "CO2", "bx": -0.6, "by": -235.38, "room": null, "ma": "CO2-16"}, {"id": "IA-EL292G-065", "floor": 4, "type": "ABC8", "bx": 25.68, "by": 12.78, "room": null, "ma": "B-01"}, {"id": "IA-EL292G-066", "floor": 4, "type": "CO2", "bx": 15.9, "by": -328.44, "room": null, "ma": "CO2-12"}, {"id": "IA-EL292G-067", "floor": 4, "type": "CO2", "bx": 25.32, "by": 1.68, "room": null, "ma": "CO2-11"}, {"id": "IA-EL292G-068", "floor": 4, "type": "CO2", "bx": 50.88, "by": -27.48, "room": null, "ma": "CO2-13"}, {"id": "IA-EL292G-069", "floor": 4, "type": "CO2", "bx": 34.56, "by": 319.08, "room": null, "ma": "CO2-14"}, {"id": "IA-EL288G-070", "floor": 5, "type": "CO2", "bx": 42.08, "by": -69.23, "room": null, "ma": "CO2-09"}, {"id": "IA-EL288G-071", "floor": 5, "type": "CO2", "bx": -98.56, "by": 178.81, "room": null, "ma": "CO2-07"}, {"id": "IA-EL288G-072", "floor": 5, "type": "CO2", "bx": -63.88, "by": 291.61, "room": null, "ma": "CO2-08"}, {"id": "IA-EL288G-073", "floor": 5, "type": "CO2", "bx": 42.08, "by": -58.79, "room": null, "ma": "CO2-06"}, {"id": "IA-EL288G-074", "floor": 5, "type": "CO2", "bx": -53.32, "by": 291.67, "room": null}, {"id": "IA-EL288G-075", "floor": 5, "type": "NUTBAO", "bx": -68.74, "by": 202.33, "room": null}, {"id": "IA-EL288G-076", "floor": 5, "type": "NUTBAO", "bx": 42.14, "by": -359.99, "room": null}, {"id": "IA-EL284G-077", "floor": 6, "type": "CO2", "bx": 29.21, "by": -78.24, "room": null, "ma": "CO2-04"}, {"id": "IA-EL284G-078", "floor": 6, "type": "CO2", "bx": -19.33, "by": -218.58, "room": null, "ma": "CO2-05"}, {"id": "IA-EL277G-079", "floor": 7, "type": "CO2", "bx": -97.39, "by": -256.02, "room": null, "ma": "CO2-02"}, {"id": "IA-EL277G-080", "floor": 7, "type": "CO2", "bx": -106.99, "by": -256.02, "room": null, "ma": "CO2-01"}, {"id": "IA-EL277G-081", "floor": 7, "type": "CO2", "bx": -136.57, "by": -217.38, "room": null, "ma": "CO2-03"}, {"id": "IA-CNNIAL-082", "floor": 8, "type": "ABC8", "bx": 69.36, "by": -145.86, "room": null}, {"id": "IA-CNNIAL-083", "floor": 8, "type": "ABC8", "bx": 68.88, "by": -154.92, "room": null}, {"id": "IA-CNNIAL-084", "floor": 8, "type": "ABC8", "bx": 69.9, "by": -136.74, "room": null}, {"id": "IA-CNNIAL-085", "floor": 8, "type": "CO2", "bx": 25.62, "by": -131.34, "room": null}, {"id": "IA-CNNIAL-086", "floor": 8, "type": "CO2", "bx": 35.58, "by": -131.82, "room": null}, {"id": "IA-CNNIAL-087", "floor": 8, "type": "NUTBAO", "bx": 31.02, "by": -130.92, "room": null}, {"id": "IA-CNNIAL-088", "floor": 8, "type": "NUTBAO", "bx": 38.28, "by": -120.66, "room": null}, {"id": "IA-CNNIAL-089", "floor": 9, "type": "CO2", "bx": -63.79, "by": 4.2, "room": null, "ma": "CO2-02"}, {"id": "IA-CNNIAL-090", "floor": 9, "type": "CO2", "bx": -63.31, "by": 13.08, "room": null, "ma": "CO2-03"}, {"id": "IA-CNNIAL-091", "floor": 9, "type": "CO2", "bx": 56.75, "by": -87.18, "room": null}, {"id": "IA-CNNIAL-092", "floor": 9, "type": "CO2", "bx": 57.11, "by": -80.1, "room": null, "ma": "CO2-29"}, {"id": "IA-CNNIAL-093", "floor": 9, "type": "NUTBAO", "bx": -92.71, "by": -82.44, "room": null}, {"id": "IA-EL332G-094", "floor": 10, "type": "ABC8", "bx": -59.4, "by": 364.92, "room": null, "ma": "THB5-FM200-B02"}, {"id": "IA-EL332G-095", "floor": 10, "type": "ABC8", "bx": -42.48, "by": 285.12, "room": null, "ma": "B03"}, {"id": "IA-EL332G-096", "floor": 10, "type": "ABC8", "bx": -91.8, "by": 360.66, "room": null, "ma": "THB5-FM200-B01"}, {"id": "IA-EL332G-097", "floor": 10, "type": "ABC8", "bx": -25.74, "by": 285.12, "room": null, "ma": "B02"}, {"id": "IA-EL332G-098", "floor": 10, "type": "ABC8", "bx": -51.78, "by": 79.62, "room": null, "ma": "B04"}, {"id": "IA-EL332G-099", "floor": 10, "type": "CO2", "bx": -98.28, "by": 384.18, "room": null, "ma": "CO2-24"}, {"id": "IA-EL332G-100", "floor": 10, "type": "CO2", "bx": -28.08, "by": -249.06, "room": null, "ma": "CO2-19"}, {"id": "IA-EL332G-101", "floor": 10, "type": "CO2", "bx": -46.2, "by": -344.88, "room": null, "ma": "CO2-25"}, {"id": "IA-EL332G-102", "floor": 10, "type": "CO2", "bx": 49.8, "by": -221.04, "room": null, "ma": "CO2-05"}, {"id": "IA-EL332G-103", "floor": 10, "type": "CO2", "bx": -71.52, "by": -309.96, "room": null, "ma": "CO2-22"}, {"id": "IA-EL332G-104", "floor": 10, "type": "CO2", "bx": -28.08, "by": -240.36, "room": null, "ma": "CO2-23"}, {"id": "IA-EL332G-105", "floor": 10, "type": "CO2", "bx": -51.78, "by": 70.8, "room": null, "ma": "CO2-18"}, {"id": "IA-EL332G-106", "floor": 10, "type": "CO2", "bx": -51.78, "by": -84.84, "room": null, "ma": "CO2-17"}, {"id": "IA-EL332G-107", "floor": 10, "type": "CO2", "bx": -51.78, "by": -275.52, "room": null, "ma": "CO2-20"}, {"id": "IA-EL332G-108", "floor": 10, "type": "CO2", "bx": -51.78, "by": -266.88, "room": null, "ma": "CO2-21"}, {"id": "IA-EL332G-109", "floor": 10, "type": "CO2", "bx": -51.78, "by": -93.48, "room": null, "ma": "CO2-16"}, {"id": "IA-EL332G-110", "floor": 10, "type": "NUTBAO", "bx": -37.62, "by": 353.7, "room": null}, {"id": "IA-EL332G-111", "floor": 10, "type": "NUTBAO", "bx": -41.04, "by": -228.78, "room": null}, {"id": "IA-EL332G-112", "floor": 10, "type": "NUTBAO", "bx": 40.86, "by": -217.8, "room": null}, {"id": "IA-EL327G-113", "floor": 11, "type": "ABC8", "bx": -57.78, "by": -234.84, "room": null, "ma": "B09"}, {"id": "IA-EL327G-114", "floor": 11, "type": "ABC8", "bx": -96.9, "by": 265.68, "room": null, "ma": "B08"}, {"id": "IA-EL327G-115", "floor": 11, "type": "ABC8", "bx": -57.18, "by": -193.56, "room": null, "ma": "B05"}, {"id": "IA-EL327G-116", "floor": 11, "type": "ABC8", "bx": -57.18, "by": -108.72, "room": null, "ma": "DC-FM200-B01"}, {"id": "IA-EL327G-117", "floor": 11, "type": "ABC8", "bx": -57.18, "by": -7.44, "room": null, "ma": "B07"}, {"id": "IA-EL327G-118", "floor": 11, "type": "CO2", "bx": -98.58, "by": -346.14, "room": null, "ma": "CO2-06"}, {"id": "IA-EL327G-119", "floor": 11, "type": "CO2", "bx": -98.58, "by": -354.72, "room": null, "ma": "CO2-07"}, {"id": "IA-EL327G-120", "floor": 11, "type": "CO2", "bx": -57.36, "by": -16.14, "room": null, "ma": "CO2-12"}, {"id": "IA-EL327G-121", "floor": 11, "type": "CO2", "bx": -57.36, "by": -202.26, "room": null, "ma": "CO2-08"}, {"id": "IA-EL327G-122", "floor": 11, "type": "CO2", "bx": -57.36, "by": -117.42, "room": null, "ma": "CO2-10"}, {"id": "IA-EL327G-123", "floor": 11, "type": "CO2", "bx": -97.08, "by": 257.04, "room": null, "ma": "CO2-13"}, {"id": "IA-EL327G-124", "floor": 11, "type": "CO2", "bx": -57.96, "by": -243.48, "room": null}, {"id": "IA-EL327G-125", "floor": 11, "type": "NUTBAO", "bx": -56.82, "by": -34.08, "room": null}, {"id": "IA-EL327G-126", "floor": 11, "type": "NUTBAO", "bx": -84.3, "by": -275.34, "room": null}, {"id": "IA-EL327G-127", "floor": 11, "type": "NUTBAO", "bx": -109.32, "by": 358.02, "room": null}, {"id": "IA-EL323G-128", "floor": 12, "type": "CO2", "bx": 1.62, "by": -273.96, "room": null, "ma": "CO2-01"}, {"id": "IA-EL323G-129", "floor": 12, "type": "CO2", "bx": 1.62, "by": -254.22, "room": null, "ma": "CO2-02"}, {"id": "IA-EL323G-130", "floor": 12, "type": "CO2", "bx": -36.42, "by": 325.44, "room": null, "ma": "CO2-03"}, {"id": "IA-EL323G-131", "floor": 12, "type": "CO2", "bx": -36.42, "by": 347.34, "room": null, "ma": "CO2-04"}, {"id": "IA-EL323G-132", "floor": 12, "type": "NUTBAO", "bx": 26.64, "by": -362.88, "room": null}, {"id": "IA-TPP6KV-133", "floor": 13, "type": "CO2", "bx": 83.16, "by": -51.72, "room": null}, {"id": "IA-TPP6KV-134", "floor": 13, "type": "CO2", "bx": 83.16, "by": -36.84, "room": null}, {"id": "IA-TPP6KV-135", "floor": 13, "type": "CO2", "bx": 38.52, "by": 97.8, "room": null, "ma": "CO2-28"}, {"id": "IA-TPP6KV-136", "floor": 13, "type": "CO2", "bx": 38.52, "by": 112.68, "room": null, "ma": "CO2-29"}, {"id": "IA-TPP6KV-137", "floor": 13, "type": "NUTBAO", "bx": -63.9, "by": 136.44, "room": null}, {"id": "IA-HNHLAN-138", "floor": 14, "type": "CO2", "bx": 61.74, "by": -233.52, "room": null}, {"id": "IA-HNHLAN-139", "floor": 14, "type": "CO2", "bx": -27.06, "by": 177.06, "room": null}, {"id": "IA-HNHLAN-140", "floor": 14, "type": "CO2", "bx": -35.7, "by": 177.06, "room": null, "ma": "CO2-34"}, {"id": "IA-NHPKTN-141", "floor": 15, "type": "CO2", "bx": -72.63, "by": 205.26, "room": null}, {"id": "IA-NHPKTN-142", "floor": 15, "type": "NUTBAO", "bx": -18.33, "by": -59.22, "room": null}, {"id": "IA-NHPKTN-143", "floor": 15, "type": "NUTBAO", "bx": -52.95, "by": 185.58, "room": null}, {"id": "IA-NHPKTN-144", "floor": 16, "type": "CO2", "bx": -62.08, "by": 232.2, "room": null}, {"id": "IA-NHPKTN-145", "floor": 16, "type": "NUTBAO", "bx": -47.56, "by": 216.24, "room": null}, {"id": "IA-NHPKTN-146", "floor": 17, "type": "CO2", "bx": -61.78, "by": 221.82, "room": null}, {"id": "IA-NHPKTN-147", "floor": 17, "type": "NUTBAO", "bx": -48.76, "by": 210.96, "room": null}, {"id": "IA-NHPKTN-148", "floor": 17, "type": "NUTBAO", "bx": 51.08, "by": 111.48, "room": null}, {"id": "IA-NHPKTN-149", "floor": 18, "type": "CO2", "bx": -69.58, "by": 189.84, "room": null}, {"id": "IA-NHPKTN-150", "floor": 18, "type": "CO2", "bx": 32.78, "by": 38.7, "room": null}, {"id": "IA-NHPKTN-151", "floor": 18, "type": "NUTBAO", "bx": -54.64, "by": 179.64, "room": null}, {"id": "IA-NHPKTN-152", "floor": 18, "type": "NUTBAO", "bx": 113.66, "by": 52.44, "room": null}, {"id": "IA-NHPKTN-153", "floor": 19, "type": "CO2", "bx": -55.84, "by": 204.0, "room": null}, {"id": "IA-NHPKTN-154", "floor": 19, "type": "CO2", "bx": 43.16, "by": 55.44, "room": null}, {"id": "IA-NHPKTN-155", "floor": 19, "type": "CO2", "bx": -61.24, "by": 213.36, "room": null}, {"id": "IA-NHPKTN-156", "floor": 19, "type": "NUTBAO", "bx": -46.48, "by": 195.0, "room": null}, {"id": "IA-NHPKTN-157", "floor": 19, "type": "NUTBAO", "bx": 124.46, "by": 69.0, "room": null}, {"id": "IA-NHPKTN-158", "floor": 20, "type": "CO2", "bx": 21.5, "by": 47.16, "room": null}, {"id": "IA-NHPKTN-159", "floor": 20, "type": "CO2", "bx": 29.66, "by": 56.1, "room": null}, {"id": "IA-NHPKTN-160", "floor": 20, "type": "CO2", "bx": 26.36, "by": 16.56, "room": null}, {"id": "IA-NHPKTN-161", "floor": 20, "type": "NUTBAO", "bx": -99.16, "by": 148.98, "room": null}, {"id": "IA-NHPKTN-162", "floor": 20, "type": "NUTBAO", "bx": 108.14, "by": 29.7, "room": null}, {"id": "IA-NHPKTN-163", "floor": 21, "type": "CO2", "bx": 21.02, "by": -9.42, "room": null}, {"id": "IA-NHPKTN-164", "floor": 21, "type": "CO2", "bx": -88.66, "by": 157.62, "room": null}, {"id": "IA-NHPKTN-165", "floor": 21, "type": "CO2", "bx": -83.26, "by": 148.38, "room": null}, {"id": "IA-NHPKTN-166", "floor": 21, "type": "NUTBAO", "bx": -71.68, "by": 139.86, "room": null}, {"id": "IA-NHPKTN-167", "floor": 21, "type": "NUTBAO", "bx": 105.56, "by": 5.22, "room": null}, {"id": "IA-NHPKTN-168", "floor": 22, "type": "CO2", "bx": -65.98, "by": 167.46, "room": null}, {"id": "IA-NHPKTN-169", "floor": 22, "type": "CO2", "bx": 33.44, "by": 18.06, "room": null}, {"id": "IA-NHPKTN-170", "floor": 22, "type": "CO2", "bx": -71.32, "by": 176.82, "room": null}, {"id": "IA-NHPKTN-171", "floor": 22, "type": "NUTBAO", "bx": -54.46, "by": 159.3, "room": null}, {"id": "IA-NHPKTN-172", "floor": 22, "type": "NUTBAO", "bx": 114.14, "by": 31.98, "room": null}, {"id": "IA-NHPKTN-173", "floor": 23, "type": "CO2", "bx": 32.54, "by": 28.2, "room": null}, {"id": "IA-NHPKTN-174", "floor": 23, "type": "CO2", "bx": -65.98, "by": 176.34, "room": null}, {"id": "IA-NHPKTN-175", "floor": 23, "type": "CO2", "bx": -71.32, "by": 185.58, "room": null}, {"id": "IA-NHPKTN-176", "floor": 23, "type": "NUTBAO", "bx": -55.24, "by": 168.9, "room": null}, {"id": "IA-NHPKTN-177", "floor": 23, "type": "NUTBAO", "bx": 112.94, "by": 42.3, "room": null}, {"id": "IA-NHPKTN-178", "floor": 24, "type": "CO2", "bx": 54.14, "by": 96.96, "room": null}, {"id": "IA-NHPKTN-179", "floor": 24, "type": "CO2", "bx": 51.26, "by": 86.04, "room": null}, {"id": "IA-NHPKTN-180", "floor": 24, "type": "CO2", "bx": 33.2, "by": 16.68, "room": null}, {"id": "IA-NHPKTN-181", "floor": 24, "type": "CO2", "bx": -68.68, "by": 170.34, "room": null}, {"id": "IA-NHPKTN-182", "floor": 24, "type": "NUTBAO", "bx": -54.94, "by": 159.0, "room": null}, {"id": "IA-NHPKTN-183", "floor": 24, "type": "NUTBAO", "bx": 113.36, "by": 31.44, "room": null}, {"id": "IA-TRMLCN-184", "floor": 25, "type": "CO2", "bx": -68.22, "by": -132.3, "room": null}, {"id": "IA-TRMLCN-185", "floor": 25, "type": "NUTBAO", "bx": -83.16, "by": -260.22, "room": null}, {"id": "IA-TRMLCN-186", "floor": 25, "type": "NUTBAO", "bx": -139.74, "by": 151.86, "room": null}, {"id": "IA-THB6-187", "floor": 26, "type": "CO2", "bx": -139.92, "by": 299.04, "room": null}, {"id": "IA-THB6-188", "floor": 26, "type": "CO2", "bx": 55.56, "by": -258.24, "room": null}, {"id": "IA-THB6-189", "floor": 26, "type": "CO2", "bx": -133.92, "by": 213.06, "room": null, "ma": "CO2-09"}, {"id": "IA-THB6-190", "floor": 26, "type": "CO2", "bx": 55.56, "by": -273.06, "room": null, "ma": "CO2-08"}, {"id": "IA-THB6-191", "floor": 26, "type": "CO2", "bx": -139.92, "by": 313.86, "room": null}, {"id": "IA-THB6-192", "floor": 26, "type": "NUTBAO", "bx": 76.86, "by": -255.42, "room": null}, {"id": "IA-TRMDIE-193", "floor": 27, "type": "ABC8", "bx": 10.14, "by": -47.52, "room": null}, {"id": "IA-TRMDIE-194", "floor": 27, "type": "CO2", "bx": 44.4, "by": -194.52, "room": null, "ma": "CO2-24"}, {"id": "IA-TRMDIE-195", "floor": 27, "type": "CO2", "bx": 44.4, "by": -251.34, "room": null, "ma": "CO2-23"}, {"id": "IA-TRMDIE-196", "floor": 27, "type": "NUTBAO", "bx": 24.12, "by": -133.44, "room": null}, {"id": "IA-TRMDIE-197", "floor": 27, "type": "NUTBAO", "bx": 24.18, "by": 52.26, "room": null}, {"id": "IA-TRMKHK-198", "floor": 28, "type": "CO2", "bx": -105.84, "by": 69.6, "room": null, "ma": "CO2-23"}, {"id": "IA-TRMKHK-199", "floor": 28, "type": "CO2", "bx": -105.84, "by": -229.68, "room": null}, {"id": "IA-TRMKHK-200", "floor": 28, "type": "CO2", "bx": -9.06, "by": 64.56, "room": null}, {"id": "IA-TRMKHK-201", "floor": 28, "type": "NUTBAO", "bx": -97.68, "by": 140.52, "room": null}, {"id": "IA-TRMKHK-202", "floor": 28, "type": "NUTBAO", "bx": -46.14, "by": -257.16, "room": null}, {"id": "IA-THNGGI-203", "floor": 29, "type": "CO2", "bx": -32.76, "by": -140.1, "room": null}, {"id": "IA-THNGGI-204", "floor": 29, "type": "CO2", "bx": -32.76, "by": -17.82, "room": null}, {"id": "IA-THNGGI-205", "floor": 29, "type": "CO2", "bx": -32.76, "by": -4.5, "room": null}, {"id": "IA-THNGGI-206", "floor": 30, "type": "CO2", "bx": 48.48, "by": 145.38, "room": null, "ma": "CO2-16"}, {"id": "IA-THNGGI-207", "floor": 30, "type": "CO2", "bx": 45.36, "by": 159.9, "room": null, "ma": "CO2-17"}, {"id": "IA-THNGGI-208", "floor": 30, "type": "NUTBAO", "bx": -46.14, "by": 102.72, "room": null}, {"id": "IA-THB8-209", "floor": 31, "type": "CO2", "bx": 45.54, "by": 159.66, "room": null}, {"id": "IA-THB8-210", "floor": 31, "type": "CO2", "bx": 48.66, "by": 145.14, "room": null}, {"id": "IA-THB8-211", "floor": 31, "type": "CO2", "bx": 64.8, "by": -76.8, "room": null, "ma": "CO2-22"}, {"id": "IA-THB8-212", "floor": 31, "type": "NUTBAO", "bx": -44.76, "by": 91.08, "room": null}], "warnings": []}
+{
+ "project": "Nhà máy thuỷ điện Ialy — sơ đồ thoát nạn & phương tiện PCCC&CNCH",
+ "source": "SD chi dan thoat nan va bo tri phuong tien PCCC&CNCH NMTD Ialy.pdf",
+ "drawing": "Công ty Thuỷ điện Ialy — Tập đoàn Điện lực Việt Nam",
+ "base_unit_spacing_pt": 220.0,
+ "default_unit_spacing_m": 22.0,
+ "types": {
+  "ABC8": {
+   "label": "Bình bột ABC chữa cháy xách tay",
+   "color": "#e23b2e"
+  },
+  "CO2": {
+   "label": "Bình CO₂ chữa cháy xách tay",
+   "color": "#2f74d0"
+  },
+  "NUTBAO": {
+   "label": "Nút ấn báo cháy",
+   "color": "#e0a030"
+  },
+  "FM200": {
+   "label": "Bình khí FM-200",
+   "color": "#c2231b"
+  }
+ },
+ "floors": [
+  {
+   "page": 0,
+   "name": "EL. 309 — gian máy",
+   "elevation": 309.0,
+   "note": "",
+   "image": "ialy00.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -184.9,
+    -408.8,
+    184.9,
+    408.8
+   ],
+   "footprint": [
+    -184.9,
+    -408.8,
+    184.9,
+    408.8
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 1,
+   "name": "EL. 303 — gian máy",
+   "elevation": 303.0,
+   "note": "",
+   "image": "ialy01.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -185.0,
+    -407.1,
+    185.0,
+    407.1
+   ],
+   "footprint": [
+    -185.0,
+    -407.1,
+    185.0,
+    407.1
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 2,
+   "name": "EL. 299 — gian máy",
+   "elevation": 299.0,
+   "note": "",
+   "image": "ialy02.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -173.2,
+    -375.0,
+    173.2,
+    375.0
+   ],
+   "footprint": [
+    -173.2,
+    -375.0,
+    173.2,
+    375.0
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 3,
+   "name": "EL. 295 — gian máy",
+   "elevation": 295.0,
+   "note": "",
+   "image": "ialy03.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -141.1,
+    -392.9,
+    141.1,
+    392.9
+   ],
+   "footprint": [
+    -141.1,
+    -392.9,
+    141.1,
+    392.9
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 4,
+   "name": "EL. 292 — gian máy",
+   "elevation": 292.0,
+   "note": "",
+   "image": "ialy04.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -157.8,
+    -363.5,
+    157.8,
+    363.5
+   ],
+   "footprint": [
+    -157.8,
+    -363.5,
+    157.8,
+    363.5
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 5,
+   "name": "EL. 288 — gian máy",
+   "elevation": 288.0,
+   "note": "",
+   "image": "ialy05.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -157.3,
+    -378.0,
+    157.3,
+    378.0
+   ],
+   "footprint": [
+    -157.3,
+    -378.0,
+    157.3,
+    378.0
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 6,
+   "name": "EL. 284 — gian máy",
+   "elevation": 284.0,
+   "note": "",
+   "image": "ialy06.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -194.2,
+    -259.3,
+    194.2,
+    259.3
+   ],
+   "footprint": [
+    -194.2,
+    -259.3,
+    194.2,
+    259.3
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 7,
+   "name": "EL. 277 — gian máy",
+   "elevation": 277.0,
+   "note": "",
+   "image": "ialy07.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -194.2,
+    -293.9,
+    194.2,
+    293.9
+   ],
+   "footprint": [
+    -194.2,
+    -293.9,
+    194.2,
+    293.9
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 8,
+   "name": "EL. 521 — Cửa nhận nước MR",
+   "elevation": 521.0,
+   "note": "",
+   "image": "ialy08.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -176.4,
+    -351.7,
+    176.4,
+    351.7
+   ],
+   "footprint": [
+    -176.4,
+    -351.7,
+    176.4,
+    351.7
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 9,
+   "name": "CNN IALY",
+   "elevation": 96.0,
+   "note": "",
+   "image": "ialy09.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -173.2,
+    -310.4,
+    173.2,
+    310.4
+   ],
+   "footprint": [
+    -173.2,
+    -310.4,
+    173.2,
+    310.4
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 10,
+   "name": "EL. 332 — gian biến áp",
+   "elevation": 332.0,
+   "note": "",
+   "image": "ialy10.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -123.7,
+    -413.2,
+    123.7,
+    413.2
+   ],
+   "footprint": [
+    -123.7,
+    -413.2,
+    123.7,
+    413.2
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 11,
+   "name": "EL. 327 — gian biến áp",
+   "elevation": 327.0,
+   "note": "",
+   "image": "ialy11.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -129.4,
+    -409.2,
+    129.4,
+    409.2
+   ],
+   "footprint": [
+    -129.4,
+    -409.2,
+    129.4,
+    409.2
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 12,
+   "name": "EL. 323 — gian biến áp",
+   "elevation": 323.0,
+   "note": "",
+   "image": "ialy12.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -110.6,
+    -409.7,
+    110.6,
+    409.7
+   ],
+   "footprint": [
+    -110.6,
+    -409.7,
+    110.6,
+    409.7
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 13,
+   "name": "TPP6KV",
+   "elevation": 72.0,
+   "note": "",
+   "image": "ialy13.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -159.9,
+    -329.2,
+    159.9,
+    329.2
+   ],
+   "footprint": [
+    -159.9,
+    -329.2,
+    159.9,
+    329.2
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 14,
+   "name": "Hành lang",
+   "elevation": 66.0,
+   "note": "",
+   "image": "ialy14.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -197.0,
+    -326.1,
+    197.0,
+    326.1
+   ],
+   "footprint": [
+    -197.0,
+    -326.1,
+    197.0,
+    326.1
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 15,
+   "name": "Nhà PK — tầng âm",
+   "elevation": 236.0,
+   "note": "",
+   "image": "ialy15.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -202.9,
+    -313.9,
+    202.9,
+    313.9
+   ],
+   "footprint": [
+    -202.9,
+    -313.9,
+    202.9,
+    313.9
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 16,
+   "name": "Nhà PK — tầng 01",
+   "elevation": 244.0,
+   "note": "",
+   "image": "ialy16.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -202.9,
+    -345.4,
+    202.9,
+    345.4
+   ],
+   "footprint": [
+    -202.9,
+    -345.4,
+    202.9,
+    345.4
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 17,
+   "name": "Nhà PK — tầng 02",
+   "elevation": 248.0,
+   "note": "",
+   "image": "ialy17.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -201.5,
+    -344.9,
+    201.5,
+    344.9
+   ],
+   "footprint": [
+    -201.5,
+    -344.9,
+    201.5,
+    344.9
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 18,
+   "name": "Nhà PK — tầng 03",
+   "elevation": 252.0,
+   "note": "",
+   "image": "ialy18.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -201.1,
+    -312.5,
+    201.1,
+    312.5
+   ],
+   "footprint": [
+    -201.1,
+    -312.5,
+    201.1,
+    312.5
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 19,
+   "name": "Nhà PK — tầng 04",
+   "elevation": 256.0,
+   "note": "",
+   "image": "ialy19.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -202.8,
+    -331.0,
+    202.8,
+    331.0
+   ],
+   "footprint": [
+    -202.8,
+    -331.0,
+    202.8,
+    331.0
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 20,
+   "name": "Nhà PK — tầng 05",
+   "elevation": 260.0,
+   "note": "",
+   "image": "ialy20.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -199.7,
+    -290.3,
+    199.7,
+    290.3
+   ],
+   "footprint": [
+    -199.7,
+    -290.3,
+    199.7,
+    290.3
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 21,
+   "name": "Nhà PK — tầng 06",
+   "elevation": 264.0,
+   "note": "",
+   "image": "ialy21.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -202.0,
+    -279.9,
+    202.0,
+    279.9
+   ],
+   "footprint": [
+    -202.0,
+    -279.9,
+    202.0,
+    279.9
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 22,
+   "name": "Nhà PK — tầng 07",
+   "elevation": 268.0,
+   "note": "",
+   "image": "ialy22.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -201.5,
+    -292.5,
+    201.5,
+    292.5
+   ],
+   "footprint": [
+    -201.5,
+    -292.5,
+    201.5,
+    292.5
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 23,
+   "name": "Nhà PK — tầng 08",
+   "elevation": 272.0,
+   "note": "",
+   "image": "ialy23.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -200.6,
+    -301.7,
+    200.6,
+    301.7
+   ],
+   "footprint": [
+    -200.6,
+    -301.7,
+    200.6,
+    301.7
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 24,
+   "name": "Nhà PK — tầng 09",
+   "elevation": 276.0,
+   "note": "",
+   "image": "ialy24.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -202.0,
+    -292.3,
+    202.0,
+    292.3
+   ],
+   "footprint": [
+    -202.0,
+    -292.3,
+    202.0,
+    292.3
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 25,
+   "name": "TRẠM LỌC NSH",
+   "elevation": 0.0,
+   "note": "",
+   "image": "ialy25.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -166.9,
+    -364.8,
+    166.9,
+    364.8
+   ],
+   "footprint": [
+    -166.9,
+    -364.8,
+    166.9,
+    364.8
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 26,
+   "name": "THB6",
+   "elevation": -6.0,
+   "note": "",
+   "image": "ialy26.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -158.1,
+    -373.2,
+    158.1,
+    373.2
+   ],
+   "footprint": [
+    -158.1,
+    -373.2,
+    158.1,
+    373.2
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 27,
+   "name": "TRẠM DIESEL",
+   "elevation": -12.0,
+   "note": "",
+   "image": "ialy27.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -143.5,
+    -290.6,
+    143.5,
+    290.6
+   ],
+   "footprint": [
+    -143.5,
+    -290.6,
+    143.5,
+    290.6
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 28,
+   "name": "TRẠM KHỬ KHÍ",
+   "elevation": -18.0,
+   "note": "",
+   "image": "ialy28.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -134.5,
+    -299.6,
+    134.5,
+    299.6
+   ],
+   "footprint": [
+    -134.5,
+    -299.6,
+    134.5,
+    299.6
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 29,
+   "name": "THÔNG GIÓ ĐẨY",
+   "elevation": -24.0,
+   "note": "",
+   "image": "ialy29.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -169.7,
+    -383.1,
+    169.7,
+    383.1
+   ],
+   "footprint": [
+    -169.7,
+    -383.1,
+    169.7,
+    383.1
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 30,
+   "name": "THÔNG GIÓ HÚT",
+   "elevation": -30.0,
+   "note": "",
+   "image": "ialy30.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -151.0,
+    -356.2,
+    151.0,
+    356.2
+   ],
+   "footprint": [
+    -151.0,
+    -356.2,
+    151.0,
+    356.2
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 31,
+   "name": "THB8",
+   "elevation": -36.0,
+   "note": "",
+   "image": "ialy31.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -150.7,
+    -355.5,
+    150.7,
+    355.5
+   ],
+   "footprint": [
+    -150.7,
+    -355.5,
+    150.7,
+    355.5
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  }
+ ],
+ "items": [
+  {
+   "id": "IA-EL309G-001",
+   "floor": 0,
+   "type": "CO2",
+   "bx": 41.75,
+   "by": 371.64,
+   "room": null,
+   "ma": "CO2-66",
+   "ky": "CO2-▼309-GM-066-PX1"
+  },
+  {
+   "id": "IA-EL309G-002",
+   "floor": 0,
+   "type": "CO2",
+   "bx": 4.43,
+   "by": -346.2,
+   "room": null,
+   "ma": "CO2-63",
+   "ky": "CO2-▼309-GM-063-PX1"
+  },
+  {
+   "id": "IA-EL309G-003",
+   "floor": 0,
+   "type": "CO2",
+   "bx": -111.01,
+   "by": -241.32,
+   "room": null,
+   "ma": "CO2-62",
+   "ky": "CO2-▼309-GM-062-PX1"
+  },
+  {
+   "id": "IA-EL309G-004",
+   "floor": 0,
+   "type": "CO2",
+   "bx": -111.01,
+   "by": -232.56,
+   "room": null,
+   "ma": "CO2-61",
+   "ky": "CO2-▼309-GM-061-PX1"
+  },
+  {
+   "id": "IA-EL309G-005",
+   "floor": 0,
+   "type": "CO2",
+   "bx": -117.97,
+   "by": 323.64,
+   "room": null
+  },
+  {
+   "id": "IA-EL309G-006",
+   "floor": 0,
+   "type": "CO2",
+   "bx": 21.35,
+   "by": 290.52,
+   "room": null,
+   "ma": "CO2-65",
+   "ky": "CO2-▼309-GM-065-PX1"
+  },
+  {
+   "id": "IA-EL309G-007",
+   "floor": 0,
+   "type": "CO2",
+   "bx": 89.99,
+   "by": 290.52,
+   "room": null,
+   "ma": "CO2-67",
+   "ky": "CO2-▼309-GM-067-PX1"
+  },
+  {
+   "id": "IA-EL309G-008",
+   "floor": 0,
+   "type": "CO2",
+   "bx": 99.11,
+   "by": 290.52,
+   "room": null,
+   "ma": "CO2-68",
+   "ky": "CO2-▼309-GM-068-PX1"
+  },
+  {
+   "id": "IA-EL309G-009",
+   "floor": 0,
+   "type": "CO2",
+   "bx": 4.43,
+   "by": -121.62,
+   "room": null,
+   "ma": "CO2-58",
+   "ky": "CO2-▼309-GM-058-PX1"
+  },
+  {
+   "id": "IA-EL309G-010",
+   "floor": 0,
+   "type": "CO2",
+   "bx": 4.43,
+   "by": 106.98,
+   "room": null,
+   "ma": "CO2-55",
+   "ky": "CO2-▼309-GM-055-PX1"
+  },
+  {
+   "id": "IA-EL309G-011",
+   "floor": 0,
+   "type": "CO2",
+   "bx": -110.35,
+   "by": -7.32,
+   "room": null
+  },
+  {
+   "id": "IA-EL309G-012",
+   "floor": 0,
+   "type": "CO2",
+   "bx": -110.35,
+   "by": 1.38,
+   "room": null,
+   "ma": "CO2-64",
+   "ky": "CO2-▼309-GM-064-PX1"
+  },
+  {
+   "id": "IA-EL309G-013",
+   "floor": 0,
+   "type": "NUTBAO",
+   "bx": -138.13,
+   "by": 118.14,
+   "room": null
+  },
+  {
+   "id": "IA-EL309G-014",
+   "floor": 0,
+   "type": "NUTBAO",
+   "bx": -12.43,
+   "by": -389.88,
+   "room": null
+  },
+  {
+   "id": "IA-EL309G-015",
+   "floor": 0,
+   "type": "NUTBAO",
+   "bx": -110.35,
+   "by": 308.04,
+   "room": null
+  },
+  {
+   "id": "IA-EL309G-016",
+   "floor": 0,
+   "type": "NUTBAO",
+   "bx": 13.19,
+   "by": 313.56,
+   "room": null
+  },
+  {
+   "id": "IA-EL309G-017",
+   "floor": 0,
+   "type": "NUTBAO",
+   "bx": 52.85,
+   "by": 313.44,
+   "room": null
+  },
+  {
+   "id": "IA-EL303G-018",
+   "floor": 1,
+   "type": "ABC8",
+   "bx": -57.85,
+   "by": -203.46,
+   "room": null,
+   "ma": "B10",
+   "ky": "BỘT-▼303-GM-010-PX1"
+  },
+  {
+   "id": "IA-EL303G-019",
+   "floor": 1,
+   "type": "ABC8",
+   "bx": -57.85,
+   "by": -63.54,
+   "room": null,
+   "ma": "B11",
+   "ky": "BỘT-▼303-GM-011-PX1"
+  },
+  {
+   "id": "IA-EL303G-020",
+   "floor": 1,
+   "type": "ABC8",
+   "bx": -57.85,
+   "by": 228.66,
+   "room": null,
+   "ma": "B09",
+   "ky": "BỘT-▼303-GM-009-PX1"
+  },
+  {
+   "id": "IA-EL303G-021",
+   "floor": 1,
+   "type": "CO2",
+   "bx": 77.27,
+   "by": 136.38,
+   "room": null,
+   "ma": "CO2-33",
+   "ky": "CO2-▼303-GM-033-PX1"
+  },
+  {
+   "id": "IA-EL303G-022",
+   "floor": 1,
+   "type": "CO2",
+   "bx": 77.27,
+   "by": -286.74,
+   "room": null,
+   "ma": "CO2-77"
+  },
+  {
+   "id": "IA-EL303G-023",
+   "floor": 1,
+   "type": "CO2",
+   "bx": 77.27,
+   "by": -296.46,
+   "room": null,
+   "ma": "CO2-46",
+   "ky": "CO2-▼303-GM-046-PX1"
+  },
+  {
+   "id": "IA-EL303G-024",
+   "floor": 1,
+   "type": "CO2",
+   "bx": -58.33,
+   "by": 218.22,
+   "room": null,
+   "ma": "CO2-25"
+  },
+  {
+   "id": "IA-EL303G-025",
+   "floor": 1,
+   "type": "CO2",
+   "bx": -172.57,
+   "by": -98.58,
+   "room": null
+  },
+  {
+   "id": "IA-EL303G-026",
+   "floor": 1,
+   "type": "CO2",
+   "bx": 77.27,
+   "by": -154.14,
+   "room": null,
+   "ma": "CO2-42",
+   "ky": "CO2-▼303-GM-042-PX1"
+  },
+  {
+   "id": "IA-EL303G-027",
+   "floor": 1,
+   "type": "CO2",
+   "bx": 77.27,
+   "by": -13.5,
+   "room": null,
+   "ma": "CO2-38",
+   "ky": "CO2-▼303-GM-038-PX1"
+  },
+  {
+   "id": "IA-EL303G-028",
+   "floor": 1,
+   "type": "CO2",
+   "bx": -58.33,
+   "by": 69.9,
+   "room": null,
+   "ma": "CO2-34",
+   "ky": "CO2-▼303-GM-034-PX1"
+  },
+  {
+   "id": "IA-EL303G-029",
+   "floor": 1,
+   "type": "CO2",
+   "bx": -58.33,
+   "by": -213.9,
+   "room": null,
+   "ma": "CO2-45",
+   "ky": "CO2-▼303-GM-045-PX1"
+  },
+  {
+   "id": "IA-EL303G-030",
+   "floor": 1,
+   "type": "CO2",
+   "bx": -172.57,
+   "by": -346.14,
+   "room": null,
+   "ma": "CO2-53",
+   "ky": "CO2-▼303-GM-053-PX1"
+  },
+  {
+   "id": "IA-EL303G-031",
+   "floor": 1,
+   "type": "CO2",
+   "bx": -172.57,
+   "by": -240.66,
+   "room": null,
+   "ma": "CO2-52",
+   "ky": "CO2-▼303-GM-052-PX1"
+  },
+  {
+   "id": "IA-EL303G-032",
+   "floor": 1,
+   "type": "CO2",
+   "bx": -23.89,
+   "by": -328.14,
+   "room": null,
+   "ma": "CO2-48",
+   "ky": "CO2-▼303-GM-048-PX1"
+  },
+  {
+   "id": "IA-EL303G-033",
+   "floor": 1,
+   "type": "CO2",
+   "bx": 77.27,
+   "by": -144.48,
+   "room": null,
+   "ma": "CO2-43",
+   "ky": "CO2-▼303-GM-043-PX1"
+  },
+  {
+   "id": "IA-EL303G-034",
+   "floor": 1,
+   "type": "CO2",
+   "bx": 77.27,
+   "by": -3.84,
+   "room": null,
+   "ma": "CO2-39",
+   "ky": "CO2-▼303-GM-039-PX1"
+  },
+  {
+   "id": "IA-EL303G-035",
+   "floor": 1,
+   "type": "CO2",
+   "bx": 77.27,
+   "by": 126.72,
+   "room": null,
+   "ma": "CO2-37",
+   "ky": "CO2-▼303-GM-037-PX1"
+  },
+  {
+   "id": "IA-EL303G-036",
+   "floor": 1,
+   "type": "CO2",
+   "bx": -172.57,
+   "by": 37.2,
+   "room": null
+  },
+  {
+   "id": "IA-EL303G-037",
+   "floor": 1,
+   "type": "CO2",
+   "bx": -58.33,
+   "by": -73.92,
+   "room": null,
+   "ma": "CO2-41",
+   "ky": "CO2-▼303-GM-041-PX1"
+  },
+  {
+   "id": "IA-EL303G-038",
+   "floor": 1,
+   "type": "CO2",
+   "bx": -23.83,
+   "by": -44.22,
+   "room": null,
+   "ma": "CO2-40",
+   "ky": "CO2-▼303-GM-040-PX1"
+  },
+  {
+   "id": "IA-EL303G-039",
+   "floor": 1,
+   "type": "CO2",
+   "bx": -23.83,
+   "by": -184.14,
+   "room": null,
+   "ma": "CO2-44",
+   "ky": "CO2-▼303-GM-044-PX1"
+  },
+  {
+   "id": "IA-EL303G-040",
+   "floor": 1,
+   "type": "CO2",
+   "bx": -23.83,
+   "by": 97.2,
+   "room": null,
+   "ma": "CO2-36",
+   "ky": "CO2-▼303-GM-036-PX1"
+  },
+  {
+   "id": "IA-EL303G-041",
+   "floor": 1,
+   "type": "CO2",
+   "bx": -154.75,
+   "by": 253.8,
+   "room": null,
+   "ma": "CO2-49",
+   "ky": "CO2-▼303-GM-049-PX1"
+  },
+  {
+   "id": "IA-EL303G-042",
+   "floor": 1,
+   "type": "NUTBAO",
+   "bx": -39.79,
+   "by": -377.04,
+   "room": null
+  },
+  {
+   "id": "IA-EL303G-043",
+   "floor": 1,
+   "type": "NUTBAO",
+   "bx": -28.75,
+   "by": 288.36,
+   "room": null
+  },
+  {
+   "id": "IA-EL303G-044",
+   "floor": 1,
+   "type": "NUTBAO",
+   "bx": -129.49,
+   "by": 254.82,
+   "room": null
+  },
+  {
+   "id": "IA-EL299G-045",
+   "floor": 2,
+   "type": "ABC8",
+   "bx": -77.78,
+   "by": -130.8,
+   "room": null,
+   "ma": "B06",
+   "ky": "BỘT-▼299-GM-006-PX1"
+  },
+  {
+   "id": "IA-EL299G-046",
+   "floor": 2,
+   "type": "ABC8",
+   "bx": -77.78,
+   "by": 20.16,
+   "room": null,
+   "ma": "B03",
+   "ky": "BỘT-▼299-GM-003-PX1"
+  },
+  {
+   "id": "IA-EL299G-047",
+   "floor": 2,
+   "type": "ABC8",
+   "bx": -77.42,
+   "by": 171.24,
+   "room": null,
+   "ma": "B05",
+   "ky": "BỘT-▼299-GM-005-PX1"
+  },
+  {
+   "id": "IA-EL299G-048",
+   "floor": 2,
+   "type": "CO2",
+   "bx": 23.8,
+   "by": 190.86,
+   "room": null,
+   "ma": "CO2-23",
+   "ky": "CO2-▼299-GM-023-PX1"
+  },
+  {
+   "id": "IA-EL299G-049",
+   "floor": 2,
+   "type": "CO2",
+   "bx": -154.16,
+   "by": -9.3,
+   "room": null,
+   "ma": "CO2-26",
+   "ky": "CO2-▼299-GM-026-PX1"
+  },
+  {
+   "id": "IA-EL299G-050",
+   "floor": 2,
+   "type": "CO2",
+   "bx": 23.8,
+   "by": -248.7,
+   "room": null,
+   "ma": "CO2-30",
+   "ky": "CO2-▼299-GM-030-PX1"
+  },
+  {
+   "id": "IA-EL299G-051",
+   "floor": 2,
+   "type": "CO2",
+   "bx": -154.16,
+   "by": -311.88,
+   "room": null,
+   "ma": "CO2-31",
+   "ky": "CO2-▼299-GM-031-PX1"
+  },
+  {
+   "id": "IA-EL299G-052",
+   "floor": 2,
+   "type": "CO2",
+   "bx": -109.4,
+   "by": 306.36,
+   "room": null,
+   "ma": "CO2-21",
+   "ky": "CO2-▼299-GM-021-PX1"
+  },
+  {
+   "id": "IA-EL299G-053",
+   "floor": 2,
+   "type": "CO2",
+   "bx": 23.8,
+   "by": -97.8,
+   "room": null,
+   "ma": "CO2-28",
+   "ky": "CO2-▼299-GM-028-PX1"
+  },
+  {
+   "id": "IA-EL299G-054",
+   "floor": 2,
+   "type": "CO2",
+   "bx": -78.26,
+   "by": -142.02,
+   "room": null,
+   "ma": "CO2-29",
+   "ky": "CO2-▼299-GM-029-PX1"
+  },
+  {
+   "id": "IA-EL299G-055",
+   "floor": 2,
+   "type": "CO2",
+   "bx": -19.82,
+   "by": 8.34,
+   "room": null,
+   "ma": "CO2-25",
+   "ky": "CO2-▼299-GM-025-PX1"
+  },
+  {
+   "id": "IA-EL299G-056",
+   "floor": 2,
+   "type": "CO2",
+   "bx": -77.9,
+   "by": 160.02,
+   "room": null,
+   "ma": "CO2-24",
+   "ky": "CO2-▼299-GM-024-PX1"
+  },
+  {
+   "id": "IA-EL299G-057",
+   "floor": 2,
+   "type": "CO2",
+   "bx": -78.26,
+   "by": 9.0,
+   "room": null,
+   "ma": "CO2-20",
+   "ky": "CO2-▼299-GM-020-PX1"
+  },
+  {
+   "id": "IA-EL299G-058",
+   "floor": 2,
+   "type": "CO2",
+   "bx": -19.82,
+   "by": 18.72,
+   "room": null,
+   "ma": "CO2-06"
+  },
+  {
+   "id": "IA-EL295G-059",
+   "floor": 3,
+   "type": "CO2",
+   "bx": 38.58,
+   "by": 70.98,
+   "room": null,
+   "ma": "CO2-27",
+   "ky": "CO2-▼295-GM-027-PX1"
+  },
+  {
+   "id": "IA-EL295G-060",
+   "floor": 3,
+   "type": "CO2",
+   "bx": 38.58,
+   "by": 361.98,
+   "room": null,
+   "ma": "CO2-32",
+   "ky": "CO2-▼295-GM-032-PX1"
+  },
+  {
+   "id": "IA-EL295G-061",
+   "floor": 3,
+   "type": "CO2",
+   "bx": -32.64,
+   "by": -247.14,
+   "room": null,
+   "ma": "CO2-17",
+   "ky": "CO2-▼295-GM-017-PX1"
+  },
+  {
+   "id": "IA-EL295G-062",
+   "floor": 3,
+   "type": "CO2",
+   "bx": -40.92,
+   "by": -284.22,
+   "room": null,
+   "ma": "CO2-18",
+   "ky": "CO2-▼295-GM-018-PX1"
+  },
+  {
+   "id": "IA-EL295G-063",
+   "floor": 3,
+   "type": "CO2",
+   "bx": -40.92,
+   "by": -273.78,
+   "room": null,
+   "ma": "CO2-19",
+   "ky": "CO2-▼295-GM-019-PX1"
+  },
+  {
+   "id": "IA-EL295G-064",
+   "floor": 3,
+   "type": "CO2",
+   "bx": -0.6,
+   "by": -235.38,
+   "room": null,
+   "ma": "CO2-16",
+   "ky": "CO2-▼295-GM-016-PX1"
+  },
+  {
+   "id": "IA-EL292G-065",
+   "floor": 4,
+   "type": "ABC8",
+   "bx": 25.68,
+   "by": 12.78,
+   "room": null,
+   "ma": "B-01",
+   "ky": "BỘT-▼292-GM-001-PX1"
+  },
+  {
+   "id": "IA-EL292G-066",
+   "floor": 4,
+   "type": "CO2",
+   "bx": 15.9,
+   "by": -328.44,
+   "room": null,
+   "ma": "CO2-12",
+   "ky": "CO2-▼292-GM-012-PX1"
+  },
+  {
+   "id": "IA-EL292G-067",
+   "floor": 4,
+   "type": "CO2",
+   "bx": 25.32,
+   "by": 1.68,
+   "room": null,
+   "ma": "CO2-11",
+   "ky": "CO2-▼292-GM-011-PX1"
+  },
+  {
+   "id": "IA-EL292G-068",
+   "floor": 4,
+   "type": "CO2",
+   "bx": 50.88,
+   "by": -27.48,
+   "room": null,
+   "ma": "CO2-13",
+   "ky": "CO2-▼292-GM-013-PX1"
+  },
+  {
+   "id": "IA-EL292G-069",
+   "floor": 4,
+   "type": "CO2",
+   "bx": 34.56,
+   "by": 319.08,
+   "room": null,
+   "ma": "CO2-14",
+   "ky": "CO2-▼292-GM-014-PX1"
+  },
+  {
+   "id": "IA-EL288G-070",
+   "floor": 5,
+   "type": "CO2",
+   "bx": 42.08,
+   "by": -69.23,
+   "room": null,
+   "ma": "CO2-09",
+   "ky": "CO2-▼288-GM-009-PX1"
+  },
+  {
+   "id": "IA-EL288G-071",
+   "floor": 5,
+   "type": "CO2",
+   "bx": -98.56,
+   "by": 178.81,
+   "room": null,
+   "ma": "CO2-07"
+  },
+  {
+   "id": "IA-EL288G-072",
+   "floor": 5,
+   "type": "CO2",
+   "bx": -63.88,
+   "by": 291.61,
+   "room": null,
+   "ma": "CO2-08",
+   "ky": "CO2-▼288-GM-008-PX1"
+  },
+  {
+   "id": "IA-EL288G-073",
+   "floor": 5,
+   "type": "CO2",
+   "bx": 42.08,
+   "by": -58.79,
+   "room": null,
+   "ma": "CO2-06",
+   "ky": "CO2-▼288-GM-006-PX1"
+  },
+  {
+   "id": "IA-EL288G-074",
+   "floor": 5,
+   "type": "CO2",
+   "bx": -53.32,
+   "by": 291.67,
+   "room": null
+  },
+  {
+   "id": "IA-EL288G-075",
+   "floor": 5,
+   "type": "NUTBAO",
+   "bx": -68.74,
+   "by": 202.33,
+   "room": null
+  },
+  {
+   "id": "IA-EL288G-076",
+   "floor": 5,
+   "type": "NUTBAO",
+   "bx": 42.14,
+   "by": -359.99,
+   "room": null
+  },
+  {
+   "id": "IA-EL284G-077",
+   "floor": 6,
+   "type": "CO2",
+   "bx": 29.21,
+   "by": -78.24,
+   "room": null,
+   "ma": "CO2-04",
+   "ky": "CO2-▼284-GM-004-PX1"
+  },
+  {
+   "id": "IA-EL284G-078",
+   "floor": 6,
+   "type": "CO2",
+   "bx": -19.33,
+   "by": -218.58,
+   "room": null,
+   "ma": "CO2-05",
+   "ky": "CO2-▼284-GM-005-PX1"
+  },
+  {
+   "id": "IA-EL277G-079",
+   "floor": 7,
+   "type": "CO2",
+   "bx": -97.39,
+   "by": -256.02,
+   "room": null,
+   "ma": "CO2-02",
+   "ky": "CO2-▼277-GM-002-PX1"
+  },
+  {
+   "id": "IA-EL277G-080",
+   "floor": 7,
+   "type": "CO2",
+   "bx": -106.99,
+   "by": -256.02,
+   "room": null,
+   "ma": "CO2-01",
+   "ky": "CO2-▼277-GM-001-PX1"
+  },
+  {
+   "id": "IA-EL277G-081",
+   "floor": 7,
+   "type": "CO2",
+   "bx": -136.57,
+   "by": -217.38,
+   "room": null,
+   "ma": "CO2-03",
+   "ky": "CO2-▼277-GM-003-PX1"
+  },
+  {
+   "id": "IA-CNNIAL-082",
+   "floor": 8,
+   "type": "ABC8",
+   "bx": 69.36,
+   "by": -145.86,
+   "room": null
+  },
+  {
+   "id": "IA-CNNIAL-083",
+   "floor": 8,
+   "type": "ABC8",
+   "bx": 68.88,
+   "by": -154.92,
+   "room": null
+  },
+  {
+   "id": "IA-CNNIAL-084",
+   "floor": 8,
+   "type": "ABC8",
+   "bx": 69.9,
+   "by": -136.74,
+   "room": null
+  },
+  {
+   "id": "IA-CNNIAL-085",
+   "floor": 8,
+   "type": "CO2",
+   "bx": 25.62,
+   "by": -131.34,
+   "room": null
+  },
+  {
+   "id": "IA-CNNIAL-086",
+   "floor": 8,
+   "type": "CO2",
+   "bx": 35.58,
+   "by": -131.82,
+   "room": null
+  },
+  {
+   "id": "IA-CNNIAL-087",
+   "floor": 8,
+   "type": "NUTBAO",
+   "bx": 31.02,
+   "by": -130.92,
+   "room": null
+  },
+  {
+   "id": "IA-CNNIAL-088",
+   "floor": 8,
+   "type": "NUTBAO",
+   "bx": 38.28,
+   "by": -120.66,
+   "room": null
+  },
+  {
+   "id": "IA-CNNIAL-089",
+   "floor": 9,
+   "type": "CO2",
+   "bx": -63.79,
+   "by": 4.2,
+   "room": null,
+   "ma": "CO2-02"
+  },
+  {
+   "id": "IA-CNNIAL-090",
+   "floor": 9,
+   "type": "CO2",
+   "bx": -63.31,
+   "by": 13.08,
+   "room": null,
+   "ma": "CO2-03"
+  },
+  {
+   "id": "IA-CNNIAL-091",
+   "floor": 9,
+   "type": "CO2",
+   "bx": 56.75,
+   "by": -87.18,
+   "room": null
+  },
+  {
+   "id": "IA-CNNIAL-092",
+   "floor": 9,
+   "type": "CO2",
+   "bx": 57.11,
+   "by": -80.1,
+   "room": null,
+   "ma": "CO2-29"
+  },
+  {
+   "id": "IA-CNNIAL-093",
+   "floor": 9,
+   "type": "NUTBAO",
+   "bx": -92.71,
+   "by": -82.44,
+   "room": null
+  },
+  {
+   "id": "IA-EL332G-094",
+   "floor": 10,
+   "type": "FM200",
+   "bx": -59.4,
+   "by": 364.92,
+   "room": null,
+   "ma": "THB5-FM200-B02",
+   "ky": "Bình khí THB5-FM200-B02"
+  },
+  {
+   "id": "IA-EL332G-095",
+   "floor": 10,
+   "type": "ABC8",
+   "bx": -42.48,
+   "by": 285.12,
+   "room": null,
+   "ma": "B03",
+   "ky": "BỘT-▼332-GBA-003-PX1"
+  },
+  {
+   "id": "IA-EL332G-096",
+   "floor": 10,
+   "type": "FM200",
+   "bx": -91.8,
+   "by": 360.66,
+   "room": null,
+   "ma": "THB5-FM200-B01",
+   "ky": "Bình khí THB5-FM200-B01"
+  },
+  {
+   "id": "IA-EL332G-097",
+   "floor": 10,
+   "type": "ABC8",
+   "bx": -25.74,
+   "by": 285.12,
+   "room": null,
+   "ma": "B02",
+   "ky": "BỘT-▼332-GBA-002-PX1"
+  },
+  {
+   "id": "IA-EL332G-098",
+   "floor": 10,
+   "type": "ABC8",
+   "bx": -51.78,
+   "by": 79.62,
+   "room": null,
+   "ma": "B04",
+   "ky": "BỘT-▼332-GBA-004-PX1"
+  },
+  {
+   "id": "IA-EL332G-099",
+   "floor": 10,
+   "type": "CO2",
+   "bx": -98.28,
+   "by": 384.18,
+   "room": null,
+   "ma": "CO2-24",
+   "ky": "CO2-▼332-GBA-024-PX1"
+  },
+  {
+   "id": "IA-EL332G-100",
+   "floor": 10,
+   "type": "CO2",
+   "bx": -28.08,
+   "by": -249.06,
+   "room": null,
+   "ma": "CO2-19",
+   "ky": "CO2-▼332-GBA-019-PX1"
+  },
+  {
+   "id": "IA-EL332G-101",
+   "floor": 10,
+   "type": "CO2",
+   "bx": -46.2,
+   "by": -344.88,
+   "room": null,
+   "ma": "CO2-25",
+   "ky": "CO2-▼332-GBA-025-PX1"
+  },
+  {
+   "id": "IA-EL332G-102",
+   "floor": 10,
+   "type": "CO2",
+   "bx": 49.8,
+   "by": -221.04,
+   "room": null,
+   "ma": "CO2-05"
+  },
+  {
+   "id": "IA-EL332G-103",
+   "floor": 10,
+   "type": "CO2",
+   "bx": -71.52,
+   "by": -309.96,
+   "room": null,
+   "ma": "CO2-22",
+   "ky": "CO2-▼332-GBA-022-PX1"
+  },
+  {
+   "id": "IA-EL332G-104",
+   "floor": 10,
+   "type": "CO2",
+   "bx": -28.08,
+   "by": -240.36,
+   "room": null,
+   "ma": "CO2-23",
+   "ky": "CO2-▼332-GBA-023-PX1"
+  },
+  {
+   "id": "IA-EL332G-105",
+   "floor": 10,
+   "type": "CO2",
+   "bx": -51.78,
+   "by": 70.8,
+   "room": null,
+   "ma": "CO2-18",
+   "ky": "CO2-▼332-GBA-018-PX1"
+  },
+  {
+   "id": "IA-EL332G-106",
+   "floor": 10,
+   "type": "CO2",
+   "bx": -51.78,
+   "by": -84.84,
+   "room": null,
+   "ma": "CO2-17",
+   "ky": "CO2-▼332-GBA-017-PX1"
+  },
+  {
+   "id": "IA-EL332G-107",
+   "floor": 10,
+   "type": "CO2",
+   "bx": -51.78,
+   "by": -275.52,
+   "room": null,
+   "ma": "CO2-20",
+   "ky": "CO2-▼332-GBA-020-PX1"
+  },
+  {
+   "id": "IA-EL332G-108",
+   "floor": 10,
+   "type": "CO2",
+   "bx": -51.78,
+   "by": -266.88,
+   "room": null,
+   "ma": "CO2-21",
+   "ky": "CO2-▼332-GBA-021-PX1"
+  },
+  {
+   "id": "IA-EL332G-109",
+   "floor": 10,
+   "type": "CO2",
+   "bx": -51.78,
+   "by": -93.48,
+   "room": null,
+   "ma": "CO2-16",
+   "ky": "CO2-▼332-GBA-016-PX1"
+  },
+  {
+   "id": "IA-EL332G-110",
+   "floor": 10,
+   "type": "NUTBAO",
+   "bx": -37.62,
+   "by": 353.7,
+   "room": null
+  },
+  {
+   "id": "IA-EL332G-111",
+   "floor": 10,
+   "type": "NUTBAO",
+   "bx": -41.04,
+   "by": -228.78,
+   "room": null
+  },
+  {
+   "id": "IA-EL332G-112",
+   "floor": 10,
+   "type": "NUTBAO",
+   "bx": 40.86,
+   "by": -217.8,
+   "room": null
+  },
+  {
+   "id": "IA-EL327G-113",
+   "floor": 11,
+   "type": "ABC8",
+   "bx": -57.78,
+   "by": -234.84,
+   "room": null,
+   "ma": "B09"
+  },
+  {
+   "id": "IA-EL327G-114",
+   "floor": 11,
+   "type": "ABC8",
+   "bx": -96.9,
+   "by": 265.68,
+   "room": null,
+   "ma": "B08",
+   "ky": "BỘT-▼327-GBA-008-PX1"
+  },
+  {
+   "id": "IA-EL327G-115",
+   "floor": 11,
+   "type": "ABC8",
+   "bx": -57.18,
+   "by": -193.56,
+   "room": null,
+   "ma": "B05",
+   "ky": "BỘT-▼327-GBA-005-PX1"
+  },
+  {
+   "id": "IA-EL327G-116",
+   "floor": 11,
+   "type": "FM200",
+   "bx": -57.18,
+   "by": -108.72,
+   "room": null,
+   "ma": "DC-FM200-B01",
+   "ky": "Bình khí DC-FM200-B01"
+  },
+  {
+   "id": "IA-EL327G-117",
+   "floor": 11,
+   "type": "ABC8",
+   "bx": -57.18,
+   "by": -7.44,
+   "room": null,
+   "ma": "B07",
+   "ky": "BỘT-▼327-GBA-007-PX1"
+  },
+  {
+   "id": "IA-EL327G-118",
+   "floor": 11,
+   "type": "CO2",
+   "bx": -98.58,
+   "by": -346.14,
+   "room": null,
+   "ma": "CO2-06",
+   "ky": "CO2-▼327-GBA-006-PX1"
+  },
+  {
+   "id": "IA-EL327G-119",
+   "floor": 11,
+   "type": "CO2",
+   "bx": -98.58,
+   "by": -354.72,
+   "room": null,
+   "ma": "CO2-07",
+   "ky": "CO2-▼327-GBA-007-PX1"
+  },
+  {
+   "id": "IA-EL327G-120",
+   "floor": 11,
+   "type": "CO2",
+   "bx": -57.36,
+   "by": -16.14,
+   "room": null,
+   "ma": "CO2-12",
+   "ky": "CO2-▼327-GBA-012-PX1"
+  },
+  {
+   "id": "IA-EL327G-121",
+   "floor": 11,
+   "type": "CO2",
+   "bx": -57.36,
+   "by": -202.26,
+   "room": null,
+   "ma": "CO2-08",
+   "ky": "CO2-▼327-GBA-008-PX1"
+  },
+  {
+   "id": "IA-EL327G-122",
+   "floor": 11,
+   "type": "CO2",
+   "bx": -57.36,
+   "by": -117.42,
+   "room": null,
+   "ma": "CO2-10",
+   "ky": "CO2-▼327-GBA-010-PX1"
+  },
+  {
+   "id": "IA-EL327G-123",
+   "floor": 11,
+   "type": "CO2",
+   "bx": -97.08,
+   "by": 257.04,
+   "room": null,
+   "ma": "CO2-13",
+   "ky": "CO2-▼327-GBA-013-PX1"
+  },
+  {
+   "id": "IA-EL327G-124",
+   "floor": 11,
+   "type": "CO2",
+   "bx": -57.96,
+   "by": -243.48,
+   "room": null
+  },
+  {
+   "id": "IA-EL327G-125",
+   "floor": 11,
+   "type": "NUTBAO",
+   "bx": -56.82,
+   "by": -34.08,
+   "room": null
+  },
+  {
+   "id": "IA-EL327G-126",
+   "floor": 11,
+   "type": "NUTBAO",
+   "bx": -84.3,
+   "by": -275.34,
+   "room": null
+  },
+  {
+   "id": "IA-EL327G-127",
+   "floor": 11,
+   "type": "NUTBAO",
+   "bx": -109.32,
+   "by": 358.02,
+   "room": null
+  },
+  {
+   "id": "IA-EL323G-128",
+   "floor": 12,
+   "type": "CO2",
+   "bx": 1.62,
+   "by": -273.96,
+   "room": null,
+   "ma": "CO2-01",
+   "ky": "CO2-▼323-GBA-001-PX1"
+  },
+  {
+   "id": "IA-EL323G-129",
+   "floor": 12,
+   "type": "CO2",
+   "bx": 1.62,
+   "by": -254.22,
+   "room": null,
+   "ma": "CO2-02",
+   "ky": "CO2-▼323-GBA-002-PX1"
+  },
+  {
+   "id": "IA-EL323G-130",
+   "floor": 12,
+   "type": "CO2",
+   "bx": -36.42,
+   "by": 325.44,
+   "room": null,
+   "ma": "CO2-03",
+   "ky": "CO2-▼323-GBA-003-PX1"
+  },
+  {
+   "id": "IA-EL323G-131",
+   "floor": 12,
+   "type": "CO2",
+   "bx": -36.42,
+   "by": 347.34,
+   "room": null,
+   "ma": "CO2-04",
+   "ky": "CO2-▼323-GBA-004-PX1"
+  },
+  {
+   "id": "IA-EL323G-132",
+   "floor": 12,
+   "type": "NUTBAO",
+   "bx": 26.64,
+   "by": -362.88,
+   "room": null
+  },
+  {
+   "id": "IA-TPP6KV-133",
+   "floor": 13,
+   "type": "CO2",
+   "bx": 83.16,
+   "by": -51.72,
+   "room": null
+  },
+  {
+   "id": "IA-TPP6KV-134",
+   "floor": 13,
+   "type": "CO2",
+   "bx": 83.16,
+   "by": -36.84,
+   "room": null
+  },
+  {
+   "id": "IA-TPP6KV-135",
+   "floor": 13,
+   "type": "CO2",
+   "bx": 38.52,
+   "by": 97.8,
+   "room": null,
+   "ma": "CO2-28"
+  },
+  {
+   "id": "IA-TPP6KV-136",
+   "floor": 13,
+   "type": "CO2",
+   "bx": 38.52,
+   "by": 112.68,
+   "room": null,
+   "ma": "CO2-29"
+  },
+  {
+   "id": "IA-TPP6KV-137",
+   "floor": 13,
+   "type": "NUTBAO",
+   "bx": -63.9,
+   "by": 136.44,
+   "room": null
+  },
+  {
+   "id": "IA-HNHLAN-138",
+   "floor": 14,
+   "type": "CO2",
+   "bx": 61.74,
+   "by": -233.52,
+   "room": null
+  },
+  {
+   "id": "IA-HNHLAN-139",
+   "floor": 14,
+   "type": "CO2",
+   "bx": -27.06,
+   "by": 177.06,
+   "room": null
+  },
+  {
+   "id": "IA-HNHLAN-140",
+   "floor": 14,
+   "type": "CO2",
+   "bx": -35.7,
+   "by": 177.06,
+   "room": null,
+   "ma": "CO2-34"
+  },
+  {
+   "id": "IA-NHPKTN-141",
+   "floor": 15,
+   "type": "CO2",
+   "bx": -72.63,
+   "by": 205.26,
+   "room": null,
+   "ky": "CO2-TA-PK-01-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-142",
+   "floor": 15,
+   "type": "NUTBAO",
+   "bx": -18.33,
+   "by": -59.22,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-143",
+   "floor": 15,
+   "type": "NUTBAO",
+   "bx": -52.95,
+   "by": 185.58,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-144",
+   "floor": 16,
+   "type": "CO2",
+   "bx": -62.08,
+   "by": 232.2,
+   "room": null,
+   "ky": "CO2-T1-PK-02-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-145",
+   "floor": 16,
+   "type": "NUTBAO",
+   "bx": -47.56,
+   "by": 216.24,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-146",
+   "floor": 17,
+   "type": "CO2",
+   "bx": -61.78,
+   "by": 221.82,
+   "room": null,
+   "ky": "CO2-T2-PK-03-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-147",
+   "floor": 17,
+   "type": "NUTBAO",
+   "bx": -48.76,
+   "by": 210.96,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-148",
+   "floor": 17,
+   "type": "NUTBAO",
+   "bx": 51.08,
+   "by": 111.48,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-149",
+   "floor": 18,
+   "type": "CO2",
+   "bx": -69.58,
+   "by": 189.84,
+   "room": null,
+   "ky": "CO2-T3-PK-04-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-150",
+   "floor": 18,
+   "type": "CO2",
+   "bx": 32.78,
+   "by": 38.7,
+   "room": null,
+   "ky": "CO2-T3-PK-05-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-151",
+   "floor": 18,
+   "type": "NUTBAO",
+   "bx": -54.64,
+   "by": 179.64,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-152",
+   "floor": 18,
+   "type": "NUTBAO",
+   "bx": 113.66,
+   "by": 52.44,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-153",
+   "floor": 19,
+   "type": "CO2",
+   "bx": -55.84,
+   "by": 204.0,
+   "room": null,
+   "ky": "CO2-T4-PK-06-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-154",
+   "floor": 19,
+   "type": "CO2",
+   "bx": 43.16,
+   "by": 55.44,
+   "room": null,
+   "ky": "CO2-T4-PK-07-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-155",
+   "floor": 19,
+   "type": "CO2",
+   "bx": -61.24,
+   "by": 213.36,
+   "room": null,
+   "ky": "CO2-T4-PK-08-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-156",
+   "floor": 19,
+   "type": "NUTBAO",
+   "bx": -46.48,
+   "by": 195.0,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-157",
+   "floor": 19,
+   "type": "NUTBAO",
+   "bx": 124.46,
+   "by": 69.0,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-158",
+   "floor": 20,
+   "type": "CO2",
+   "bx": 21.5,
+   "by": 47.16,
+   "room": null,
+   "ky": "CO2-T5-PK-09-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-159",
+   "floor": 20,
+   "type": "CO2",
+   "bx": 29.66,
+   "by": 56.1,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-160",
+   "floor": 20,
+   "type": "CO2",
+   "bx": 26.36,
+   "by": 16.56,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-161",
+   "floor": 20,
+   "type": "NUTBAO",
+   "bx": -99.16,
+   "by": 148.98,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-162",
+   "floor": 20,
+   "type": "NUTBAO",
+   "bx": 108.14,
+   "by": 29.7,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-163",
+   "floor": 21,
+   "type": "CO2",
+   "bx": 21.02,
+   "by": -9.42,
+   "room": null,
+   "ky": "CO2-T6-PK-10-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-164",
+   "floor": 21,
+   "type": "CO2",
+   "bx": -88.66,
+   "by": 157.62,
+   "room": null,
+   "ky": "CO2-T6-PK-11-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-165",
+   "floor": 21,
+   "type": "CO2",
+   "bx": -83.26,
+   "by": 148.38,
+   "room": null,
+   "ky": "CO2-T6-PK-12-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-166",
+   "floor": 21,
+   "type": "NUTBAO",
+   "bx": -71.68,
+   "by": 139.86,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-167",
+   "floor": 21,
+   "type": "NUTBAO",
+   "bx": 105.56,
+   "by": 5.22,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-168",
+   "floor": 22,
+   "type": "CO2",
+   "bx": -65.98,
+   "by": 167.46,
+   "room": null,
+   "ky": "CO2-T7-PK-13-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-169",
+   "floor": 22,
+   "type": "CO2",
+   "bx": 33.44,
+   "by": 18.06,
+   "room": null,
+   "ky": "CO2-T7-PK-14-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-170",
+   "floor": 22,
+   "type": "CO2",
+   "bx": -71.32,
+   "by": 176.82,
+   "room": null,
+   "ky": "CO2-T7-PK-15-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-171",
+   "floor": 22,
+   "type": "NUTBAO",
+   "bx": -54.46,
+   "by": 159.3,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-172",
+   "floor": 22,
+   "type": "NUTBAO",
+   "bx": 114.14,
+   "by": 31.98,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-173",
+   "floor": 23,
+   "type": "CO2",
+   "bx": 32.54,
+   "by": 28.2,
+   "room": null,
+   "ky": "CO2-T8-PK-16-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-174",
+   "floor": 23,
+   "type": "CO2",
+   "bx": -65.98,
+   "by": 176.34,
+   "room": null,
+   "ky": "CO2-T8-PK-17-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-175",
+   "floor": 23,
+   "type": "CO2",
+   "bx": -71.32,
+   "by": 185.58,
+   "room": null,
+   "ky": "CO2-T8-PK-18-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-176",
+   "floor": 23,
+   "type": "NUTBAO",
+   "bx": -55.24,
+   "by": 168.9,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-177",
+   "floor": 23,
+   "type": "NUTBAO",
+   "bx": 112.94,
+   "by": 42.3,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-178",
+   "floor": 24,
+   "type": "CO2",
+   "bx": 54.14,
+   "by": 96.96,
+   "room": null,
+   "ky": "CO2-T9-PK-19-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-179",
+   "floor": 24,
+   "type": "CO2",
+   "bx": 51.26,
+   "by": 86.04,
+   "room": null,
+   "ky": "CO2-T9-PK-20-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-180",
+   "floor": 24,
+   "type": "CO2",
+   "bx": 33.2,
+   "by": 16.68,
+   "room": null,
+   "ky": "CO2-T9-PK-21-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-181",
+   "floor": 24,
+   "type": "CO2",
+   "bx": -68.68,
+   "by": 170.34,
+   "room": null,
+   "ky": "CO2-T9-PK-22-PX1"
+  },
+  {
+   "id": "IA-NHPKTN-182",
+   "floor": 24,
+   "type": "NUTBAO",
+   "bx": -54.94,
+   "by": 159.0,
+   "room": null
+  },
+  {
+   "id": "IA-NHPKTN-183",
+   "floor": 24,
+   "type": "NUTBAO",
+   "bx": 113.36,
+   "by": 31.44,
+   "room": null
+  },
+  {
+   "id": "IA-TRMLCN-184",
+   "floor": 25,
+   "type": "CO2",
+   "bx": -68.22,
+   "by": -132.3,
+   "room": null
+  },
+  {
+   "id": "IA-TRMLCN-185",
+   "floor": 25,
+   "type": "NUTBAO",
+   "bx": -83.16,
+   "by": -260.22,
+   "room": null
+  },
+  {
+   "id": "IA-TRMLCN-186",
+   "floor": 25,
+   "type": "NUTBAO",
+   "bx": -139.74,
+   "by": 151.86,
+   "room": null
+  },
+  {
+   "id": "IA-THB6-187",
+   "floor": 26,
+   "type": "CO2",
+   "bx": -139.92,
+   "by": 299.04,
+   "room": null
+  },
+  {
+   "id": "IA-THB6-188",
+   "floor": 26,
+   "type": "CO2",
+   "bx": 55.56,
+   "by": -258.24,
+   "room": null
+  },
+  {
+   "id": "IA-THB6-189",
+   "floor": 26,
+   "type": "CO2",
+   "bx": -133.92,
+   "by": 213.06,
+   "room": null,
+   "ma": "CO2-09"
+  },
+  {
+   "id": "IA-THB6-190",
+   "floor": 26,
+   "type": "CO2",
+   "bx": 55.56,
+   "by": -273.06,
+   "room": null,
+   "ma": "CO2-08"
+  },
+  {
+   "id": "IA-THB6-191",
+   "floor": 26,
+   "type": "CO2",
+   "bx": -139.92,
+   "by": 313.86,
+   "room": null
+  },
+  {
+   "id": "IA-THB6-192",
+   "floor": 26,
+   "type": "NUTBAO",
+   "bx": 76.86,
+   "by": -255.42,
+   "room": null
+  },
+  {
+   "id": "IA-TRMDIE-193",
+   "floor": 27,
+   "type": "ABC8",
+   "bx": 10.14,
+   "by": -47.52,
+   "room": null
+  },
+  {
+   "id": "IA-TRMDIE-194",
+   "floor": 27,
+   "type": "CO2",
+   "bx": 44.4,
+   "by": -194.52,
+   "room": null,
+   "ma": "CO2-24"
+  },
+  {
+   "id": "IA-TRMDIE-195",
+   "floor": 27,
+   "type": "CO2",
+   "bx": 44.4,
+   "by": -251.34,
+   "room": null,
+   "ma": "CO2-23"
+  },
+  {
+   "id": "IA-TRMDIE-196",
+   "floor": 27,
+   "type": "NUTBAO",
+   "bx": 24.12,
+   "by": -133.44,
+   "room": null
+  },
+  {
+   "id": "IA-TRMDIE-197",
+   "floor": 27,
+   "type": "NUTBAO",
+   "bx": 24.18,
+   "by": 52.26,
+   "room": null
+  },
+  {
+   "id": "IA-TRMKHK-198",
+   "floor": 28,
+   "type": "CO2",
+   "bx": -105.84,
+   "by": 69.6,
+   "room": null,
+   "ma": "CO2-23"
+  },
+  {
+   "id": "IA-TRMKHK-199",
+   "floor": 28,
+   "type": "CO2",
+   "bx": -105.84,
+   "by": -229.68,
+   "room": null
+  },
+  {
+   "id": "IA-TRMKHK-200",
+   "floor": 28,
+   "type": "CO2",
+   "bx": -9.06,
+   "by": 64.56,
+   "room": null
+  },
+  {
+   "id": "IA-TRMKHK-201",
+   "floor": 28,
+   "type": "NUTBAO",
+   "bx": -97.68,
+   "by": 140.52,
+   "room": null
+  },
+  {
+   "id": "IA-TRMKHK-202",
+   "floor": 28,
+   "type": "NUTBAO",
+   "bx": -46.14,
+   "by": -257.16,
+   "room": null
+  },
+  {
+   "id": "IA-THNGGI-203",
+   "floor": 29,
+   "type": "CO2",
+   "bx": -32.76,
+   "by": -140.1,
+   "room": null
+  },
+  {
+   "id": "IA-THNGGI-204",
+   "floor": 29,
+   "type": "CO2",
+   "bx": -32.76,
+   "by": -17.82,
+   "room": null
+  },
+  {
+   "id": "IA-THNGGI-205",
+   "floor": 29,
+   "type": "CO2",
+   "bx": -32.76,
+   "by": -4.5,
+   "room": null
+  },
+  {
+   "id": "IA-THNGGI-206",
+   "floor": 30,
+   "type": "CO2",
+   "bx": 48.48,
+   "by": 145.38,
+   "room": null,
+   "ma": "CO2-16"
+  },
+  {
+   "id": "IA-THNGGI-207",
+   "floor": 30,
+   "type": "CO2",
+   "bx": 45.36,
+   "by": 159.9,
+   "room": null,
+   "ma": "CO2-17"
+  },
+  {
+   "id": "IA-THNGGI-208",
+   "floor": 30,
+   "type": "NUTBAO",
+   "bx": -46.14,
+   "by": 102.72,
+   "room": null
+  },
+  {
+   "id": "IA-THB8-209",
+   "floor": 31,
+   "type": "CO2",
+   "bx": 45.54,
+   "by": 159.66,
+   "room": null
+  },
+  {
+   "id": "IA-THB8-210",
+   "floor": 31,
+   "type": "CO2",
+   "bx": 48.66,
+   "by": 145.14,
+   "room": null
+  },
+  {
+   "id": "IA-THB8-211",
+   "floor": 31,
+   "type": "CO2",
+   "bx": 64.8,
+   "by": -76.8,
+   "room": null,
+   "ma": "CO2-22"
+  },
+  {
+   "id": "IA-THB8-212",
+   "floor": 31,
+   "type": "NUTBAO",
+   "bx": -44.76,
+   "by": 91.08,
+   "room": null
+  }
+ ],
+ "warnings": []
+}
