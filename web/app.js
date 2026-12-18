@@ -5972,14 +5972,15 @@ async function xuatBang2(nam, thang) {
   const dau = '<tr>' + B2_DAU.map((x, i) => '<th style="width:' + rong[i] + '%">' + esc(x).replace('\n', '<br>') + '</th>').join('') + '</tr>' +
     '<tr class="so"><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td></td></tr>';
   const html = '<!doctype html><html><head><meta charset="utf-8"><title>Bang II PCCC IMR T' + thang + '-' + nam + '</title><style>' +
-    '@page{size:letter portrait;margin:14mm 11mm 14mm 11mm}body{font-family:"Times New Roman",serif;font-size:11.5px;color:#000;margin:0}' +
+    '@page{size:letter portrait;margin:0}body{font-family:"Times New Roman",serif;font-size:11.5px;color:#000;margin:0;padding:12mm 11mm 0}' +
+    'tr.le td{border:0 !important;padding:0}thead tr.le td{height:9mm}tfoot tr.le td{height:12mm}' +
     'h1{font-size:13px;text-align:center;margin:0 0 2px}h2{font-size:12.5px;text-align:center;margin:0 0 4px;line-height:1.3}.thang{text-align:center;font-style:italic;margin-bottom:6px}' +
     'table{width:100%;border-collapse:collapse;table-layout:fixed}thead{display:table-header-group}tr{page-break-inside:avoid}' +
     'th,td{border:1px solid #000;padding:2px 3px;vertical-align:middle;word-wrap:break-word}th{font-weight:bold;text-align:center}' +
     'td.c{text-align:center}td.i{font-style:italic}tr.so td{text-align:center;font-style:italic;padding:0}' +
     '.luu{margin-top:8px;font-size:12px}.luu b{font-style:italic}</style></head><body>' +
     '<h1>BẢNG II</h1><h2>' + esc(B.cf.tieu_de) + '</h2><div class="thang">Tháng ' + thang + '/' + nam + '</div>' +
-    '<table><thead>' + dau + '</thead><tbody>' + than + '</tbody></table>' +
+    '<table><colgroup>' + rong.map(w => '<col style="width:' + w + '%">').join('') + '</colgroup><thead><tr class="le"><td colspan="8"></td></tr>' + dau + '</thead><tbody>' + than + '</tbody><tfoot><tr class="le"><td colspan="8"></td></tr></tfoot></table>' +
     (B.luuY.length ? '<div class="luu"><b>Lưu ý:</b><br>' + B.luuY.map(x => '- ' + esc(x)).join('<br>') + '</div>' : '') +
     '</body></html>';
   let ifr = document.getElementById('khungIn');
@@ -6117,7 +6118,7 @@ function inTongHop(K) {
     return '<td>' + (n ? phanTram(m.dat + m.khong, n) + '%' : '—') + '</td>'; }).join('');
   const t = new Date();
   const html = '<!doctype html><html><head><meta charset="utf-8"><title>Tong hop kiem tra PCCC T' + K.thang + '-' + K.nam + '</title><style>' +
-    '@page{size:A4;margin:15mm 14mm}body{font-family:"Times New Roman",serif;font-size:12.5px;color:#000}' +
+    '@page{size:A4;margin:0}body{font-family:"Times New Roman",serif;font-size:12.5px;color:#000;margin:0;padding:15mm 14mm}' +
     'h1{font-size:16px;text-align:center;margin:4px 0}h2{font-size:13.5px;margin:14px 0 5px}.nm{text-align:center;font-weight:bold;font-size:13px}' +
     '.ngay{text-align:center;font-style:italic;margin-bottom:8px}table{width:100%;border-collapse:collapse;page-break-inside:auto}' +
     'tr{page-break-inside:avoid}th,td{border:1px solid #000;padding:3px 4px;text-align:center}th{background:#eee}td.l{text-align:left}' +
