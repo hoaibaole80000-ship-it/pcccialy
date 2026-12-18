@@ -5759,6 +5759,8 @@ async function ktNap() {
     for (const c of KT.cho) (du[c.thang] = du[c.thang] || {})[c.khoa] = c.v;   // ban chua gui duoc uu tien
     KT.du = du; KT.rev++;
     ktVeLai();
+    const g = document.getElementById('tongHop');
+    if (g && g.style.display === 'flex') { const c = g.scrollTop; veTongHop(); g.scrollTop = c; }
   } catch (e) { /* khong co mang: giu nhung gi dang co */ }
 }
 async function ktGui() {
@@ -5790,7 +5792,8 @@ function ktGhi(ds, thang) {          // ds: [{khoa, v}]
 window.addEventListener('online', ktGui);
 setInterval(() => { if (KT.cho.length) ktGui(); }, 30000);
 ktNap();
-setInterval(() => { if (document.getElementById('ktBang') && $('#ktBang').style.display === 'flex') ktNap(); }, 60000);
+setInterval(ktNap, 60000);                          // ket qua nguoi khac vua danh (trang mo lau van cap nhat)
+document.addEventListener('visibilitychange', () => { if (!document.hidden) ktNap(); });
 
 // ---- giao dien
 const KTU = { nam: 0, thang: 0, page: null };
@@ -5907,6 +5910,7 @@ const B2_DAU = ['STT', 'Tên phương tiện', 'Đơn vị tính', 'Số lượn
   'Đánh giá tình trạng hoạt động', 'Người được phân công quản lý\n(Ký, ghi rõ họ tên)', 'Ghi chú'];
 // -> { cf, dong: [{k: 'kip'|'tang'|'nhom'|'binh'|'khac', c: [8 o]}], luuY: [] }
 async function duLieuBang2(nam, thang) {
+  await ktNap();                                      // lay ket qua moi nhat truoc khi xuat
   const cf = await napBang2();
   const api = kqApiNam(nam);
   const tatCa = dsPhuongTien('binh');
@@ -9378,7 +9382,7 @@ if (btnWalk) btnWalk.onclick = function () {
 const btnDsThay = document.querySelector('#dsThay');
 if (btnDsThay) btnDsThay.onclick = () => moDsThayMoi();
 const btnTongHop = document.querySelector('#tongHopBtn');
-if (btnTongHop) btnTongHop.onclick = () => veTongHop();
+if (btnTongHop) btnTongHop.onclick = () => { veTongHop(); ktNap(); };
 const btnWalk3 = document.querySelector('#walk3');
 if (btnWalk3) btnWalk3.onclick = function () {
   if (wk.on && wk.ngoi3) { raDiBo(); return; }
