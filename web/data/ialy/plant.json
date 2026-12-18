@@ -2740,6 +2740,106 @@
    "bx": -44.76,
    "by": 91.08,
    "room": null
+  },
+  {
+   "id": "IA-FM-KPY-B01",
+   "floor": 13,
+   "type": "FM200",
+   "bx": -133.8,
+   "by": 168.1,
+   "room": null,
+   "ma": "KPY-FM200-B01",
+   "ky": "Bình khí KPY-FM200-B01"
+  },
+  {
+   "id": "IA-FM-KPY-B02",
+   "floor": 13,
+   "type": "FM200",
+   "bx": -133.8,
+   "by": 175.7,
+   "room": null,
+   "ma": "KPY-FM200-B02",
+   "ky": "Bình khí KPY-FM200-B02"
+  },
+  {
+   "id": "IA-FM-KPY-B03",
+   "floor": 13,
+   "type": "FM200",
+   "bx": -133.8,
+   "by": 183.4,
+   "room": null,
+   "ma": "KPY-FM200-B03",
+   "ky": "Bình khí KPY-FM200-B03"
+  },
+  {
+   "id": "IA-FM-THB6-B01",
+   "floor": 26,
+   "type": "FM200",
+   "bx": -22.3,
+   "by": -280.4,
+   "room": null,
+   "ma": "THB6-FM200-B01",
+   "ky": "Bình khí THB6-FM200-B01"
+  },
+  {
+   "id": "IA-FM-THB6-B02",
+   "floor": 26,
+   "type": "FM200",
+   "bx": -22.3,
+   "by": -272.7,
+   "room": null,
+   "ma": "THB6-FM200-B02",
+   "ky": "Bình khí THB6-FM200-B02"
+  },
+  {
+   "id": "IA-FM-THB6-B03",
+   "floor": 26,
+   "type": "FM200",
+   "bx": -22.3,
+   "by": -265.0,
+   "room": null,
+   "ma": "THB6-FM200-B03",
+   "ky": "Bình khí THB6-FM200-B03"
+  },
+  {
+   "id": "IA-FM-THB8-B01",
+   "floor": 31,
+   "type": "FM200",
+   "bx": -44.3,
+   "by": -319.8,
+   "room": null,
+   "ma": "THB8-FM200-B01",
+   "ky": "Bình khí THB8-FM200-B01"
+  },
+  {
+   "id": "IA-FM-THB8-B02",
+   "floor": 31,
+   "type": "FM200",
+   "bx": -41.7,
+   "by": -312.6,
+   "room": null,
+   "ma": "THB8-FM200-B02",
+   "ky": "Bình khí THB8-FM200-B02"
+  },
+  {
+   "id": "IA-FM-THB8-B03",
+   "floor": 31,
+   "type": "FM200",
+   "bx": -38.8,
+   "by": -305.6,
+   "room": null,
+   "ma": "THB8-FM200-B03",
+   "ky": "Bình khí THB8-FM200-B03"
+  },
+  {
+   "id": "IA-FM-THB8-B04",
+   "floor": 31,
+   "type": "FM200",
+   "bx": -36.2,
+   "by": -298.7,
+   "room": null,
+   "ma": "THB8-FM200-B04",
+   "ky": "Bình khí THB8-FM200-B04"
   }
  ],
  "warnings": []
