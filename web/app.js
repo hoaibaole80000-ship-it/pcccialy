@@ -5610,7 +5610,7 @@ function veTongHop() {
       return '<button data-thang="' + t + '" class="' + (t === TH.thang ? 'on' : '') + '"' + (sau ? ' disabled' : '') + '>T' + t + '</button>';
     }).join('') + '</span>' +
     '<span class="thLoc">' + Object.keys(TEN_LOC).map(k => '<button data-loc="' + k + '" class="' + (TH.loc === k ? 'on' : '') + '">' + TEN_LOC[k] + '</button>').join('') + '</span>' +
-    '<span class="thXuat"><button class="thExcel">⬇ Xuất Excel</button><button class="thPdf">🖨 In / PDF</button></span></div>';
+    '<span class="thXuat"><button class="thExcel">⬇ Xuất Excel</button><button class="thPdf">🖨 In / PDF</button>' + (nhaMayDang === 'mr' ? '<button class="thB2">📄 Bảng II (PDF)</button><button class="thB2x">📗 Bảng II (Excel)</button>' : '') + '</span></div>';
   h += '<div class="thSo">' +
     '<div><b>' + K.tong.tong + '</b>' + (TH.loc === 'binh' ? 'Tổng số bình' : 'Tổng phương tiện') + '</div>' +
     '<div class="ok"><b>' + tl + '</b>Đã kiểm tra (' + phanTram(tl, K.tong.tong) + '%)</div>' +
@@ -5700,6 +5700,10 @@ function veTongHop() {
   });
   goc.querySelector('.thExcel').onclick = () => xuatExcelTongHop(K);
   goc.querySelector('.thPdf').onclick = () => inTongHop(K);
+  const nutB2 = goc.querySelector('.thB2');
+  if (nutB2) nutB2.onclick = () => xuatBang2(K.nam, K.thang);
+  const nutB2x = goc.querySelector('.thB2x');
+  if (nutB2x) nutB2x.onclick = () => xuatExcelBang2(K.nam, K.thang);
 }
 
 // Du lieu (ban ve, binh tu ve, ket qua Excel/phieu) nap khong dong bo: bang dang
@@ -5886,6 +5890,175 @@ const btnKT = document.querySelector('#kiemTraBtn');
 if (btnKT) btnKT.onclick = () => moKiemTra();
 // mo thang danh sach tu duong link (danh dau tren dien thoai): ...?kiemtra
 if (/[?&]kiemtra\b/.test(location.search)) { const cho = setInterval(() => { if (state.data && state.data.items) { clearInterval(cho); moKiemTra(); } }, 500); }
+
+// ---- BANG II theo mau don vi (PCCCIMR T12): chia KIP -> cao trinh; binh lay tu app
+// (dung 250 binh theo so do + ket qua thang), cac thiet bi khac lay tu data/bang2.json.
+// Mot ham tinh du lieu dung chung cho ban in PDF va file Excel.
+let BANG2 = null;
+async function napBang2() {
+  if (BANG2) return BANG2;
+  const r = await fetch(duongDL('bang2.json?v=') + Date.now());
+  if (!r.ok) throw new Error('Không có cấu hình Bảng II cho nhà máy này');
+  return (BANG2 = await r.json());
+}
+const nhomBinh = l => (/^CO2/.test(l) ? 'CO2' : /FM/i.test(l) ? 'FM200' : 'BỘT');
+const hayGap = ds => { const c = {}; let tot = ''; for (const x of ds) if (x) { c[x] = (c[x] || 0) + 1; if (!tot || c[x] > c[tot]) tot = x; } return tot; };
+const B2_DAU = ['STT', 'Tên phương tiện', 'Đơn vị tính', 'Số lượng', 'Ngày, tháng, năm kiểm tra, bảo quản, bảo dưỡng',
+  'Đánh giá tình trạng hoạt động', 'Người được phân công quản lý\n(Ký, ghi rõ họ tên)', 'Ghi chú'];
+// -> { cf, dong: [{k: 'kip'|'tang'|'nhom'|'binh'|'khac', c: [8 o]}], luuY: [] }
+async function duLieuBang2(nam, thang) {
+  const cf = await napBang2();
+  const api = kqApiNam(nam);
+  const tatCa = dsPhuongTien('binh');
+  const soCua = p => { const it = p.khoa.startsWith('i:') && state.data.items.find(i => 'i:' + i.id === p.khoa); return it && it.so != null ? it.so : 9999; };
+  const DG = cf.danh_gia || {};
+  const goc = n => (DG[n] || DG['BỘT'] || '').replace(/\s*[\d,.]+\s*kg/i, '').replace(/\/Đạt$/, '');
+  const dgBinh = (p, r) => {
+    if (r.tt === 'dat') return goc(nhomBinh(p.loai)) + '/Đạt';
+    if (r.tt === 'khong') { const v = ktLay(p.khoa, nam, thang); return goc(nhomBinh(p.loai)) + '/Không đạt' + (v && v.lyDo ? ': ' + v.lyDo : ''); }
+    return '';
+  };
+  const dong = [], luuY = [];
+  for (const kip of cf.kip) {
+    dong.push({ k: 'kip', c: [kip.ma, kip.ten] });
+    for (const t of kip.tang) {
+      dong.push({ k: 'tang', c: [t.la_ma, t.tieu_de] });
+      const f = state.data.floors.find(x => Math.abs(x.elevation - t.el) < 0.6);
+      if (!f) continue;
+      const thu = ['BỘT', 'CO2', 'FM200'];
+      const ds = tatCa.filter(p => p.f.page === f.page)
+        .sort((a, b) => thu.indexOf(nhomBinh(a.loai)) - thu.indexOf(nhomBinh(b.loai)) || soCua(a) - soCua(b) || a.ky.localeCompare(b.ky));
+      const kq = new Map(ds.map(p => [p.khoa, kqThang(p, nam, thang, api)]));
+      const binh = (stt, p) => { const r = kq.get(p.khoa);
+        if (r.tt === 'khong') luuY.push(p.ky + ' (' + t.tieu_de.replace(/^Cao trình\s*/, 'CT ') + '): ' + (dgBinh(p, r).split('/Không đạt').pop().replace(/^:\s*/, '') || 'không đạt'));
+        return { k: 'binh', c: [stt, p.ky, 'Bình', 1, r.ngay || '', dgBinh(p, r), r.nguoi || '', r.tt === 'chua' ? 'Chưa kiểm tra' : ''] }; };
+      const ngayTang = hayGap([...kq.values()].map(r => r.ngay)), nguoiTang = hayGap([...kq.values()].map(r => r.nguoi));
+      let stt = 0;
+      if (t.kieu === 'nhom') {
+        for (const n of thu) {
+          const g = ds.filter(p => nhomBinh(p.loai) === n);
+          if (!g.length) continue;
+          stt++;
+          const ten = (t.nhom_ten || []).find(x => (n === 'CO2') === /co2/i.test(x.ten));
+          const rs = g.map(p => kq.get(p.khoa));
+          const xong = rs.some(r => r.tt === 'dat' || r.tt === 'khong');
+          dong.push({ k: 'nhom', c: [stt, ten ? ten.ten : (n === 'CO2' ? 'Bình chữa cháy Khí CO2' : 'Bình chữa cháy bột MFZL8'), 'Bình', g.length,
+            hayGap(rs.map(r => r.ngay)), xong ? goc(n) + (rs.some(r => r.tt === 'khong') ? '/có bình không đạt' : '/Đạt') : '', hayGap(rs.map(r => r.nguoi)), ''] });
+          g.forEach((p, i) => dong.push(binh(stt + '.' + (i + 1), p)));
+        }
+      } else {
+        for (const p of ds) dong.push(binh(++stt, p));
+      }
+      for (const x of t.khac) {
+        dong.push({ k: 'khac', c: [++stt, x.ten, x.dv, isNaN(+x.sl) ? x.sl : +x.sl, ngayTang, ngayTang ? x.dg : '', nguoiTang, x.gc] });
+      }
+    }
+  }
+  return { cf, dong, luuY };
+}
+
+async function xuatBang2(nam, thang) {
+  let B;
+  try { B = await duLieuBang2(nam, thang); } catch (e) { alert(e.message); return; }
+  const td = (v, c) => '<td' + (c ? ' class="' + c + '"' : '') + '>' + esc(v == null ? '' : v) + '</td>';
+  let than = '';
+  for (const d of B.dong) {
+    const c = d.c;
+    if (d.k === 'kip') than += '<tr><td class="c"><b>' + esc(c[0]) + '</b></td><td colspan="7" class="c"><b>' + esc(c[1]) + '</b></td></tr>';
+    else if (d.k === 'tang') than += '<tr><td><b>' + esc(c[0]) + '</b></td><td colspan="7"><b>' + esc(c[1]) + '</b></td></tr>';
+    else than += '<tr>' + td(c[0], 'c') + td(c[1]) + td(c[2], 'c') + td(c[3], 'c') + td(c[4], 'c') + td(c[5], 'i') + td(c[6], 'c') + td(c[7], 'c i') + '</tr>';
+  }
+  const rong = [6, 22, 6, 6, 10, 26, 15, 9];
+  const dau = '<tr>' + B2_DAU.map((x, i) => '<th style="width:' + rong[i] + '%">' + esc(x).replace('\n', '<br>') + '</th>').join('') + '</tr>' +
+    '<tr class="so"><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td></td></tr>';
+  const html = '<!doctype html><html><head><meta charset="utf-8"><title>Bang II PCCC IMR T' + thang + '-' + nam + '</title><style>' +
+    '@page{size:letter portrait;margin:14mm 11mm 14mm 11mm}body{font-family:"Times New Roman",serif;font-size:11.5px;color:#000;margin:0}' +
+    'h1{font-size:13px;text-align:center;margin:0 0 2px}h2{font-size:12.5px;text-align:center;margin:0 0 4px;line-height:1.3}.thang{text-align:center;font-style:italic;margin-bottom:6px}' +
+    'table{width:100%;border-collapse:collapse;table-layout:fixed}thead{display:table-header-group}tr{page-break-inside:avoid}' +
+    'th,td{border:1px solid #000;padding:2px 3px;vertical-align:middle;word-wrap:break-word}th{font-weight:bold;text-align:center}' +
+    'td.c{text-align:center}td.i{font-style:italic}tr.so td{text-align:center;font-style:italic;padding:0}' +
+    '.luu{margin-top:8px;font-size:12px}.luu b{font-style:italic}</style></head><body>' +
+    '<h1>BẢNG II</h1><h2>' + esc(B.cf.tieu_de) + '</h2><div class="thang">Tháng ' + thang + '/' + nam + '</div>' +
+    '<table><thead>' + dau + '</thead><tbody>' + than + '</tbody></table>' +
+    (B.luuY.length ? '<div class="luu"><b>Lưu ý:</b><br>' + B.luuY.map(x => '- ' + esc(x)).join('<br>') + '</div>' : '') +
+    '</body></html>';
+  let ifr = document.getElementById('khungIn');
+  if (ifr) ifr.remove();
+  ifr = document.createElement('iframe');
+  ifr.id = 'khungIn';
+  ifr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+  document.body.appendChild(ifr);
+  ifr.contentDocument.open(); ifr.contentDocument.write(html); ifr.contentDocument.close();
+  setTimeout(() => { ifr.contentWindow.focus(); ifr.contentWindow.print(); }, 300);
+}
+
+// ---- Bang II ra Excel dung mau (ke khung, chu dam/nghieng, gop o, lap dong tieu de khi in)
+function napExcelJS() {
+  if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+  return new Promise((ok, loi) => {
+    const s = document.createElement('script'); s.src = './vendor/exceljs.min.js';
+    s.onload = () => ok(window.ExcelJS); s.onerror = () => loi(new Error('Không nạp được thư viện Excel'));
+    document.head.appendChild(s);
+  });
+}
+async function taoExcelBang2(nam, thang) {
+  const [EJ, B] = await Promise.all([napExcelJS(), duLieuBang2(nam, thang)]);
+  const wb = new EJ.Workbook();
+  const ws = wb.addWorksheet('Bang II T' + thang, {
+    pageSetup: { paperSize: 1, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0,
+      margins: { left: 0.4, right: 0.4, top: 0.55, bottom: 0.55, header: 0.3, footer: 0.3 }, printTitlesRow: '5:6' },
+    headerFooter: { oddFooter: '&C&P' }
+  });
+  ws.columns = [8, 30, 8, 8, 13, 38, 22, 13].map(w => ({ width: w }));
+  const F = { name: 'Times New Roman', size: 11 };
+  const KHUNG = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+  const giua = { vertical: 'middle', horizontal: 'center', wrapText: true }, trai = { vertical: 'middle', horizontal: 'left', wrapText: true };
+  const tieuDe = (r, txt, cao, sz) => { ws.mergeCells(r, 1, r, 8); const c = ws.getCell(r, 1); c.value = txt;
+    c.font = { ...F, bold: true, size: sz || 12 }; c.alignment = giua; ws.getRow(r).height = cao; };
+  tieuDe(1, 'BẢNG II', 18, 13);
+  tieuDe(2, B.cf.tieu_de, 66);
+  ws.mergeCells(3, 1, 3, 8); Object.assign(ws.getCell(3, 1), { value: 'Tháng ' + thang + '/' + nam });
+  ws.getCell(3, 1).font = { ...F, italic: true }; ws.getCell(3, 1).alignment = giua;
+  const r5 = ws.getRow(5); r5.values = B2_DAU; r5.height = 72;
+  const r6 = ws.getRow(6); r6.values = ['1', '2', '3', '4', '5', '6', '7', ''];
+  for (const [row, dam] of [[r5, true], [r6, false]]) row.eachCell({ includeEmpty: true }, c => {
+    c.font = { ...F, bold: dam, italic: !dam }; c.alignment = giua; c.border = KHUNG; });
+  let r = 7;
+  for (const d of B.dong) {
+    const row = ws.getRow(r);
+    if (d.k === 'kip' || d.k === 'tang') {
+      row.getCell(1).value = d.c[0]; ws.mergeCells(r, 2, r, 8); row.getCell(2).value = d.c[1];
+      for (let i = 1; i <= 8; i++) { const c = row.getCell(i); c.font = { ...F, bold: true }; c.border = KHUNG;
+        c.alignment = d.k === 'kip' ? giua : (i === 1 ? giua : trai); }
+    } else {
+      row.values = d.c.map(v => (v == null ? '' : v));
+      for (let i = 1; i <= 8; i++) {
+        const c = row.getCell(i); c.border = KHUNG;
+        c.font = { ...F, italic: i === 6 || i === 8 };
+        c.alignment = i === 2 || i === 6 ? trai : giua;
+      }
+      const dai = String(d.c[5] || '').length;           // cot danh gia rong ~42 ky tu/dong
+      row.height = !dai ? 18 : Math.max(30, Math.ceil(dai / 40) * 15 + 4);
+    }
+    r++;
+  }
+  if (B.luuY.length) {
+    r++;
+    ws.getCell(r, 1).value = 'Lưu ý:'; ws.getCell(r, 1).font = { ...F, bold: true, italic: true };
+    for (const x of B.luuY) { r++; ws.mergeCells(r, 2, r, 8); ws.getCell(r, 2).value = '- ' + x; ws.getCell(r, 2).font = F; }
+  }
+  return wb;
+}
+async function xuatExcelBang2(nam, thang) {
+  let wb;
+  try { wb = await taoExcelBang2(nam, thang); } catch (e) { alert(e.message); return; }
+  const buf = await wb.xlsx.writeBuffer();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  a.download = 'Bang II PCCC IMR T' + String(thang).padStart(2, '0') + '-' + nam + '.xlsx';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
 
 // ---- xuat Excel (SheetJS, nap khi can)
 function napSheetJS() {
@@ -8557,6 +8730,8 @@ window.IALY = {
   oLuoi(x, z) { return wk.luoi ? (wk.luoi.trong(x, z) ? 1 : 0) : -1; },
   moThe(id) { const it = state.data.items.find(x => x.id === id); if (it) showInfo(it); return !!it; },
   dsThay() { moDsThayMoi(); return dsThayMoi().length; },
+  async bang2Excel(nam, thang) { const wb = await taoExcelBang2(nam, thang); const b = new Uint8Array(await wb.xlsx.writeBuffer()); let t = ''; for (let i = 0; i < b.length; i += 8192) t += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(t); },
+  bang2(nam, thang) { return xuatBang2(nam || TH.nam, thang || TH.thang); },
   tongHop(nam, thang) { if (nam) TH.nam = nam; if (thang) TH.thang = thang; veTongHop(); const K = $('#tongHop')._k; return { tong: K.tong, tang: K.dsTang.map(g => [g.f.name, g.tong, g.dat, g.khong, g.chua]), thangs: K.thangs }; },
   thuChatLuong(n, dt) { for (let i = 0; i < n; i++) chinhChatLuong(dt); return this.chatLuong(); },
   chatLuong() { return { bac: CL.bac, ema: +(CL.ema * 1000).toFixed(1), ao: state.aoDiBo !== false, tiLe: renderer.getPixelRatio(), bong: renderer.shadowMap.enabled }; },

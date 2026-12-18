@@ -1,0 +1,837 @@
+{
+ "kip": [
+  {
+   "ma": "A",
+   "ten": "KÍP 1",
+   "tang": [
+    {
+     "la_ma": "I",
+     "tieu_de": "Cao trình 288,30m",
+     "el": 288.3,
+     "kieu": "rieng",
+     "khac": [
+      {
+       "ten": "Đèn chiếu sáng sự cố",
+       "dv": "Cái",
+       "sl": "3",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn chỉ dẫn thoát nạn (EXIT)",
+       "dv": "Cái",
+       "sl": "1",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Vòi chữa cháy",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Lăng chữa cháy",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo khói",
+       "dv": "Cái",
+       "sl": "6",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo khói báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Nút ấn báo cháy",
+       "dv": "Cái",
+       "sl": "1",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Còi, Đèn báo cháy kết hợp",
+       "dv": "Cái",
+       "sl": "1",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      }
+     ]
+    },
+    {
+     "la_ma": "II",
+     "tieu_de": "Cao trình 348,00m",
+     "el": 348.0,
+     "kieu": "rieng",
+     "khac": [
+      {
+       "ten": "Đèn chiếu sáng sự cố",
+       "dv": "Cái",
+       "sl": "13",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn chiếu sáng sự cố (loại chống cháy nổ)",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn chỉ dẫn thoát nạn (EXIT)",
+       "dv": "Cái",
+       "sl": "6",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Vòi chữa cháy",
+       "dv": "Cái",
+       "sl": "10",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Lăng chữa cháy",
+       "dv": "Cái",
+       "sl": "4",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo khói",
+       "dv": "Cái",
+       "sl": "6",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo khói báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo nhiệt",
+       "dv": "Cái",
+       "sl": "14",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo nhiệt báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Nút ấn báo cháy",
+       "dv": "Cái",
+       "sl": "7",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Còi, Đèn báo cháy kết hợp",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "B",
+   "ten": "KÍP 2",
+   "tang": [
+    {
+     "la_ma": "III",
+     "tieu_de": "Cao trình 339.10",
+     "el": 339.1,
+     "kieu": "nhom",
+     "khac": [
+      {
+       "ten": "Đèn chiếu sáng sự cố",
+       "dv": "Cái",
+       "sl": "23",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn chỉ dẫn thoát nạn (EXIT)",
+       "dv": "Cái",
+       "sl": "9",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": "Tắt nguồn AC trong 2h"
+      },
+      {
+       "ten": "Vòi chữa cháy",
+       "dv": "Cái",
+       "sl": "6",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Lăng chữa cháy",
+       "dv": "Cái",
+       "sl": "6",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo khói",
+       "dv": "Cái",
+       "sl": "33",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo khói báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Nút ấn báo cháy",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Còi, Đèn báo cháy kết hợp",
+       "dv": "Cái",
+       "sl": "10",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn di tản khẩn cấp",
+       "dv": "Cái",
+       "sl": "8",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Tủ báo cháy và chữa cháy khí FM200",
+       "dv": "Cái",
+       "sl": "4",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Tủ báo cháy trung tâm",
+       "dv": "Cái",
+       "sl": "1",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Bộ đồ chống cháy",
+       "dv": "Bộ",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Chuông báo cháy",
+       "dv": "Cái",
+       "sl": "4",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      }
+     ],
+     "nhom_ten": [
+      {
+       "ten": "Bình chữa cháy bột MFZL8",
+       "dg": "Kiểm tra loa vòi tốt, không bị tắc, vỏ không rỉ sét, kim chỉ thị áp lực xanh"
+      }
+     ]
+    },
+    {
+     "la_ma": "IV",
+     "tieu_de": "Cao trình 331.40",
+     "el": 331.4,
+     "kieu": "nhom",
+     "khac": [
+      {
+       "ten": "Đèn chiếu sáng sự cố",
+       "dv": "Cái",
+       "sl": "14",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn chỉ dẫn thoát nạn (EXIT)",
+       "dv": "Cái",
+       "sl": "8",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": "Tắt nguồn AC trong 2h"
+      },
+      {
+       "ten": "Vòi chữa cháy",
+       "dv": "Cái",
+       "sl": "6",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Lăng chữa cháy",
+       "dv": "Cái",
+       "sl": "6",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo khói",
+       "dv": "Cái",
+       "sl": "26",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo khói báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Nút ấn báo cháy",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Còi, Đèn báo cháy kết hợp",
+       "dv": "Cái",
+       "sl": "4",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn di tản khẩn cấp",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Tủ báo cháy và chữa cháy khí FM200",
+       "dv": "Cái",
+       "sl": "1",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Chuông báo cháy",
+       "dv": "Cái",
+       "sl": "1",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      }
+     ],
+     "nhom_ten": [
+      {
+       "ten": "Bình chữa cháy bột MFZL8",
+       "dg": "Kiểm tra loa vòi tốt, không bị tắc, vỏ không rỉ sét, kim chỉ thị áp lực xanh"
+      },
+      {
+       "ten": "Bình chữa cháy Khí CO2",
+       "dg": "Kiểm tra loa vòi tốt không bị tắc, vỏ không rỉ sét, cân đủ trọng lượng"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "C",
+   "ten": "KÍP 3",
+   "tang": [
+    {
+     "la_ma": "V",
+     "tieu_de": "Cao trình 323,70",
+     "el": 323.7,
+     "kieu": "rieng",
+     "khac": [
+      {
+       "ten": "Đèn chiếu sáng sự cố",
+       "dv": "Cái",
+       "sl": "22",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn chỉ dẫn thoát nạn (EXIT)",
+       "dv": "Cái",
+       "sl": "9",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": "Tắt nguồn AC trong 2h"
+      },
+      {
+       "ten": "Vòi chữa cháy",
+       "dv": "Cái",
+       "sl": "8",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Lăng chữa cháy",
+       "dv": "Cái",
+       "sl": "8",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo khói",
+       "dv": "Cái",
+       "sl": "11",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo khói báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo nhiệt",
+       "dv": "Cái",
+       "sl": "6",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo nhiệt báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Nút ấn báo cháy",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Còi, Đèn báo cháy kết hợp",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Tủ báo cháy và chữa cháy khí FM200",
+       "dv": "Cái",
+       "sl": "1",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn báo cháy",
+       "dv": "Cái",
+       "sl": "1",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      }
+     ]
+    },
+    {
+     "la_ma": "VI",
+     "tieu_de": "Cao trình 316,60",
+     "el": 316.6,
+     "kieu": "rieng",
+     "khac": [
+      {
+       "ten": "Đèn chiếu sáng sự cố",
+       "dv": "Cái",
+       "sl": "13",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn chỉ dẫn thoát nạn (EXIT)",
+       "dv": "Cái",
+       "sl": "8",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": "Tắt nguồn AC trong 2h"
+      },
+      {
+       "ten": "Vòi chữa cháy",
+       "dv": "Cái",
+       "sl": "6",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Lăng chữa cháy",
+       "dv": "Cái",
+       "sl": "6",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo khói",
+       "dv": "Cái",
+       "sl": "16",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo khói báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo nhiệt",
+       "dv": "Cái",
+       "sl": "6",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo nhiệt báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Nút ấn báo cháy",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Còi, Đèn báo cháy kết hợp",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "D",
+   "ten": "KÍP 4",
+   "tang": [
+    {
+     "la_ma": "VII",
+     "tieu_de": "Cao trình 309,3m",
+     "el": 309.3,
+     "kieu": "nhom",
+     "khac": [
+      {
+       "ten": "Trang phục PCCC (quần áo chữa cháy, găng tay chữa cháy, mũ chữa cháy, ủng chữa cháy)",
+       "dv": "Bộ",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Trang phục PCCC (quần, áo chữa cháy)",
+       "dv": "Bộ",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Bình OXY",
+       "dv": "Bộ",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài không bị vỡ bẹp, lão hóa, dây đeo nguyên vẹn. Kiểm tra độ kín của bình khí, ống dẫn khí, mặt trùm. Kiểm tra áp suất trong bình lần lượt: 225bar và 280bar.",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn pin",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn chiếu sáng sự cố",
+       "dv": "Cái",
+       "sl": "24",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn chỉ dẫn thoát nạn (EXIT)",
+       "dv": "Cái",
+       "sl": "15",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": "Tắt nguồn AC trong 2h"
+      },
+      {
+       "ten": "Vòi chữa cháy",
+       "dv": "Cái",
+       "sl": "5",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Lăng chữa cháy",
+       "dv": "Cái",
+       "sl": "5",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo khói có địa chỉ",
+       "dv": "Cái",
+       "sl": "6",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo khói báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo khói",
+       "dv": "Cái",
+       "sl": "12",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo khói báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo nhiệt có địa chỉ",
+       "dv": "Cái",
+       "sl": "5",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo nhiệt báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo khói Bean",
+       "dv": "Bộ",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo khói báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Nút ấn báo cháy",
+       "dv": "Cái",
+       "sl": "3",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Còi, Đèn báo cháy kết hợp",
+       "dv": "Bộ",
+       "sl": "3",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Tủ báo cháy và chữa cháy khí FM200 (tủ, nút kích hoạt, nút dừng)",
+       "dv": "Bộ",
+       "sl": "1",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      }
+     ],
+     "nhom_ten": [
+      {
+       "ten": "Bình chữa cháy bột MFZL8",
+       "dg": "Kiểm tra loa vòi tốt, không bị tắc, vỏ không rỉ sét, kim chỉ thị áp lực xanh"
+      },
+      {
+       "ten": "BÌNH CO2",
+       "dg": "Kiểm tra loa vòi tốt, không bị tắc, vỏ không rỉ sét, kim chỉ thị áp lực xanh"
+      }
+     ]
+    },
+    {
+     "la_ma": "VIII",
+     "tieu_de": "Cao trình 292,7m",
+     "el": 292.7,
+     "kieu": "nhom",
+     "khac": [
+      {
+       "ten": "Đèn chiếu sáng sự cố",
+       "dv": "Cái",
+       "sl": "15",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn chỉ dẫn thoát nạn (EXIT)",
+       "dv": "Cái",
+       "sl": "10",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": "Tắt nguồn AC trong 2h"
+      },
+      {
+       "ten": "Vòi chữa cháy",
+       "dv": "Cái",
+       "sl": "4",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Lăng chữa cháy",
+       "dv": "Cái",
+       "sl": "4",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo khói có địa chỉ",
+       "dv": "Cái",
+       "sl": "21",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo khói báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo nhiệt chống nổ",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo khói báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Nút ấn báo cháy",
+       "dv": "Cái",
+       "sl": "3",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Còi, Đèn báo cháy kết hợp",
+       "dv": "Cái",
+       "sl": "3",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      }
+     ],
+     "nhom_ten": [
+      {
+       "ten": "Bình chữa cháy bột MFZL8",
+       "dg": "Kiểm tra loa vòi tốt, không bị tắc, vỏ không rỉ sét, kim chỉ thị áp lực xanh"
+      },
+      {
+       "ten": "Bình chữa cháy Khí CO2",
+       "dg": "Kiểm tra loa vòi tốt không bị tắc, vỏ không rỉ sét, cân đủ trọng lượng 15,5 kg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "E",
+   "ten": "KÍP 5",
+   "tang": [
+    {
+     "la_ma": "IX",
+     "tieu_de": "Cao trình 303,90m",
+     "el": 303.9,
+     "kieu": "nhom",
+     "khac": [
+      {
+       "ten": "Đèn chiếu sáng sự cố",
+       "dv": "Cái",
+       "sl": "9",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn chỉ dẫn thoát nạn (EXIT)",
+       "dv": "Cái",
+       "sl": "9",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": "Tắt nguồn AC trong 2h"
+      },
+      {
+       "ten": "Vòi chữa cháy",
+       "dv": "Cái",
+       "sl": "5",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Lăng chữa cháy",
+       "dv": "Cái",
+       "sl": "5",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo khói",
+       "dv": "Cái",
+       "sl": "23",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo khói báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo nhiệt",
+       "dv": "Cái",
+       "sl": "6",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo nhiệt báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Nút ấn báo cháy",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Còi, Đèn báo cháy kết hợp",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Tủ báo cháy và chữa cháy Máy Phát",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      }
+     ],
+     "nhom_ten": [
+      {
+       "ten": "Bình chữa cháy bột MFZL8",
+       "dg": "Kiểm tra loa vòi tốt, không bị tắc, vỏ không rỉ sét, kim chỉ thị áp lực xanh"
+      }
+     ]
+    },
+    {
+     "la_ma": "X",
+     "tieu_de": "Cao trình 298,30m",
+     "el": 298.3,
+     "kieu": "nhom",
+     "khac": [
+      {
+       "ten": "Đèn chiếu sáng sự cố",
+       "dv": "Cái",
+       "sl": "13",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Đèn chỉ dẫn thoát nạn (EXIT)",
+       "dv": "Cái",
+       "sl": "7",
+       "dg": "Kiểm tra bằng mắt thường, thử sáng tốt",
+       "gc": "Tắt nguồn AC trong 2h"
+      },
+      {
+       "ten": "Vòi chữa cháy",
+       "dv": "Cái",
+       "sl": "4",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Lăng chữa cháy",
+       "dv": "Cái",
+       "sl": "4",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường",
+       "gc": ""
+      },
+      {
+       "ten": "Đầu báo khói",
+       "dv": "Cái",
+       "sl": "20",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động các đầu báo khói báo tín hiệu tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Nút ấn báo cháy",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      },
+      {
+       "ten": "Còi, Đèn báo cháy kết hợp",
+       "dv": "Cái",
+       "sl": "2",
+       "dg": "Kiểm tra tình trạng bên ngoài bình thường, thử hoạt động tốt",
+       "gc": ""
+      }
+     ],
+     "nhom_ten": [
+      {
+       "ten": "Bình chữa cháy bột MFZL8",
+       "dg": "Kiểm tra loa vòi tốt, không bị tắc, vỏ không rỉ sét, kim chỉ thị áp lực xanh"
+      },
+      {
+       "ten": "BÌNH CO2",
+       "dg": "Kiểm tra loa vòi tốt, không bị tắc, vỏ không rỉ sét, kim chỉ thị áp lực xanh"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "danh_gia": {
+  "BỘT": "Kiểm tra loa vòi tốt, không bị tắc, vỏ không rỉ sét, kim chỉ thị áp lực xanh/Đạt",
+  "CO2": "Kiểm tra loa vòi tốt không bị tắc, vỏ không rỉ sét, cân đủ trọng lượng 15,3kg/Đạt",
+  "FM200": "Kiểm tra vỏ không rỉ sét, kim chỉ thị áp lực xanh"
+ },
+ "tieu_de": "BÌNH CHỮA CHÁY CÁC LOẠI, THIẾT BỊ BÁO CHÁY ĐỘC LẬP, THIẾT BỊ THUỘC HỆ THỐNG BÁO CHÁY, THIẾT BỊ THUỘC HỆ THỐNG LOA THÔNG BÁO VÀ HƯỚNG DẪN THOÁT NẠN, THIẾT BỊ THUỘC HỆ THỐNG CHỮA CHÁY, ĐÈN, PHƯƠNG TIỆN CHIẾU SÁNG SỰ CỐ, CHỈ DẪN THOÁT NẠN NMTĐ IALY MR"
+}
