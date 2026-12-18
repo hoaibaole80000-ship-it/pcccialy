@@ -1673,12 +1673,12 @@
   {
    "id": "IA-EL332G-094",
    "floor": 10,
-   "type": "FM200",
+   "type": "ABC8",
    "bx": -59.4,
    "by": 364.92,
    "room": null,
-   "ma": "THB5-FM200-B02",
-   "ky": "Bình khí THB5-FM200-B02"
+   "ma": "B01",
+   "ky": "BỘT-▼332-GBA-001-PX1"
   },
   {
    "id": "IA-EL332G-095",
@@ -1689,16 +1689,6 @@
    "room": null,
    "ma": "B03",
    "ky": "BỘT-▼332-GBA-003-PX1"
-  },
-  {
-   "id": "IA-EL332G-096",
-   "floor": 10,
-   "type": "FM200",
-   "bx": -91.8,
-   "by": 360.66,
-   "room": null,
-   "ma": "THB5-FM200-B01",
-   "ky": "Bình khí THB5-FM200-B01"
   },
   {
    "id": "IA-EL332G-097",
@@ -1885,12 +1875,12 @@
   {
    "id": "IA-EL327G-116",
    "floor": 11,
-   "type": "FM200",
+   "type": "ABC8",
    "bx": -57.18,
    "by": -108.72,
    "room": null,
-   "ma": "DC-FM200-B01",
-   "ky": "Bình khí DC-FM200-B01"
+   "ma": "B06",
+   "ky": "BỘT-▼327-GBA-006-PX1"
   },
   {
    "id": "IA-EL327G-117",

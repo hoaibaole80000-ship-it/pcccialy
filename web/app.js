@@ -5537,7 +5537,7 @@ function dsPhuongTien(loc) {
       const ma = maCuaVat(o, f, dem[k]) || o.id;
       ra.push({ khoa: 'c:' + o.id, f, loai, obj: o,
                 ten: o.type === 'bin' ? (TEN_PT[loai] || 'Bình chữa cháy') : (TEN_PT[o.type] || o.name),
-                ky: kyMaHieu(loai, f, ma, !!o.ma), viTri: '' });
+                ky: o.ky || kyMaHieu(loai, f, ma, !!o.ma), viTri: '' });
     }
   }
   return loc === 'binh' ? ra.filter(p => LA_BINH(p.loai)) : ra;
@@ -6177,7 +6177,7 @@ function showInfoVe(mesh) {
                                : (TEN_PT[o.type] || o.name);
   const loai = o.type === 'bin' ? (o.binh || 'ABC8') : o.type;
   const ma = mesh.userData.maSo || o.id;
-  veTheKiemTra('c:' + o.id, f.page, ten, kyMaHieu(loai, f, ma, !!o.ma),
+  veTheKiemTra('c:' + o.id, f.page, ten, o.ky || kyMaHieu(loai, f, ma, !!o.ma),
     f.name + ' — X ' + (o.u0 * sM).toFixed(1) + ' m · Y ' + (o.v0 * sM).toFixed(1) + ' m');
 }
 
