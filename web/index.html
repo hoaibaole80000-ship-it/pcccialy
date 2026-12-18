@@ -186,7 +186,34 @@
   #tongHop .thGhi{font-size:11px;color:var(--muted);margin-top:8px}
   @media (max-width:760px){#tongHop{padding:8px}#tongHop .thKhung{padding:12px 10px}#tongHop .thSo{grid-template-columns:repeat(3,1fr)}#tongHop .thSo b{font-size:18px}#tongHop .thXuat,#tongHop .thLoc,#tongHop .thThangs{margin-left:0}#tongHop .thCot{gap:2px}#tongHop .thCot .pc{font-size:8.5px}#tongHop .thBang{font-size:11.5px}#tongHop .thBang th:nth-child(3),#tongHop .thBang td:nth-child(3){display:none}
     #tongHop .thBang th:nth-child(7),#tongHop .thBang td:nth-child(7){display:none}}
-  #dhint{position:absolute;left:50%;transform:translateX(-50%);bottom:42px;background:#0b0e13e6;
+  /* Danh sach kiem tra hang thang — dung tren dien thoai */
+  #ktBang{position:fixed;inset:0;z-index:60;background:#05080cd0;display:none;justify-content:center;align-items:stretch}
+  #ktBang .ktKhung{width:min(640px,100%);background:var(--panel);display:flex;flex-direction:column;padding:10px 12px;gap:8px;overflow:hidden}
+  #ktBang .ktDau{display:flex;align-items:center;gap:8px;font-size:16px}
+  #ktBang .ktDau b{flex:1}
+  #ktBang .close{cursor:pointer;color:var(--muted);font-size:20px;padding:0 6px}
+  #ktBang select,#ktBang input{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 10px;font-size:15px}
+  #ktBang .ktNguoi{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  #ktBang .ktNguoi input{flex:1}
+  #ktBang .ktTien{position:relative;height:22px;background:#0f141a;border-radius:11px;overflow:hidden}
+  #ktBang .ktTien i{position:absolute;left:0;top:0;bottom:0;background:var(--ok)}
+  #ktBang .ktTien span{position:relative;display:block;text-align:center;font-size:12.5px;line-height:22px;font-weight:600}
+  #ktBang .ktTat{padding:12px;font-size:15px;background:#1d3a24;border-color:#2f6a3c;color:#c8f0d0}
+  #ktBang .ktTat:disabled{opacity:.4}
+  #ktTT{font-size:12px}#ktTT.cho{color:#e0b05f}#ktTT.xong{color:var(--muted)}
+  #ktBang .ktDs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:30px}
+  #ktBang .ktDong{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px}
+  #ktBang .ktDong.dat{border-color:#2f6a3c;background:#16261b}
+  #ktBang .ktDong.khong{border-color:#7a2f2b;background:#2a1716}
+  #ktBang .ktSo{min-width:64px;font-size:17px;font-weight:700;text-align:center}
+  #ktBang .ktTen{flex:1;font-size:13px;line-height:1.35;min-width:0}
+  #ktBang .ktTen small{display:block;color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #ktBang .ktTen .ktKq{color:#cfe0ee;white-space:normal}
+  #ktBang .ktD,#ktBang .ktK{width:52px;height:46px;font-size:22px;border-radius:10px;padding:0;opacity:.55}
+  #ktBang .ktD.on{opacity:1;background:#2f6a3c;border-color:#3fb950}
+  #ktBang .ktK.on{opacity:1;background:#7a2f2b;border-color:#f85149}
+  #ktBang .ktLy{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 6px 70px}
+  #ktBang .ktLy button{font-size:13px;padding:9px 10px;background:#2a1716;border-color:#7a2f2b}  #dhint{position:absolute;left:50%;transform:translateX(-50%);bottom:42px;background:#0b0e13e6;
     border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:12px;display:none}
 </style>
 </head>
@@ -363,6 +390,7 @@
           <button id="walk">🚶 Góc nhìn thứ nhất</button>
           <button id="walk3">🧍 Góc nhìn thứ ba</button>
           <button id="dsThay">🔄 Bình đã thay mới</button>
+          <button id="kiemTraBtn" class="pri">📋 Kiểm tra bình tháng</button>
           <button id="tongHopBtn">📊 Tổng hợp kiểm tra tháng</button>
           <button id="reset" style="display:none" class="pri">Góc nhìn mặc định</button>
           <button id="csv" style="display:none">Xuất CSV</button>
@@ -388,7 +416,7 @@
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.js" } }
 </script>
-<script type="module" src="./app.js?v=1793856991"></script>
+<script type="module" src="./app.js?v=1797587332"></script>
 <div id="wkHud" style="display:none;position:fixed;left:50%;bottom:26px;transform:translateX(-50%);
      background:rgba(16,21,28,.88);border:1px solid #2b3540;border-radius:10px;padding:10px 16px;
      color:#e6edf3;font:13px/1.5 system-ui;z-index:50;text-align:center;min-width:280px"></div>

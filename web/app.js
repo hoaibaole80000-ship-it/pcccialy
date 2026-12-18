@@ -5387,6 +5387,10 @@ function veTheKiemTra(khoa, page, tenPT, ky, ghiChu) {
     const v = api[t] && api[t][chuanTen(ky)];
     if (coKqBang(v, nam, t)) ngoai[t] = v;
   }
+  for (let t = 1; t <= 12; t++) {                 // ket qua bam tren danh sach kiem tra (uu tien hon Excel)
+    const v = ktLay(khoa, nam, t);
+    if (v) ngoai[String(t)] = v;
+  }
   for (let i = 0; i < 12; i++) {
     // o nao go tay thi lay o do, o de trong thi lay theo bang/phieu
     const tay = dn.hang[i] || {};
@@ -5551,7 +5555,7 @@ function kqThang(p, nam, t, api) {
   if (!tay && d.hang && d.hang[t - 1] && String(d.hang[t - 1].ngay || '').endsWith('/' + nam)) tay = d.hang[t - 1];
   tay = tay || {};
   const vb = (api[String(t)] || {})[chuanTen(p.ky)];
-  const tu = (coKqBang(vb, nam, t) ? vb : null) ||
+  const tu = ktLay(p.khoa, nam, t) || (coKqBang(vb, nam, t) ? vb : null) ||
              (nam === nay.getFullYear() ? (KQ_PHIEU[p.khoa] || {})[String(t)] : null) || {};
   const r = { ngay: tay.ngay || tu.ngay || '', kq: tay.kq || tu.kq || '', nguoi: tay.nguoi || tu.nguoi || '' };
   r.thay = !!tu.thay || (d.lichSu || []).some(x => new RegExp('/' + String(t).padStart(2, '0') + '/' + nam + '$').test(x.ngay || ''));
@@ -5703,7 +5707,7 @@ function veTongHop() {
 function kyHieuDuLieu() {
   let n = state.data ? state.data.items.length : 0;
   for (const k in state.custom) n += state.custom[k].length * 1000;
-  return n + ':' + Object.keys(KQ_API || {}).length + ':' + Object.keys(KQ_PHIEU || {}).length;
+  return n + ':' + Object.keys(KQ_API || {}).length + ':' + Object.keys(KQ_PHIEU || {}).length + ':' + KT.rev;
 }
 setInterval(() => {
   const goc = document.getElementById('tongHop');
@@ -5711,6 +5715,177 @@ setInterval(() => {
     const cuon = goc.scrollTop; veTongHop(); goc.scrollTop = cuon;
   }
 }, 3000);
+
+// ---------------------------------------------------------------------------
+// DANH SACH KIEM TRA HANG THANG (dung tren dien thoai): chon cao trinh -> danh
+// Dat / Khong dat tung binh, hoac "Tat ca con lai Dat". Moi binh MOT DONG rieng
+// tren Supabase (doc = <ban ve>@kt:<nam>-<thang>:<ma binh>) -> nhieu nguoi lam
+// cung luc khong de len nhau, khong dung toi ban ve. Mat song thi giu tren may,
+// co mang tu gui lai.
+// ---------------------------------------------------------------------------
+const KT = { du: {}, rev: 0, cho: [], dangGui: false };
+const KT_CHO = () => khoaKho('kt.cho');
+const ktTien = () => NM.doc + '@kt:';
+const ktThangKhoa = (nam, t) => nam + '-' + String(t).padStart(2, '0');
+try { KT.cho = JSON.parse(localStorage.getItem(KT_CHO()) || '[]') || []; } catch (e) { KT.cho = []; }
+for (const r of KT.cho) (KT.du[r.thang] = KT.du[r.thang] || {})[r.khoa] = r.v;     // hien ngay ca khi chua gui duoc
+
+function ktLay(khoa, nam, t) {
+  const v = (KT.du[ktThangKhoa(nam, t)] || {})[khoa];
+  return v && v.kq ? v : null;
+}
+function ktApi(duong, opt = {}) {
+  const c = window.IALY_CLOUD;
+  if (!c || !c.url || !c.key) return Promise.reject(new Error('Chưa cấu hình đám mây'));
+  const y = Object.assign({}, opt);
+  y.headers = Object.assign({ apikey: c.key, Authorization: 'Bearer ' + c.key, 'Content-Type': 'application/json' }, opt.headers || {});
+  return fetch(c.url.replace(/\/$/, '') + '/rest/v1/' + duong, y);
+}
+// Nap ket qua kiem tra cua nam hien tai va nam truoc
+async function ktNap() {
+  try {
+    const r = await ktApi('ialy_thiet_ke?doc=like.' + encodeURIComponent(ktTien()) + '*&select=doc,du_lieu');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const rows = await r.json();
+    const du = {};
+    for (const row of rows) {
+      const m = row.doc.slice(ktTien().length).match(/^(\d{4}-\d{2}):(.+)$/);
+      if (m) (du[m[1]] = du[m[1]] || {})[m[2]] = row.du_lieu;
+    }
+    for (const c of KT.cho) (du[c.thang] = du[c.thang] || {})[c.khoa] = c.v;   // ban chua gui duoc uu tien
+    KT.du = du; KT.rev++;
+    ktVeLai();
+  } catch (e) { /* khong co mang: giu nhung gi dang co */ }
+}
+async function ktGui() {
+  if (KT.dangGui || !KT.cho.length) { ktTrangThai(); return; }
+  KT.dangGui = true; ktTrangThai();
+  const lo = KT.cho.slice(0, 200);
+  try {
+    const r = await ktApi('ialy_thiet_ke?on_conflict=doc', {
+      method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify(lo.map(c => ({ doc: ktTien() + c.thang + ':' + c.khoa, du_lieu: c.v, cap_nhat_luc: new Date().toISOString() })))
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    KT.cho = KT.cho.filter(c => !lo.includes(c));
+    try { localStorage.setItem(KT_CHO(), JSON.stringify(KT.cho)); } catch (e) { }
+  } catch (e) { /* thu lai sau */ }
+  KT.dangGui = false; ktTrangThai();
+  if (KT.cho.length) setTimeout(ktGui, 15000);
+}
+function ktGhi(ds, thang) {          // ds: [{khoa, v}]
+  for (const x of ds) {
+    (KT.du[thang] = KT.du[thang] || {})[x.khoa] = x.v;
+    KT.cho = KT.cho.filter(c => !(c.thang === thang && c.khoa === x.khoa));
+    KT.cho.push({ thang, khoa: x.khoa, v: x.v });
+  }
+  KT.rev++;
+  try { localStorage.setItem(KT_CHO(), JSON.stringify(KT.cho)); } catch (e) { }
+  ktGui();
+}
+window.addEventListener('online', ktGui);
+setInterval(() => { if (KT.cho.length) ktGui(); }, 30000);
+ktNap();
+setInterval(() => { if (document.getElementById('ktBang') && $('#ktBang').style.display === 'flex') ktNap(); }, 60000);
+
+// ---- giao dien
+const KTU = { nam: 0, thang: 0, page: null };
+const LY_DO = ['Mất áp (kim đỏ)', 'Gãy chốt / mất kẹp chì', 'Vỏ móp, rỉ sét', 'Vòi / loa phun hư', 'Hết hạn nạp', 'Mất bình', 'Khác'];
+function ktTen() { try { return localStorage.getItem('ialy.kt.nguoi') || ''; } catch (e) { return ''; } }
+function ktTrangThai() {
+  const e = document.getElementById('ktTT');
+  if (!e) return;
+  e.textContent = KT.cho.length ? (navigator.onLine === false ? '📴 Mất mạng — ' : '⏳ Đang gửi — ') + KT.cho.length + ' kết quả chờ gửi'
+                                : '☁ Đã lưu hết lên đám mây';
+  e.className = KT.cho.length ? 'cho' : 'xong';
+}
+function ktDs(page) {
+  const so = p => { const it = p.khoa.startsWith('i:') && state.data.items.find(i => 'i:' + i.id === p.khoa);
+    return it && it.so != null ? (it.type === 'FM200' ? 1000 : /^CO2/.test(it.type) ? 500 : 0) + it.so : 9999; };
+  return dsPhuongTien('binh').filter(p => p.f.page === page).sort((a, b) => so(a) - so(b) || a.ky.localeCompare(b.ky));
+}
+function ktNhan(p) {
+  const it = p.khoa.startsWith('i:') && state.data.items.find(i => 'i:' + i.id === p.khoa);
+  return (it && it.sd) || (it && it.so != null ? String(it.so) : '') || p.ky;
+}
+function moKiemTra() {
+  const nay = new Date();
+  if (!KTU.nam) { KTU.nam = nay.getFullYear(); KTU.thang = nay.getMonth() + 1; }
+  if (KTU.page == null) KTU.page = state.activeFloor ?? state.data.floors[0].page;
+  ktVe();
+}
+function ktVeLai() { const g = document.getElementById('ktBang'); if (g && g.style.display === 'flex') ktVe(); }
+function ktVe() {
+  let goc = document.getElementById('ktBang');
+  if (!goc) { goc = document.createElement('div'); goc.id = 'ktBang'; document.body.appendChild(goc); }
+  const thang = ktThangKhoa(KTU.nam, KTU.thang);
+  const du = KT.du[thang] || {};
+  const nay = new Date();
+  const thangChon = [0, 1].map(k => { const d = new Date(nay.getFullYear(), nay.getMonth() - k, 1); return [d.getFullYear(), d.getMonth() + 1]; });
+  const tangs = state.data.floors.map(f => {
+    const ds = ktDs(f.page); const xong = ds.filter(p => du[p.khoa] && du[p.khoa].kq).length;
+    return { f, n: ds.length, xong };
+  }).filter(x => x.n);
+  const ds = ktDs(KTU.page);
+  const xong = ds.filter(p => du[p.khoa] && du[p.khoa].kq).length;
+  const ten = ktTen();
+  let h = '<div class="ktKhung"><div class="ktDau"><b>📋 Kiểm tra bình tháng</b>' +
+    '<select id="ktThang">' + thangChon.map(([y, m]) => '<option value="' + y + '-' + m + '"' + (y === KTU.nam && m === KTU.thang ? ' selected' : '') + '>' + m + '/' + y + '</option>').join('') + '</select>' +
+    '<span class="close" id="ktDong">✕</span></div>' +
+    '<label class="ktNguoi">Người kiểm tra <input id="ktTenO" value="' + esc(ten) + '" placeholder="Họ và tên"></label>' +
+    '<select id="ktTang">' + tangs.map(x => '<option value="' + x.f.page + '"' + (x.f.page === KTU.page ? ' selected' : '') + '>' +
+      esc(x.f.name.replace(/ — .*/, '')) + '  (' + x.xong + '/' + x.n + ')' + (x.xong === x.n ? ' ✔' : '') + '</option>').join('') + '</select>' +
+    '<div class="ktTien"><i style="width:' + (ds.length ? Math.round(xong * 100 / ds.length) : 0) + '%"></i><span>' + xong + '/' + ds.length + ' bình</span></div>' +
+    '<button class="ktTat"' + (xong === ds.length ? ' disabled' : '') + '>✅ Tất cả bình còn lại: Đạt</button>' +
+    '<div id="ktTT"></div><div class="ktDs">';
+  for (const p of ds) {
+    const v = du[p.khoa] || {};
+    const tt = !v.kq ? '' : KHONG_DAT.test(v.kq) ? 'khong' : 'dat';
+    h += '<div class="ktDong ' + tt + '" data-k="' + esc(p.khoa) + '"><div class="ktSo">' + esc(ktNhan(p)) + '</div>' +
+      '<div class="ktTen">' + esc(p.ten) + '<small>' + esc(p.ky) + '</small>' +
+      (v.kq ? '<small class="ktKq">' + esc(v.kq) + (v.lyDo ? ' — ' + esc(v.lyDo) : '') + ' · ' + esc(v.ngay || '') + ' · ' + esc(v.nguoi || '') + '</small>' : '') + '</div>' +
+      '<button class="ktD' + (tt === 'dat' ? ' on' : '') + '" title="Đạt">✅</button>' +
+      '<button class="ktK' + (tt === 'khong' ? ' on' : '') + '" title="Không đạt">❌</button></div>';
+  }
+  h += '</div></div>';
+  goc.innerHTML = h; goc.style.display = 'flex';
+  ktTrangThai();
+  const canTen = () => { const t = $('#ktTenO').value.trim(); if (!t) { alert('Nhập tên người kiểm tra trước'); $('#ktTenO').focus(); } return t; };
+  const ngayKT = () => { const d = new Date(); const cungThang = d.getFullYear() === KTU.nam && d.getMonth() + 1 === KTU.thang;
+    const dd = cungThang ? d.getDate() : new Date(KTU.nam, KTU.thang, 0).getDate();
+    return String(dd).padStart(2, '0') + '/' + String(KTU.thang).padStart(2, '0') + '/' + KTU.nam; };
+  $('#ktDong').onclick = () => { goc.style.display = 'none'; };
+  $('#ktTenO').onchange = e => { try { localStorage.setItem('ialy.kt.nguoi', e.target.value.trim()); } catch (er) { } };
+  $('#ktTang').onchange = e => { KTU.page = +e.target.value; ktVe(); goc.querySelector('.ktDs').scrollTop = 0; };
+  $('#ktThang').onchange = e => { const [y, m] = e.target.value.split('-').map(Number); KTU.nam = y; KTU.thang = m; ktVe(); };
+  goc.querySelector('.ktTat').onclick = () => {
+    const t = canTen(); if (!t) return;
+    const con = ds.filter(p => !(du[p.khoa] && du[p.khoa].kq));
+    if (!con.length || !confirm('Đánh Đạt cho ' + con.length + ' bình chưa kiểm tra của tầng này?')) return;
+    ktGhi(con.map(p => ({ khoa: p.khoa, v: { ngay: ngayKT(), kq: 'Đạt', nguoi: t } })), thang);
+    ktVe();
+  };
+  goc.querySelectorAll('.ktDong').forEach(row => {
+    const k = row.dataset.k;
+    row.querySelector('.ktD').onclick = () => { const t = canTen(); if (!t) return;
+      ktGhi([{ khoa: k, v: { ngay: ngayKT(), kq: 'Đạt', nguoi: t } }], thang); ktVe(); };
+    row.querySelector('.ktK').onclick = () => { const t = canTen(); if (!t) return;
+      const cu = row.querySelector('.ktLy'); if (cu) { cu.remove(); return; }
+      const box = document.createElement('div'); box.className = 'ktLy';
+      box.innerHTML = LY_DO.map(l => '<button>' + l + '</button>').join('');
+      row.after(box);
+      box.querySelectorAll('button').forEach(b => b.onclick = () => {
+        let ly = b.textContent;
+        if (ly === 'Khác') { ly = (prompt('Mô tả hư hỏng') || '').trim(); if (!ly) return; }
+        ktGhi([{ khoa: k, v: { ngay: ngayKT(), kq: 'Không đạt', lyDo: ly, nguoi: t } }], thang); ktVe();
+      });
+    };
+  });
+}
+const btnKT = document.querySelector('#kiemTraBtn');
+if (btnKT) btnKT.onclick = () => moKiemTra();
+// mo thang danh sach tu duong link (danh dau tren dien thoai): ...?kiemtra
+if (/[?&]kiemtra\b/.test(location.search)) { const cho = setInterval(() => { if (state.data && state.data.items) { clearInterval(cho); moKiemTra(); } }, 500); }
 
 // ---- xuat Excel (SheetJS, nap khi can)
 function napSheetJS() {
