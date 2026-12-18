@@ -5662,6 +5662,12 @@ function veTongHop() {
   h += '<tr class="thTong"><td>TỔNG</td><td>' + K.tong.tong + '</td><td>' + tl + '</td><td>' + K.tong.dat + '</td><td>' + K.tong.khong +
     '</td><td>' + K.tong.chua + '</td><td>' + (K.tong.thay || '') + '</td><td>' + (K.tong.sau === K.tong.tong ? '—' : pcT + '%') + '</td></tr></table>';
   if (KQ_API && KQ_API._loi) h += '<div class="thGhi">⚠ Không đọc được bảng kiểm tra trên Drive: ' + esc(KQ_API._loi.join('; ')) + '</div>';
+  if (nhaMayDang === 'mr') {
+    const ly = ((KT.du[ktThangKhoa(TH.nam, TH.thang)] || {})._luuy || {}).ghi || '';
+    h += '<div class="thLuuY"><div class="thTieu">Lưu ý tháng ' + TH.thang + '/' + TH.nam + ' (in ở cuối Bảng II, mỗi dòng một ý)</div>' +
+      '<textarea rows="3" placeholder="VD: 1 bình dưỡng khí (CT309) chỉ dưới vạch xanh…">' + esc(ly) + '</textarea>' +
+      '<button class="thLuuYLuu">Lưu lưu ý</button><span class="thLuuYTT"></span></div>';
+  }
   h += '<div class="thGhi">Nguồn: ô ghi tay trên thẻ, bảng theo dõi Excel hằng tháng (Google Drive) và phiếu kiểm tra đã nạp.</div></div>';
   goc.innerHTML = h;
   goc.style.display = 'flex';
@@ -5702,6 +5708,11 @@ function veTongHop() {
   goc.querySelector('.thPdf').onclick = () => inTongHop(K);
   const nutB2 = goc.querySelector('.thB2');
   if (nutB2) nutB2.onclick = () => xuatBang2(K.nam, K.thang);
+  const nutLy = goc.querySelector('.thLuuYLuu');
+  if (nutLy) nutLy.onclick = () => {
+    ktGhi([{ khoa: '_luuy', v: { ghi: goc.querySelector('.thLuuY textarea').value.trim() } }], ktThangKhoa(K.nam, K.thang));
+    goc.querySelector('.thLuuYTT').textContent = ' ✔ Đã lưu';
+  };
   const nutB2x = goc.querySelector('.thB2x');
   if (nutB2x) nutB2x.onclick = () => xuatExcelBang2(K.nam, K.thang);
 }
@@ -5906,6 +5917,10 @@ async function napBang2() {
 }
 const nhomBinh = l => (/^CO2/.test(l) ? 'CO2' : /FM/i.test(l) ? 'FM200' : 'BỘT');
 const hayGap = ds => { const c = {}; let tot = ''; for (const x of ds) if (x) { c[x] = (c[x] || 0) + 1; if (!tot || c[x] > c[tot]) tot = x; } return tot; };
+// O le trang in: so trang giua chan trang; da khai bao o le rieng thi trinh duyet khong
+// chen duong link / ngay gio / tieu de vao dau-chan trang nua.
+const LE_IN = '@top-left{content:""}@top-center{content:""}@top-right{content:""}@bottom-left{content:""}@bottom-right{content:""}' +
+  '@bottom-center{content:counter(page);font-family:"Times New Roman",serif;font-size:11px}';
 const B2_DAU = ['STT', 'Tên phương tiện', 'Đơn vị tính', 'Số lượng', 'Ngày, tháng, năm kiểm tra, bảo quản, bảo dưỡng',
   'Đánh giá tình trạng hoạt động', 'Người được phân công quản lý\n(Ký, ghi rõ họ tên)', 'Ghi chú'];
 // -> { cf, dong: [{k: 'kip'|'tang'|'nhom'|'binh'|'khac', c: [8 o]}], luuY: [] }
@@ -5923,6 +5938,8 @@ async function duLieuBang2(nam, thang) {
     return '';
   };
   const dong = [], luuY = [];
+  const ghiTay = ((KT.du[ktThangKhoa(nam, thang)] || {})._luuy || {}).ghi || '';
+  for (const x of ghiTay.split(/\n+/)) { const s = x.replace(/^\s*[-–•]\s*/, '').trim(); if (s) luuY.push(s); }
   for (const kip of cf.kip) {
     dong.push({ k: 'kip', c: [kip.ma, kip.ten] });
     for (const t of kip.tang) {
@@ -5976,15 +5993,15 @@ async function xuatBang2(nam, thang) {
   const dau = '<tr>' + B2_DAU.map((x, i) => '<th style="width:' + rong[i] + '%">' + esc(x).replace('\n', '<br>') + '</th>').join('') + '</tr>' +
     '<tr class="so"><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td></td></tr>';
   const html = '<!doctype html><html><head><meta charset="utf-8"><title>Bang II PCCC IMR T' + thang + '-' + nam + '</title><style>' +
-    '@page{size:letter portrait;margin:0}body{font-family:"Times New Roman",serif;font-size:11.5px;color:#000;margin:0;padding:12mm 11mm 0}' +
-    'tr.le td{border:0 !important;padding:0}thead tr.le td{height:9mm}tfoot tr.le td{height:12mm}' +
+    // o le trang in (@bottom-center) danh so trang; co o le rieng thi trinh duyet khong chen duong link/ngay gio
+    '@page{size:letter portrait;margin:12mm 11mm 13mm;' + LE_IN + '}body{font-family:"Times New Roman",serif;font-size:11.5px;color:#000;margin:0}' +
     'h1{font-size:13px;text-align:center;margin:0 0 2px}h2{font-size:12.5px;text-align:center;margin:0 0 4px;line-height:1.3}.thang{text-align:center;font-style:italic;margin-bottom:6px}' +
     'table{width:100%;border-collapse:collapse;table-layout:fixed}thead{display:table-header-group}tr{page-break-inside:avoid}' +
     'th,td{border:1px solid #000;padding:2px 3px;vertical-align:middle;word-wrap:break-word}th{font-weight:bold;text-align:center}' +
     'td.c{text-align:center}td.i{font-style:italic}tr.so td{text-align:center;font-style:italic;padding:0}' +
     '.luu{margin-top:8px;font-size:12px}.luu b{font-style:italic}</style></head><body>' +
     '<h1>BẢNG II</h1><h2>' + esc(B.cf.tieu_de) + '</h2><div class="thang">Tháng ' + thang + '/' + nam + '</div>' +
-    '<table><colgroup>' + rong.map(w => '<col style="width:' + w + '%">').join('') + '</colgroup><thead><tr class="le"><td colspan="8"></td></tr>' + dau + '</thead><tbody>' + than + '</tbody><tfoot><tr class="le"><td colspan="8"></td></tr></tfoot></table>' +
+    '<table><colgroup>' + rong.map(w => '<col style="width:' + w + '%">').join('') + '</colgroup><thead>' + dau + '</thead><tbody>' + than + '</tbody></table>' +
     (B.luuY.length ? '<div class="luu"><b>Lưu ý:</b><br>' + B.luuY.map(x => '- ' + esc(x)).join('<br>') + '</div>' : '') +
     '</body></html>';
   let ifr = document.getElementById('khungIn');
@@ -6122,7 +6139,7 @@ function inTongHop(K) {
     return '<td>' + (n ? phanTram(m.dat + m.khong, n) + '%' : '—') + '</td>'; }).join('');
   const t = new Date();
   const html = '<!doctype html><html><head><meta charset="utf-8"><title>Tong hop kiem tra PCCC T' + K.thang + '-' + K.nam + '</title><style>' +
-    '@page{size:A4;margin:0}body{font-family:"Times New Roman",serif;font-size:12.5px;color:#000;margin:0;padding:15mm 14mm}' +
+    '@page{size:A4;margin:15mm 14mm;' + LE_IN + '}body{font-family:"Times New Roman",serif;font-size:12.5px;color:#000;margin:0}' +
     'h1{font-size:16px;text-align:center;margin:4px 0}h2{font-size:13.5px;margin:14px 0 5px}.nm{text-align:center;font-weight:bold;font-size:13px}' +
     '.ngay{text-align:center;font-style:italic;margin-bottom:8px}table{width:100%;border-collapse:collapse;page-break-inside:auto}' +
     'tr{page-break-inside:avoid}th,td{border:1px solid #000;padding:3px 4px;text-align:center}th{background:#eee}td.l{text-align:left}' +
