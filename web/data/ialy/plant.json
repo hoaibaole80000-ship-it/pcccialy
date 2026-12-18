@@ -1632,7 +1632,8 @@
    "bx": -63.79,
    "by": 4.2,
    "room": null,
-   "ma": "CO2-02"
+   "ma": "CO2-02",
+   "ky": "CO2-CNN-002-PX1"
   },
   {
    "id": "IA-CNNIAL-090",
@@ -1641,7 +1642,8 @@
    "bx": -63.31,
    "by": 13.08,
    "room": null,
-   "ma": "CO2-03"
+   "ma": "CO2-03",
+   "ky": "CO2-CNN-003-PX1"
   },
   {
    "id": "IA-CNNIAL-091",
@@ -2046,7 +2048,8 @@
    "type": "CO2",
    "bx": 83.16,
    "by": -51.72,
-   "room": null
+   "room": null,
+   "ky": "CO2-▼336-GBA-026-PX1"
   },
   {
    "id": "IA-TPP6KV-134",
@@ -2054,7 +2057,8 @@
    "type": "CO2",
    "bx": 83.16,
    "by": -36.84,
-   "room": null
+   "room": null,
+   "ky": "CO2-▼340-GBA-030-PX1"
   },
   {
    "id": "IA-TPP6KV-135",
@@ -2063,7 +2067,8 @@
    "bx": 38.52,
    "by": 97.8,
    "room": null,
-   "ma": "CO2-28"
+   "ma": "CO2-28",
+   "ky": "CO2-▼340-GBA-028-PX1"
   },
   {
    "id": "IA-TPP6KV-136",
@@ -2072,7 +2077,8 @@
    "bx": 38.52,
    "by": 112.68,
    "room": null,
-   "ma": "CO2-29"
+   "ma": "CO2-29",
+   "ky": "CO2-▼340-GBA-029-PX1"
   },
   {
    "id": "IA-TPP6KV-137",
@@ -2088,7 +2094,8 @@
    "type": "CO2",
    "bx": 61.74,
    "by": -233.52,
-   "room": null
+   "room": null,
+   "ky": "CO2-▼342-GBA-031-PX1"
   },
   {
    "id": "IA-HNHLAN-139",
@@ -2096,7 +2103,8 @@
    "type": "CO2",
    "bx": -27.06,
    "by": 177.06,
-   "room": null
+   "room": null,
+   "ky": "CO2-▼342-GBA-035-PX1"
   },
   {
    "id": "IA-HNHLAN-140",
@@ -2105,7 +2113,8 @@
    "bx": -35.7,
    "by": 177.06,
    "room": null,
-   "ma": "CO2-34"
+   "ma": "CO2-34",
+   "ky": "CO2-▼342-GBA-034-PX1"
   },
   {
    "id": "IA-NHPKTN-141",
@@ -2479,7 +2488,8 @@
    "type": "CO2",
    "bx": -68.22,
    "by": -132.3,
-   "room": null
+   "room": null,
+   "ky": "CO2-PK-015-PX1"
   },
   {
    "id": "IA-TRMLCN-185",
@@ -2503,7 +2513,8 @@
    "type": "CO2",
    "bx": -139.92,
    "by": 299.04,
-   "room": null
+   "room": null,
+   "ky": "CO2-PK-010-PX1"
   },
   {
    "id": "IA-THB6-188",
@@ -2511,7 +2522,8 @@
    "type": "CO2",
    "bx": 55.56,
    "by": -258.24,
-   "room": null
+   "room": null,
+   "ky": "CO2-PK-011-PX1"
   },
   {
    "id": "IA-THB6-189",
@@ -2520,7 +2532,8 @@
    "bx": -133.92,
    "by": 213.06,
    "room": null,
-   "ma": "CO2-09"
+   "ma": "CO2-09",
+   "ky": "CO2-PK-009-PX1"
   },
   {
    "id": "IA-THB6-190",
@@ -2529,7 +2542,8 @@
    "bx": 55.56,
    "by": -273.06,
    "room": null,
-   "ma": "CO2-08"
+   "ma": "CO2-08",
+   "ky": "CO2-PK-008-PX1"
   },
   {
    "id": "IA-THB6-191",
@@ -2537,7 +2551,8 @@
    "type": "CO2",
    "bx": -139.92,
    "by": 313.86,
-   "room": null
+   "room": null,
+   "ky": "CO2-PK-012-PX1"
   },
   {
    "id": "IA-THB6-192",
@@ -2553,7 +2568,8 @@
    "type": "ABC8",
    "bx": 10.14,
    "by": -47.52,
-   "room": null
+   "room": null,
+   "ky": "BỘT-PK-001-PX1"
   },
   {
    "id": "IA-TRMDIE-194",
@@ -2562,7 +2578,8 @@
    "bx": 44.4,
    "by": -194.52,
    "room": null,
-   "ma": "CO2-24"
+   "ma": "CO2-24",
+   "ky": "CO2-PK-024-PX1"
   },
   {
    "id": "IA-TRMDIE-195",
@@ -2571,7 +2588,8 @@
    "bx": 44.4,
    "by": -251.34,
    "room": null,
-   "ma": "CO2-23"
+   "ma": "CO2-23",
+   "ky": "CO2-PK-023-PX1"
   },
   {
    "id": "IA-TRMDIE-196",
@@ -2604,15 +2622,17 @@
    "type": "CO2",
    "bx": -105.84,
    "by": -229.68,
-   "room": null
+   "room": null,
+   "ky": "CO2-PK-025-PX1"
   },
   {
    "id": "IA-TRMKHK-200",
    "floor": 28,
-   "type": "CO2",
+   "type": "ABC8",
    "bx": -9.06,
    "by": 64.56,
-   "room": null
+   "room": null,
+   "ky": "BỘT-PK-002-PX1"
   },
   {
    "id": "IA-TRMKHK-201",
@@ -2636,7 +2656,8 @@
    "type": "CO2",
    "bx": -32.76,
    "by": -140.1,
-   "room": null
+   "room": null,
+   "ky": "CO2-PK-005-PX1"
   },
   {
    "id": "IA-THNGGI-204",
@@ -2644,7 +2665,8 @@
    "type": "CO2",
    "bx": -32.76,
    "by": -17.82,
-   "room": null
+   "room": null,
+   "ky": "CO2-PK-006-PX1"
   },
   {
    "id": "IA-THNGGI-205",
@@ -2652,7 +2674,8 @@
    "type": "CO2",
    "bx": -32.76,
    "by": -4.5,
-   "room": null
+   "room": null,
+   "ky": "CO2-PK-007-PX1"
   },
   {
    "id": "IA-THNGGI-206",
@@ -2661,7 +2684,8 @@
    "bx": 48.48,
    "by": 145.38,
    "room": null,
-   "ma": "CO2-16"
+   "ma": "CO2-16",
+   "ky": "CO2-PK-016-PX1"
   },
   {
    "id": "IA-THNGGI-207",
@@ -2670,7 +2694,8 @@
    "bx": 45.36,
    "by": 159.9,
    "room": null,
-   "ma": "CO2-17"
+   "ma": "CO2-17",
+   "ky": "CO2-PK-017-PX1"
   },
   {
    "id": "IA-THNGGI-208",
@@ -2686,7 +2711,8 @@
    "type": "CO2",
    "bx": 45.54,
    "by": 159.66,
-   "room": null
+   "room": null,
+   "ky": "CO2-PK-020-PX1"
   },
   {
    "id": "IA-THB8-210",
@@ -2694,7 +2720,8 @@
    "type": "CO2",
    "bx": 48.66,
    "by": 145.14,
-   "room": null
+   "room": null,
+   "ky": "CO2-PK-021-PX1"
   },
   {
    "id": "IA-THB8-211",
@@ -2703,7 +2730,8 @@
    "bx": 64.8,
    "by": -76.8,
    "room": null,
-   "ma": "CO2-22"
+   "ma": "CO2-22",
+   "ky": "CO2-PK-022-PX1"
   },
   {
    "id": "IA-THB8-212",
