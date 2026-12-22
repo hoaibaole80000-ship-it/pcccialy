@@ -5351,6 +5351,8 @@ function kyMaHieu(loai, f, ma, veGoc) {
     const phan = [vt];
     if (el !== null) phan.push('▼' + el);
     phan.push(b.khu || maKhu(f));
+    // bình bản vẽ không ghi số: nói rõ là chưa có số, kẻo trùng với số thật của bình khác
+    if (!veGoc && /^(CO2|ABC)/.test(loai)) phan.push('CHƯA SỐ');
     phan.push(b.so !== null ? String(b.so).padStart(3, '0') : '000');
     phan.push(HAU_TO_NM);
     return phan.join('-');
