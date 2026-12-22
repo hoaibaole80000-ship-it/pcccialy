@@ -165,8 +165,16 @@ const NHA_MAY = {
 };
 // Tạm ẨN Nhà máy Ialy: chỉ dùng Ialy mở rộng. Muốn hiện lại thì đặt true.
 const HIEN_NHA_MAY_IALY = true;
+// Liên kết chia sẻ một thiết bị: …/?tb=nm~i:IA-CNNIAL-089 (nhà máy ~ mã thiết bị)
+const LIEN_KET = (() => {
+  const m = /^(mr|nm)~(.+)$/.exec(new URLSearchParams(location.search).get('tb') || '');
+  if (!m) return null;
+  try { localStorage.setItem('ialy.nhamay', m[1]); } catch (e) { }
+  return { nm: m[1], khoa: m[2] };
+})();
 const nhaMayDang = (() => {
   if (!HIEN_NHA_MAY_IALY) return 'mr';
+  if (LIEN_KET) return LIEN_KET.nm;
   try { return localStorage.getItem('ialy.nhamay') === 'nm' ? 'nm' : 'mr'; }
   catch (e) { return 'mr'; }
 })();
@@ -181,7 +189,7 @@ const khoaKho = t => NM.kho + '.' + t;          // ialy.custom hoac ialy.nm.cust
 function doiNhaMay(ma) {
   if (ma === nhaMayDang) return;
   try { localStorage.setItem('ialy.nhamay', ma); } catch (e) { }
-  location.reload();
+  if (location.search) location.href = location.pathname; else location.reload();
 }
 
 const mpp = () => state.unitM / state.data.base_unit_spacing_pt;   // mét / đơn vị bản vẽ gốc
@@ -5448,8 +5456,10 @@ function veTheKiemTra(khoa, page, tenPT, ky, ghiChu) {
   }
   h += '</div>';
   if (ghiChu) h += '<div class="ghi">' + ghiChu + '</div>';
+  h += '<div class="ghi"><button class="chiaSe" title="Gửi cho người khác: mở ra là tới đúng thiết bị này">🔗 Chép liên kết thiết bị này</button></div>';
   h += '</div>';
   $('#infobody').innerHTML = h;
+  $('#infobody .chiaSe').onclick = e => chepLienKet(khoa, e.currentTarget);
   $('#info').classList.add('the');
   $('#info').style.display = 'block';
   const veLai = () => veTheKiemTra(khoa, page, tenPT, ky, ghiChu);
@@ -5552,7 +5562,7 @@ function dsPhuongTien(loc) {
     const f = floorOf(it.floor);
     if (!f || editsOf(f.page).delItem.indexOf(it.id) >= 0) continue;
     const lb = loaiBinh(it), t = state.data.types[lb] || {};
-    ra.push({ khoa: 'i:' + it.id, f, loai: lb, ten: TEN_PT[lb] || t.label || lb,
+    ra.push({ khoa: 'i:' + it.id, f, loai: lb, it, ten: TEN_PT[lb] || t.label || lb,
               ky: it.ky || kyMaHieu(lb, f, it.ma || it.id, !!it.ma), viTri: it.room || '' });
   }
   for (const f of state.data.floors) {
@@ -5569,6 +5579,38 @@ function dsPhuongTien(loc) {
     }
   }
   return loc === 'binh' ? ra.filter(p => LA_BINH(p.loai)) : ra;
+}
+
+// ---- Liên kết chia sẻ từng thiết bị
+function lienKetCua(khoa) {
+  return location.origin + location.pathname + '?tb=' + nhaMayDang + '~' + encodeURIComponent(khoa);
+}
+async function chepLienKet(khoa, nut) {
+  const url = lienKetCua(khoa), chu = nut.textContent;
+  try { await navigator.clipboard.writeText(url); nut.textContent = '✔ Đã chép, dán vào Zalo / tin nhắn để gửi'; }
+  catch (e) { window.prompt('Chép liên kết này:', url); }
+  setTimeout(() => { nut.textContent = chu; }, 2600);
+}
+function viTriThietBi(p) {
+  return p.it ? worldXZ(p.f, ...viTriBinh(p.it))
+              : worldXZ(p.f, (p.obj.u0 + p.obj.u1) / 2, (p.obj.v0 + p.obj.v1) / 2);
+}
+// Mở app bằng liên kết: chỉ hiện cao trình đó, đưa mắt nhìn tới thiết bị và bật thẻ của nó.
+function moLienKet() {
+  if (!LIEN_KET) return false;
+  const p = dsPhuongTien('tat').find(x => x.khoa === LIEN_KET.khoa);
+  history.replaceState(null, '', location.pathname);     // tải lại trang thì về bình thường
+  if (!p) { hint('Không tìm thấy thiết bị trong liên kết (có thể đã bị xoá)'); setTimeout(() => hint(''), 5000); return false; }
+  state.activeFloor = p.f.page; state.khuMo = khuNha(p.f);
+  state.visible = new Set([p.f.page]);
+  if (p.it) state.selected = p.it.id;
+  renderSidebar(); syncFloorRows(); focusFloor(p.f.page); applyVisibility();
+  const [x, z] = viTriThietBi(p), y = floorY(p.f);
+  camera.position.set(x + 1.5, y + 9, z + 3.5);     // nhìn chếch từ trên xuống, tường không che
+  controls.target.set(x, y + 1, z); controls.update();
+  if (p.it) showInfo(p.it);
+  else veTheKiemTra(p.khoa, p.f.page, p.ten, p.ky, p.f.name);
+  return true;
 }
 
 const NGAY_DOT_KT = 20;
@@ -6465,6 +6507,15 @@ fetch(duongDL('plant.json?v=') + Date.now()).then(r => r.json()).then(d => {
     .catch(() => { state.exitData = { items: [] }; });
   renderSidebar();
   loadStore();
+  // thiết bị tự vẽ nằm trong bản đám mây -> chờ kéo xong (tối đa 8 giây) rồi mới tìm
+  if (LIEN_KET) {
+    let lan = 0;
+    const cho = setInterval(() => {
+      const co = dsPhuongTien('tat').some(x => x.khoa === LIEN_KET.khoa);
+      const xong = /Đã tải|Không kết nối|Đã lưu/.test(($('#cloud') || {}).textContent || '');
+      if ((co && (xong || lan > 10)) || ++lan > 32) { clearInterval(cho); moLienKet(); }
+    }, 250);
+  }
   // Ban ve khoi tao cua nha may (neu co): chi nap khi nguoi dung chua ve gi va
   // dam may cung chua co — de khong de len viec dang lam.
   // Dem SO VAT, khong dem so trang: customOf() tu tao mang rong cho moi trang
@@ -6920,11 +6971,36 @@ function diemThoat(f) {
   return ra;
 }
 
-// ---- dò đường ngắn nhất (BFS trên lưới) tới cầu thang gần nhất
+// ---- đang chỉ đường tới đâu: cầu thang thoát nạn / bình / họng nước / nút ấn (phím B)
+const DICH_DEN = {
+  thang: { nut: '🚪 Thoát nạn', mau: 0x35d07f },
+  binh: { nut: '🧯 Bình', mau: 0xff5a4a, loai: l => LA_BINH(l) && l !== 'fm200' && l !== 'FM200', ten: 'bình chữa cháy' },
+  hong: { nut: '💧 Họng nước', mau: 0x4aa8ff, loai: l => l === 'hong' || l === 'HONG', ten: 'họng nước' },
+  nutbao: { nut: '🔔 Nút ấn', mau: 0xffb347, loai: l => l === 'nutbao' || l === 'NUTBAO', ten: 'nút ấn báo cháy' },
+};
+function doiDichDen(ma) {
+  const ds = Object.keys(DICH_DEN);
+  wk.toi = ma || ds[(ds.indexOf(wk.toi || 'thang') + 1) % ds.length];
+  MAT_MUI.color.setHex(DICH_DEN[wk.toi].mau);
+  wk.dsToi = null;
+  doDuong(); veDuong(); hudDiBo();
+}
+// thiết bị loại đang chọn trên cao trình đang đứng (nhớ lại, không dò lại mỗi bước chân)
+function thietBiCanToi() {
+  if (!wk.dsToi || wk.dsToi.page !== wk.f.page || wk.dsToi.ma !== wk.toi) {
+    const D = DICH_DEN[wk.toi];
+    wk.dsToi = { page: wk.f.page, ma: wk.toi, ds: dsPhuongTien('tat').filter(p => p.f.page === wk.f.page && D.loai(p.loai))
+      .map(p => { const [x, z] = viTriThietBi(p); return { x, z, ten: p.ky }; }) };
+  }
+  return wk.dsToi.ds;
+}
+
+// ---- dò đường ngắn nhất (BFS trên lưới) tới cầu thang (hoặc thiết bị) gần nhất
 function doDuong() {
   wk.duong = []; wk.dich = null;
   const L = wk.luoi; if (!L) return;
-  const dich = diemThoat(wk.f);
+  const tb = wk.toi && wk.toi !== 'thang';
+  const dich = tb ? thietBiCanToi() : diemThoat(wk.f);
   if (!dich.length) return;
   const i0 = L.iOf(wk.x), j0 = L.jOf(wk.z);
   if (i0 < 0 || j0 < 0 || i0 >= L.nx || j0 >= L.nz) return;
@@ -6949,7 +7025,15 @@ function doDuong() {
   let tot = null;
   const buoc = new Int32Array(L.nx * L.nz);
   for (const c of q) if (truoc[c] >= 0) buoc[c] = buoc[truoc[c]] + 1;
-  const ung = dich.map(d => {
+  const ung = tb ? dich.map(d => {              // thiết bị treo tường: ô đi được trong tầm 2 m
+    let g = null; const R = Math.ceil(2 / O_LUOI), i1 = L.iOf(d.x), j1 = L.jOf(d.z);
+    for (let i = i1 - R; i <= i1 + R; i++) for (let j = j1 - R; j <= j1 + R; j++) {
+      if (i < 0 || j < 0 || i >= L.nx || j >= L.nz || !tham[i * L.nz + j]) continue;
+      const dd = Math.hypot(L.xOf(i) - d.x, L.zOf(j) - d.z);
+      if (dd <= 2 && (!g || dd < g.dd)) g = { dd: dd, c: i * L.nz + j, ten: d.ten };
+    }
+    return g;
+  }).filter(Boolean) : dich.map(d => {
     let g = null;
     for (const c of q) {
       const dd = Math.hypot(L.xOf((c / L.nz) | 0) - d.x, L.zOf(c % L.nz) - d.z);
@@ -6959,9 +7043,10 @@ function doDuong() {
   }).filter(Boolean);
   const sat = Math.min(...ung.map(g => g.dd));
   for (const g of ung) {
-    if (g.dd > sat + 1.2) continue;          // thang này còn bị vách ngăn, chưa vào được
+    if (!tb && g.dd > sat + 1.2) continue;          // thang này còn bị vách ngăn, chưa vào được
     if (!tot || buoc[g.c] * O_LUOI + g.dd < buoc[tot.c] * O_LUOI + tot.dd) tot = g;
   }
+  if (tb && !tot) return;
   if (!tot || tot.dd > 6) {
     // Không tới được chân thang: nhiều khi cửa buồng thang có trên bản vẽ nhưng
     // nét vẽ (cánh cửa, cung quay) bịt kín ô cửa. Tìm chỗ vách MỎNG NHẤT ngăn
@@ -7291,10 +7376,41 @@ function veDuong() {
   wkGroup.add(vong);
 }
 
+function nutDichDen() {
+  return '<div style="margin-top:7px;display:flex;gap:5px;justify-content:center;flex-wrap:wrap">' +
+    Object.keys(DICH_DEN).map(k => '<button data-toi="' + k + '" style="cursor:pointer;font:12px system-ui;padding:4px 9px;border-radius:7px;border:1px solid ' +
+      (k === (wk.toi || 'thang') ? '#7fb2dd;background:#24405a;color:#fff' : '#2b3540;background:#18202a;color:#b9c6d3') + '">' +
+      DICH_DEN[k].nut + '</button>').join('') +
+    '</div><span style="color:#93a4b5;font-size:11px">Phím <b>B</b>: đổi nơi cần tới</span>';
+}
+function ghiHud(el, s) {               // chỉ ghi khi đổi nội dung, để nút không bị dựng lại giữa lúc bấm
+  if (el._s !== s) { el._s = s; el.innerHTML = s; }
+}
+document.querySelector('#wkHud')?.addEventListener('pointerdown', e => {
+  const b = e.target.closest('[data-toi]');
+  if (b && wk.on) { e.preventDefault(); e.stopPropagation(); doiDichDen(b.dataset.toi); }
+});
 function hudDiBo() {
   const el = document.querySelector('#wkHud'); if (!el) return;
+  document.body.classList.toggle('dangDiBo', wk.on);
   if (!wk.on) { el.style.display = 'none'; return; }
   el.style.display = 'block';
+  if (wk.toi && wk.toi !== 'thang') {
+    const D = DICH_DEN[wk.toi], tong = thietBiCanToi().length;
+    let t = '<b>' + wk.f.name + '</b><br>';
+    if (!tong) t += '<span style="color:#e0a33b">Cao trình này không có ' + D.ten + '</span>';
+    else if (!wk.dich) t += '<span style="color:#e0a33b">Chưa có lối đi tới ' + D.ten + ' từ chỗ đang đứng</span>';
+    else if (wk.dich.dai < 2.5) t += '<span style="color:#35d07f">✔ ' + wk.dich.ten + ' ở ngay cạnh bạn</span>';
+    else {
+      const k = wk.duong[Math.min(4, wk.duong.length - 1)];
+      const g = Math.atan2(k[1] - wk.z, k[0] - wk.x) + wk.yaw;
+      t += '<span style="font-size:22px;color:#' + D.mau.toString(16).padStart(6, '0') + '">' +
+        ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'][((Math.round(g / (Math.PI / 4)) % 8) + 8) % 8] + '</span> Gần nhất: <b>' +
+        wk.dich.ten + '</b> — còn <b>' + wk.dich.dai.toFixed(0) + ' m</b>';
+    }
+    ghiHud(el, t + nutDichDen());
+    return;
+  }
   const nm = nhaMayDang === 'nm';
   const tren = nm ? [tangTren(wk.f)].filter(Boolean) : state.data.floors
     .filter(x => x.georef !== 'standalone' && x.elevation > wk.f.elevation)
@@ -7330,7 +7446,7 @@ function hudDiBo() {
     s += '<span style="color:#e0a33b">Không tìm được lối vào buồng thang — bản vẽ ' +
          'có thể thiếu cửa ở đây. Sang tab Thiết kế vẽ thêm cửa (phím 9) là đi được.</span>';
   }
-  el.innerHTML = s;
+  ghiHud(el, s + nutDichDen());
 }
 
 
@@ -7936,6 +8052,7 @@ function doiTangDiBo(f) {
 
 function raDiBo() {
   wk.on = false; wk.leo = null; wkGroup.clear();
+  wk.toi = 'thang'; wk.dsToi = null; MAT_MUI.color.setHex(DICH_DEN.thang.mau);
   wkTuong.traverse(o => { if (o.geometry) o.geometry.dispose(); });
   wkTuong.clear();
   hudDiBo();
@@ -7969,6 +8086,7 @@ addEventListener('keydown', function (e) {
   // đứng ở đầu cầu thang gần nhất (cầu thang vẫn hiện để nhìn thấy).
   const k = e.key.toLowerCase();
   if (k === 'v') { e.preventDefault(); batNgoiThu3(!wk.ngoi3); return; }
+  if (k === 'b' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); doiDichDen(); return; }
   if (k === 'x' || k === 'pagedown') {
     e.preventDefault();
     const ds = thangXuong(wk.f);
@@ -7981,7 +8099,7 @@ addEventListener('keydown', function (e) {
   }
   if (k === 'z' || k === 'pageup') {
     e.preventDefault();
-    const coTren = state.data.floors.some(x => x.georef !== 'standalone' && x.elevation > wk.f.elevation);
+    const coTren = !!tangTren(wk.f);
     if (!coTren) { hint('Đang ở cao trình trên cùng'); setTimeout(() => hint(''), 2200); return; }
     let gan = null, xa = 1e9;
     for (const o of customOf(wk.f.page)) {
@@ -8266,9 +8384,7 @@ function raKhoiThang(f) {
 }
 
 function leoThang(ten) {
-  const ds = state.data.floors.filter(x => x.georef !== 'standalone')
-    .sort((a, b) => a.elevation - b.elevation);
-  const tren = ds.find(x => x.elevation > wk.f.elevation);
+  const tren = tangTren(wk.f);          // Nhà máy Ialy: chỉ lên tầng của cùng khối nhà
   if (!tren) return;
   const cu = wk.f;
   state.activeFloor = tren.page;
@@ -8307,7 +8423,7 @@ function leoThang(ten) {
   }
   raKhoiThang(tren);
   veDuong(); hudDiBo();
-  hint('Đã lên ' + tren.name + ' — EL. ' + tren.elevation.toFixed(2) + ' m');
+  hint('Đã lên ' + tren.name + (nhaMayDang === 'nm' ? '' : ' — EL. ' + tren.elevation.toFixed(2) + ' m'));
   setTimeout(() => hint(''), 2500);
 }
 
@@ -8464,6 +8580,7 @@ function buocLeo(dt) {
   if (el) {
     const phan = Math.round(((L.i + L.t) / Math.max(1, L.ds.length - 1)) * 100);
     el.style.display = 'block';
+    el._s = null;
     el.innerHTML = '<b>' + (L.huong > 0 ? 'Đang lên' : 'Đang xuống') + '</b> ' +
       L.ten.slice(0, 34) + '<br><span style="color:#35d07f">' + phan + '%</span>' +
       ' <span style="color:#93a4b5">· giữ Shift đi nhanh · Esc dừng</span>';
