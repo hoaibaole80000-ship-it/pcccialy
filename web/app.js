@@ -655,6 +655,12 @@ const MAT_TRA = {
   sel: new THREE.MeshStandardMaterial({ color: 0xffc14d, roughness: .4, emissive: 0x4a3300 }),
 };
 
+// màu riêng của từng khối tự vẽ (tủ điện, máy cắt, bình dầu...); mỗi màu một vật liệu dùng chung
+const MAU_KHOI = {};
+function matMauKhoi(mau) {
+  return MAU_KHOI[mau] || (MAU_KHOI[mau] = new THREE.MeshStandardMaterial({ color: mau, roughness: .55, metalness: .25 }));
+}
+
 function makeTransformer(w, d, h, selected) {
   // Máy biến áp dầu 3 pha. Các chi tiết được dựng theo KÍCH THƯỚC THẬT (mét) chứ
   // không co giãn theo khung: máy to lên thì SỐ LƯỢNG cánh tản nhiệt, gân thùng,
@@ -2519,7 +2525,8 @@ function rebuildCustom() {
           }
         } else {
           const w = Math.max(.15, Math.abs(bx - ax)), d = Math.max(.15, Math.abs(bz - az));
-          mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+          mesh = new THREE.Mesh(o.tron ? new THREE.CylinderGeometry(Math.min(w, d) / 2, Math.min(w, d) / 2, h, 28)   // bình, bồn đứng
+                                  : new THREE.BoxGeometry(w, h, d), (o.mau && state.sel !== 'c:' + o.id) ? matMauKhoi(o.mau) : mat);
           mesh.position.set((ax + bx) / 2, y + h / 2, (az + bz) / 2);
           mesh.rotation.y = (o.rot || 0);
         }
