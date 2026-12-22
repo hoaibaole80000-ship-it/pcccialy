@@ -6944,13 +6944,23 @@ function doDuong() {
       tham[n] = 1; truoc[n] = c; q.push(n);
     }
   }
+  // Mỗi thang lấy ô đến được sát chân thang nhất; trong các thang tới được thì chọn
+  // thang có QUÃNG ĐƯỜNG ĐI ngắn nhất (không phải thang có ô sát chân nhất).
   let tot = null;
-  for (const c of q) {
-    const x = L.xOf((c / L.nz) | 0), z = L.zOf(c % L.nz);
-    for (const d of dich) {
-      const dd = Math.hypot(x - d.x, z - d.z);
-      if (!tot || dd < tot.dd) tot = { dd: dd, c: c, ten: d.ten };
+  const buoc = new Int32Array(L.nx * L.nz);
+  for (const c of q) if (truoc[c] >= 0) buoc[c] = buoc[truoc[c]] + 1;
+  const ung = dich.map(d => {
+    let g = null;
+    for (const c of q) {
+      const dd = Math.hypot(L.xOf((c / L.nz) | 0) - d.x, L.zOf(c % L.nz) - d.z);
+      if (!g || dd < g.dd) g = { dd: dd, c: c, ten: d.ten };
     }
+    return g;
+  }).filter(Boolean);
+  const sat = Math.min(...ung.map(g => g.dd));
+  for (const g of ung) {
+    if (g.dd > sat + 1.2) continue;          // thang này còn bị vách ngăn, chưa vào được
+    if (!tot || buoc[g.c] * O_LUOI + g.dd < buoc[tot.c] * O_LUOI + tot.dd) tot = g;
   }
   if (!tot || tot.dd > 6) {
     // Không tới được chân thang: nhiều khi cửa buồng thang có trên bản vẽ nhưng
