@@ -1734,7 +1734,7 @@ function makeExitSign() {
 // Tìm bức tường gần nhất (bóc từ bản vẽ hoặc tự vẽ) để áp đèn vào.
 function tuongGanNhat(f, wx, wz) {
   let tot = null;
-  const xet = (ax, az, bx, bz, day) => {
+  const xet = (ax, az, bx, bz, day, cao) => {
     const L = Math.hypot(bx - ax, bz - az);
     if (L < 1e-6) return;
     const ux = (bx - ax) / L, uz = (bz - az) / L;
@@ -1742,7 +1742,8 @@ function tuongGanNhat(f, wx, wz) {
     t = Math.max(0, Math.min(L, t));
     const px = ax + ux * t, pz = az + uz * t;
     const d = Math.hypot(wx - px, wz - pz);
-    if (!tot || d < tot.d) tot = { d: d, x: px, z: pz, ux: ux, uz: uz, day: day };
+    // cao = 0: tường cao hết tầng
+    if (!tot || d < tot.d) tot = { d: d, x: px, z: pz, ux: ux, uz: uz, day: day, cao: cao || 0 };
   };
   const ed = editsOf(f.page);
   (f.walls || []).forEach((r, i) => {
@@ -1757,9 +1758,22 @@ function tuongGanNhat(f, wx, wz) {
     if (o.type !== 'wall') continue;
     const [ax, az] = worldXZ(f, o.u0, o.v0);
     const [bx, bz] = worldXZ(f, o.u1, o.v1);
-    xet(ax, az, bx, bz, o.t || .22);
+    xet(ax, az, bx, bz, o.t || .22, o.h > 0 ? o.h : 0);
   }
   return tot;
+}
+
+// Mảng tường trên ô cửa chỉ cao bằng bức tường hai bên cửa. Tường tự vẽ có thể thấp
+// hơn trần (vd 3,5 m ở nhà một tầng); lấy cao hết tầng thì mảng này chọc lên như cột.
+function caoTuongQuanhCua(f, ax, az, bx, bz, storey) {
+  let cao = 0;
+  for (const [x, z] of [[ax, az], [bx, bz]]) {
+    const t = tuongGanNhat(f, x, z);
+    if (!t || t.d > .6) continue;
+    if (!t.cao) return storey;
+    cao = Math.max(cao, t.cao * state.explode);
+  }
+  return cao ? Math.min(cao, storey) : storey;
 }
 
 // Đèn EXIT thường treo NGAY TRÊN cửa ra vào. Trả về chỗ treo trên cửa gần nhất.
@@ -2408,7 +2422,7 @@ function rebuildCustom() {
           // từ đúng chiều cao cửa lên hết tầng, rộng đúng bề rộng cửa, dày bằng
           // bức tường. Áp dụng cho cả tab Xem lẫn chế độ đi bộ nên hai nơi giống
           // hệt nhau.
-          const caoTren = Math.max(0, storey - caoCua);
+          const caoTren = Math.max(0, caoTuongQuanhCua(f, ax, az, bx, bz, storey) - caoCua);
           mesh = makeDoor(rong, caoCua, o.kind || 'don', !!o.flip,
             state.sel === 'c:' + o.id, caoTren, (o.t || .22) * 0.9);
           mesh.position.set((ax + bx) / 2, y, (az + bz) / 2);
