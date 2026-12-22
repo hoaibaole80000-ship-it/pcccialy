@@ -790,6 +790,79 @@
    "walls": [],
    "doors": [],
    "cabinets": []
+  },
+  {
+   "page": 32,
+   "name": "Trạm 500kV — sân phân phối (OPY)",
+   "elevation": 530.0,
+   "note": "",
+   "image": "tram500_32.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -826.95,
+    -728.0,
+    826.95,
+    728.0
+   ],
+   "footprint": [
+    -826.95,
+    -728.0,
+    826.95,
+    728.0
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": [],
+   "ngoaiTroi": true
+  },
+  {
+   "page": 33,
+   "name": "EL. 550 — nhà vận hành Trạm 500kV",
+   "elevation": 550.0,
+   "note": "",
+   "image": "tram500_33.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -190.5,
+    -90.0,
+    190.75,
+    92.5
+   ],
+   "footprint": [
+    -190.5,
+    -90.0,
+    190.75,
+    92.5
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
+  },
+  {
+   "page": 34,
+   "name": "EL. 546 — nhà vận hành Trạm 500kV",
+   "elevation": 546.0,
+   "note": "",
+   "image": "tram500_34.png",
+   "georef": "unit-axis",
+   "scale": 1.0,
+   "box": [
+    -190.5,
+    -90.0,
+    190.75,
+    92.5
+   ],
+   "footprint": [
+    -190.5,
+    -90.0,
+    190.75,
+    92.5
+   ],
+   "walls": [],
+   "doors": [],
+   "cabinets": []
   }
  ],
  "items": [
@@ -2830,6 +2903,294 @@
    "room": null,
    "ma": "THB8-FM200-B04",
    "ky": "Bình khí THB8-FM200-B04"
+  },
+  {
+   "id": "IA-T500-CO206",
+   "floor": 33,
+   "type": "CO2",
+   "bx": 124.75,
+   "by": 6.5,
+   "room": null,
+   "ma": "CO2-06",
+   "ky": "CO2-T500kV-006-PX1"
+  },
+  {
+   "id": "IA-T500-B06",
+   "floor": 33,
+   "type": "ABC8",
+   "bx": 131.75,
+   "by": 6.5,
+   "room": null,
+   "ma": "B06",
+   "ky": "BỘT-T500kV-006-PX1"
+  },
+  {
+   "id": "IA-T500-CO207",
+   "floor": 33,
+   "type": "CO2",
+   "bx": 13.0,
+   "by": 34.75,
+   "room": null,
+   "ma": "CO2-07",
+   "ky": "CO2-T500kV-007-PX1"
+  },
+  {
+   "id": "IA-T500-B07",
+   "floor": 33,
+   "type": "ABC8",
+   "bx": 20.0,
+   "by": 34.75,
+   "room": null,
+   "ma": "B07",
+   "ky": "BỘT-T500kV-007-PX1"
+  },
+  {
+   "id": "IA-T500-B08",
+   "floor": 33,
+   "type": "ABC8",
+   "bx": 41.25,
+   "by": -2.5,
+   "room": null,
+   "ma": "B08",
+   "ky": "BỘT-T500kV-008-PX1"
+  },
+  {
+   "id": "IA-T500-CO208",
+   "floor": 33,
+   "type": "CO2",
+   "bx": 48.0,
+   "by": -2.5,
+   "room": null,
+   "ma": "CO2-08",
+   "ky": "CO2-T500kV-008-PX1"
+  },
+  {
+   "id": "IA-T500-B09",
+   "floor": 33,
+   "type": "ABC8",
+   "bx": -56.25,
+   "by": -2.5,
+   "room": null,
+   "ma": "B09",
+   "ky": "BỘT-T500kV-009-PX1"
+  },
+  {
+   "id": "IA-T500-CO209",
+   "floor": 33,
+   "type": "CO2",
+   "bx": -49.5,
+   "by": -2.5,
+   "room": null,
+   "ma": "CO2-09",
+   "ky": "CO2-T500kV-009-PX1"
+  },
+  {
+   "id": "IA-T500-CO210",
+   "floor": 33,
+   "type": "CO2",
+   "bx": -77.5,
+   "by": -71.75,
+   "room": null,
+   "ma": "CO2-10",
+   "ky": "CO2-T500kV-010-PX1"
+  },
+  {
+   "id": "IA-T500-CO211",
+   "floor": 33,
+   "type": "CO2",
+   "bx": -77.5,
+   "by": -65.0,
+   "room": null,
+   "ma": "CO2-11",
+   "ky": "CO2-T500kV-011-PX1"
+  },
+  {
+   "id": "IA-T500-CO213",
+   "floor": 33,
+   "type": "CO2",
+   "bx": -117.0,
+   "by": -2.5,
+   "room": null,
+   "ma": "CO2-13",
+   "ky": "CO2-T500kV-013-PX1"
+  },
+  {
+   "id": "IA-T500-CO214",
+   "floor": 33,
+   "type": "CO2",
+   "bx": -110.0,
+   "by": -2.5,
+   "room": null,
+   "ma": "CO2-14",
+   "ky": "CO2-T500kV-014-PX1"
+  },
+  {
+   "id": "IA-T500-CO215",
+   "floor": 33,
+   "type": "CO2",
+   "bx": -132.0,
+   "by": 8.25,
+   "room": null,
+   "ma": "CO2-15",
+   "ky": "CO2-T500kV-015-PX1"
+  },
+  {
+   "id": "IA-T500-B10",
+   "floor": 33,
+   "type": "ABC8",
+   "bx": -125.0,
+   "by": 8.25,
+   "room": null,
+   "ma": "B10",
+   "ky": "BỘT-T500kV-010-PX1"
+  },
+  {
+   "id": "IA-T500-NA33-1",
+   "floor": 33,
+   "type": "NUTBAO",
+   "bx": -156.0,
+   "by": 8.75,
+   "room": null
+  },
+  {
+   "id": "IA-T500-NA33-2",
+   "floor": 33,
+   "type": "NUTBAO",
+   "bx": -83.75,
+   "by": 23.75,
+   "room": null
+  },
+  {
+   "id": "IA-T500-NA33-3",
+   "floor": 33,
+   "type": "NUTBAO",
+   "bx": 137.25,
+   "by": 7.5,
+   "room": null
+  },
+  {
+   "id": "IA-T500-B01",
+   "floor": 34,
+   "type": "ABC8",
+   "bx": -153.75,
+   "by": 23.75,
+   "room": null,
+   "ma": "B01",
+   "ky": "BỘT-T500kV-001-PX1"
+  },
+  {
+   "id": "IA-T500-CO201",
+   "floor": 34,
+   "type": "CO2",
+   "bx": -146.75,
+   "by": 23.75,
+   "room": null,
+   "ma": "CO2-01",
+   "ky": "CO2-T500kV-001-PX1"
+  },
+  {
+   "id": "IA-T500-CO202",
+   "floor": 34,
+   "type": "CO2",
+   "bx": -132.0,
+   "by": 8.25,
+   "room": null,
+   "ma": "CO2-02",
+   "ky": "CO2-T500kV-002-PX1"
+  },
+  {
+   "id": "IA-T500-B02",
+   "floor": 34,
+   "type": "ABC8",
+   "bx": -125.0,
+   "by": 8.25,
+   "room": null,
+   "ma": "B02",
+   "ky": "BỘT-T500kV-002-PX1"
+  },
+  {
+   "id": "IA-T500-CO203",
+   "floor": 34,
+   "type": "CO2",
+   "bx": -8.75,
+   "by": 8.25,
+   "room": null,
+   "ma": "CO2-03",
+   "ky": "CO2-T500kV-003-PX1"
+  },
+  {
+   "id": "IA-T500-B03",
+   "floor": 34,
+   "type": "ABC8",
+   "bx": -1.75,
+   "by": 8.25,
+   "room": null,
+   "ma": "B03",
+   "ky": "BỘT-T500kV-003-PX1"
+  },
+  {
+   "id": "IA-T500-B04",
+   "floor": 34,
+   "type": "ABC8",
+   "bx": 90.0,
+   "by": 23.75,
+   "room": null,
+   "ma": "B04",
+   "ky": "BỘT-T500kV-004-PX1"
+  },
+  {
+   "id": "IA-T500-CO204",
+   "floor": 34,
+   "type": "CO2",
+   "bx": 96.75,
+   "by": 23.75,
+   "room": null,
+   "ma": "CO2-04",
+   "ky": "CO2-T500kV-004-PX1"
+  },
+  {
+   "id": "IA-T500-CO205",
+   "floor": 34,
+   "type": "CO2",
+   "bx": 124.75,
+   "by": 6.5,
+   "room": null,
+   "ma": "CO2-05",
+   "ky": "CO2-T500kV-005-PX1"
+  },
+  {
+   "id": "IA-T500-B05",
+   "floor": 34,
+   "type": "ABC8",
+   "bx": 131.75,
+   "by": 6.5,
+   "room": null,
+   "ma": "B05",
+   "ky": "BỘT-T500kV-005-PX1"
+  },
+  {
+   "id": "IA-T500-NA34-1",
+   "floor": 34,
+   "type": "NUTBAO",
+   "bx": -150.5,
+   "by": 8.75,
+   "room": null
+  },
+  {
+   "id": "IA-T500-NA34-2",
+   "floor": 34,
+   "type": "NUTBAO",
+   "bx": 136.75,
+   "by": 7.0,
+   "room": null
+  },
+  {
+   "id": "IA-T500-NA34-3",
+   "floor": 34,
+   "type": "NUTBAO",
+   "bx": -19.25,
+   "by": 35.75,
+   "room": null
   }
  ],
  "warnings": []

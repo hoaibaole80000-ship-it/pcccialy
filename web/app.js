@@ -575,11 +575,23 @@ const MASS = {
 
 function floorHeight(f) {
   if (f.georef === 'standalone') return MASS.standaloneH;
-  const above = state.data.floors
-    .filter(x => x.georef !== 'standalone' && x.elevation > f.elevation)
-    .sort((a, b) => a.elevation - b.elevation)[0];
+  const above = tangTren(f);
   return above ? above.elevation - f.elevation : MASS.topFloorH;
 }
+
+// Tầng ngay trên CÙNG KHỐI NHÀ. Nhà máy Ialy gồm nhiều nhà rời nhau (cửa nhận nước,
+// trạm 500kV, nhà PK...): tầng của nhà khác, hay cách quá 15 m, không phải tầng trên.
+function tangTren(f) {
+  const nm = nhaMayDang === 'nm';
+  return state.data.floors
+    .filter(x => x.georef !== 'standalone' && x.elevation > f.elevation &&
+                 (!nm || (khuNha(x) === khuNha(f) && x.elevation - f.elevation <= 15)))
+    .sort((a, b) => a.elevation - b.elevation)[0] || null;
+}
+// Bản vẽ Nhà máy Ialy có khu không ghi cao trình; số trong dữ liệu lúc đó chỉ để
+// xếp chỗ, không được hiện ra như cao trình thật.
+function coCaoTrinh(f) { return nhaMayDang !== 'nm' || /^EL\.? ?\d/.test(f.name || ''); }
+function chuCaoTrinh(f) { return coCaoTrinh(f) ? 'EL. ' + f.elevation.toFixed(2) : f.name; }
 
 function footprintWorld(f) {
   if (!f.footprint) return null;
@@ -1881,7 +1893,7 @@ function buildScene() {
     const mass = buildMassing(f);
     if (mass) { massGroup.add(mass); masses.push(mass); }
 
-    const lab = labelSprite(`EL. ${f.elevation.toFixed(2)}`, '#c9d6e2');
+    const lab = labelSprite(chuCaoTrinh(f), '#c9d6e2');
     lab.position.set(wx0 + 4, floorY(f) + 2.4, (wz0 + wz1) / 2);
     floorGroup.add(lab); labels.push(lab);
   }
@@ -2325,7 +2337,7 @@ function rebuildCustom() {
         mesh.position.set(ax, y + (o.h || 1.4), az);
         mesh.rotation.y = (o.rot || 0);
         xoayNutBao(mesh, f, ax, az);            // áp lưng vào tường gần nhất
-      } else if (o.type === 'hong' && HONG_NGOAI.has(o.id)) {
+      } else if (o.type === 'hong' && (o.ngoai || HONG_NGOAI.has(o.id))) {
         // hong ngoai troi: dung tu do tai dung cho ve, khong ap tuong
         mesh = makeHongNgoai(state.sel === 'c:' + o.id);
         mesh.position.set(ax, y, az);
@@ -5189,9 +5201,10 @@ function renderSidebar() {
 // Khu nha cua mot cao trinh. Thu tu tra ve cung la thu tu hien trong danh sach
 // (danh sach da sap theo cao do, cac cao trinh cung khu nam lien nhau).
 const THU_TU_KHU = ['Cửa nhận nước', 'Nhà PK', 'Gian biến áp', 'Gian máy',
-                    'Công trình phụ trợ'];
+                    'Trạm 500kV', 'Công trình phụ trợ'];
 function khuNha(f) {
   const t = (f.name || '').toUpperCase();
+  if (t.includes('TRẠM 500KV')) return 'Trạm 500kV';
   if (t.startsWith('CNN') || t.includes('CỬA NHẬN NƯỚC')) return 'Cửa nhận nước';
   if (t.includes('NHÀ PK')) return 'Nhà PK';
   if (t.includes('GIAN BIẾN ÁP')) return 'Gian biến áp';
@@ -5271,6 +5284,7 @@ const VIET_TAT = { ABC8: 'BỘT', CO25: 'CO2', CO224: 'CO2', CO2: 'CO2', HONG: '
 // Ma khu viet tat, lay tu ten cao trinh khi ban ve khong ghi san.
 function maKhu(f) {
   const t = (f.name || '').toUpperCase();
+  if (t.includes('TRẠM 500KV')) return 'T500kV';
   if (t.includes('GIAN BIẾN ÁP')) return 'GBA';          // ma khu chuan cua don vi (BỘT-▼327-GBA-005-PX1)
   if (t.includes('GIAN MÁY')) return 'GM';
   if (t.includes('NHÀ PK')) return 'PK';
@@ -7070,7 +7084,12 @@ function dungVachNet(f) {
   const oTrong = diemThoat(f).concat(thangXuong(f));
   const B = 1.0;                                  // ô lưới trần 1 m
   const nxT = Math.ceil((L.fp.x1 - L.fp.x0 + 2) / B), nzT = Math.ceil((L.fp.z1 - L.fp.z0 + 2) / B);
-  for (let j = 0; j < nzT; j++) {
+  // Sân ngoài trời (sân phân phối 500kV): không trần, nền trời thay cho nền trong nhà
+  if (wk.on) {
+    scene.background = new THREE.Color(f.ngoaiTroi ? 0xa8c3da : 0x9c9890);
+    if (scene.fog) scene.fog.color.setHex(f.ngoaiTroi ? 0xa8c3da : 0x9c9890);
+  }
+  for (let j = 0; j < (f.ngoaiTroi ? 0 : nzT); j++) {
     let i = 0;
     const co = q => {
       const x = L.fp.x0 - 1 + (q + .5) * B, z = L.fp.z0 - 1 + (j + .5) * B;
@@ -7266,11 +7285,15 @@ function hudDiBo() {
   const el = document.querySelector('#wkHud'); if (!el) return;
   if (!wk.on) { el.style.display = 'none'; return; }
   el.style.display = 'block';
-  const tren = state.data.floors
+  const nm = nhaMayDang === 'nm';
+  const tren = nm ? [tangTren(wk.f)].filter(Boolean) : state.data.floors
     .filter(x => x.georef !== 'standalone' && x.elevation > wk.f.elevation)
     .sort((a, b) => a.elevation - b.elevation);
-  let s = '<b>' + wk.f.name + '</b> — EL. ' + wk.f.elevation.toFixed(2) + ' m<br>';
-  if (!tren.length) {
+  let s = '<b>' + wk.f.name + '</b>' + (nm ? '' : ' — EL. ' + wk.f.elevation.toFixed(2) + ' m') + '<br>';
+  if (nm && !(wk.dich && wk.duong.length)) {
+    // Nhà máy Ialy: chỉ dẫn đường khi khu đó có vẽ cầu thang, không báo lỗi suông
+    s += '<span style="color:#93a4b5">Đi: <b>W A S D</b> · Chọn khu khác trong danh sách bên trái</span>';
+  } else if (!tren.length) {
     const xd = thangXuong(wk.f);
     s += '<span style="color:#35d07f">✔ Đang ở cao trình thoát nạn trên cùng — EL. 348.00</span>';
     if (xd.length) {
@@ -7290,8 +7313,8 @@ function hudDiBo() {
     const mui = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'][((Math.round(g / (Math.PI / 4)) % 8) + 8) % 8];
     s += '<span style="color:#35d07f;font-size:22px">' + mui + '</span> ' + wk.dich.ten +
          ' — còn <b>' + wk.dich.dai.toFixed(0) + ' m</b><br>' +
-         '<span style="color:#93a4b5">Lên EL. ' + tren[0].elevation.toFixed(2) +
-         ' rồi tiếp tục cho tới EL. 348.00</span>' +
+         '<span style="color:#93a4b5">Lên ' + (nm ? (tren[0] || wk.f).name : 'EL. ' + tren[0].elevation.toFixed(2) +
+         ' rồi tiếp tục cho tới EL. 348.00') + '</span>' +
          '<br><span style="color:#93a4b5">Bấm <b>Z</b> lên ngay · <b>X</b> xuống ngay</span>';
   } else {
     s += '<span style="color:#e0a33b">Không tìm được lối vào buồng thang — bản vẽ ' +
@@ -7730,7 +7753,7 @@ function texBangCaoTrinh(f) {
   g.strokeStyle = '#ffffff'; g.lineWidth = 10; g.strokeRect(14, 14, 740, 260);
   g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.font = 'bold 120px Arial, sans-serif';
-  g.fillText('EL. ' + f.elevation.toFixed(2), 384, 112);
+  g.fillText(coCaoTrinh(f) ? 'EL. ' + f.elevation.toFixed(2) : 'NM IALY', 384, 112);
   g.font = 'bold 50px Arial, sans-serif';
   const ten = (f.name || '').replace(/^EL\.?\s*[\d.,]+\s*[—-]\s*/, '').toUpperCase();
   g.fillText(ten.length > 26 ? ten.slice(0, 26) + '…' : ten, 384, 215);
