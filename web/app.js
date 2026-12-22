@@ -2631,8 +2631,15 @@ function luuCucBo() {
 }
 
 let coThayDoi = false;
+// Nhớ qua các lần mở: bản trong máy này có thay đổi CHƯA đẩy lên đám mây hay không.
+// '0' = còn việc chưa lưu; '1' hoặc trống = chỉ là bản chép từ đám mây, cứ lấy bản mới.
+function ghiSach(v) { try { localStorage.setItem(khoaKho('sach'), v ? '1' : '0'); } catch (e) { } }
+function conViecChuaLuu() {
+  try { return localStorage.getItem(khoaKho('sach')) === '0' && coViecCuTrenMay(); } catch (e) { return false; }
+}
 function banDoiChua(v) {
   coThayDoi = v;
+  if (v) ghiSach(false);
   const b = $('#dSave');
   if (b) { b.textContent = v ? '● Lưu thay đổi' : 'Lưu'; b.classList.toggle('pri', true); }
   if (v && cloud.san) cloud.trangThai('Có thay đổi chưa lưu — bấm “Lưu thay đổi”', '#e0b05f');
@@ -3035,7 +3042,7 @@ const cloud = {
       // Không bao giờ đè lên thay đổi người dùng chưa bấm Lưu.
       const khac = JSON.stringify({ custom: state.custom, edits: state.edits }) !==
                    JSON.stringify({ custom: d.custom || {}, edits: d.edits || {} });
-      if (!ep && khac && (coThayDoi || (lanDau && coViecCuTrenMay()))) {
+      if (!ep && khac && (coThayDoi || conViecChuaLuu())) {
         this.moc = null;
         this.trangThai('Bản trên máy khác với đám mây — bấm “Lưu thay đổi” để đẩy lên', '#e0b05f');
         const b = $('#dPull'); if (b) b.style.display = '';
@@ -3045,6 +3052,7 @@ const cloud = {
       const b = $('#dPull'); if (b) b.style.display = 'none';
       state.custom = d.custom || {};
       state.edits = d.edits || {};
+      ghiSach(true);
       try {
         localStorage.setItem(khoaKho('custom'), JSON.stringify(state.custom));
         localStorage.setItem(khoaKho('edits'), JSON.stringify(state.edits));
@@ -3099,6 +3107,18 @@ const cloud = {
     this.dangDay = true;
     this.trangThai('Đang lưu…');
     try {
+      // Trên đám mây đã có bản khác bản mình đang sửa -> hỏi lại, tránh đè mất việc người khác
+      const k = await this.api('ialy_thiet_ke?doc=eq.' + encodeURIComponent(this.cfg.doc) + '&select=cap_nhat_luc');
+      const m = k.ok ? (await k.json())[0] : null;
+      if (m && m.cap_nhat_luc !== this.moc &&
+          !window.confirm('Bản trên đám mây đã được cập nhật lúc ' + new Date(m.cap_nhat_luc).toLocaleString('vi-VN') +
+            ', khác với bản bạn đang sửa.\n\nVẫn ghi đè bản đó bằng bản trên máy này?')) {
+        this.dangDay = false;
+        banDoiChua(true);
+        this.trangThai('Chưa lưu — đám mây có bản mới hơn', '#e0b05f');
+        const n = $('#dPull'); if (n) n.style.display = '';
+        return;
+      }
       await this.luuLichSu();          // giữ lại bản trước khi ghi đè
       const r = await this.api('ialy_thiet_ke?on_conflict=doc', {
         method: 'POST',
@@ -3112,6 +3132,7 @@ const cloud = {
       if (!r.ok) throw new Error('HTTP ' + r.status + ' — ' + (await r.text()).slice(0, 120));
       const rows = await r.json();
       if (rows && rows[0]) this.moc = rows[0].cap_nhat_luc;
+      if (!coThayDoi) ghiSach(true);
       this.trangThai('Đã lưu lên đám mây ' + new Date().toLocaleTimeString());
     } catch (e) {
       this.trangThai('Lưu thất bại: ' + e.message, '#e07a5f');
@@ -6526,8 +6547,7 @@ fetch(duongDL('plant.json?v=') + Date.now()).then(r => r.json()).then(d => {
         .then(r => r.ok ? r.json() : null)
         .then(j => {
           if (!j || !j.custom || soVat(state.custom)) return;
-          state.custom = j.custom; state.edits = j.edits || {};
-          luuCucBo();
+          state.custom = j.custom; state.edits = j.edits || {};   // chỉ để xem tạm, không lưu vào máy
           if (typeof rebuildCustom === 'function') rebuildCustom();
           renderSidebarCounts();
         })
