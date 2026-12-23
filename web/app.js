@@ -616,7 +616,7 @@ function datLaiViTriBinh() {
     m.rotation.y = 0;
     const lb = loaiBinh(it);
     if (lb === 'NUTBAO') xoayNutBao(m, f, x, z);
-    else treoBinhLenTuong(m, f, x, z, lb, floorY(f));
+    else if (!(doi && doi[2])) treoBinhLenTuong(m, f, x, z, lb, floorY(f));   // doi[2] = 1: đứng dưới sàn đúng chỗ, không hút vào tường
   }
 }
 
@@ -2158,7 +2158,7 @@ function buildScene() {
     const g = makeMarker(lb, mat);
     g.position.set(x, floorY(f) + .05, z);
     if (lb === 'NUTBAO') xoayNutBao(g, f, x, z);
-    else treoBinhLenTuong(g, f, x, z, lb, floorY(f));
+    else if (!(doi && doi[2])) treoBinhLenTuong(g, f, x, z, lb, floorY(f));
     g.userData.item = it;
     g.userData.mat = mat;
     markerGroup.add(g); markers.push(g);
@@ -9237,6 +9237,13 @@ window.IALY = {
       if (!vat.some(v => rc.intersectObject(v, true).length)) return [R, g];
     }
     return null;
+  },
+  // chỗ HIỆN THẬT của bình và họng (sau khi đã áp vào tường), để so với sơ đồ
+  viTri(page) {
+    const f = floorOf(page), ra = [], them = (ma, g) => ra.push([ma, +(g.position.x / mpp()).toFixed(1), +(g.position.z / mpp()).toFixed(1), +(g.position.y - floorY(f)).toFixed(2)]);
+    markers.forEach(g => { const i = g.userData.item; if (i && i.floor === page) them(i.sd || i.id, g); });
+    customMeshes.forEach(g => { const o = g.userData.obj; if (g.userData.page === page && o && o.type === 'hong') them(o.name, g); });
+    return ra;
   },
   denVaNut(page) {
     const f = floorOf(page), ra = [];
