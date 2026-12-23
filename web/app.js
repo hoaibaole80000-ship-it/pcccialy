@@ -3581,7 +3581,8 @@ const cloud = {
       } catch (e) { }
       // Luôn dựng lại: lần kéo đầu tiên chạy bất đồng bộ nên xong SAU khi cảnh đã dựng,
       // không dựng lại thì dữ liệu tải về không hiện lên.
-      if (khac || thoiChoMay()) { rebuildMasses(); buildExits(); }   // cả hai đều gọi rebuildCustom()
+      const dangCho = thoiChoMay();             // phải gọi trước: còn cờ chờ thì rebuildCustom() bỏ qua
+      if (khac || dangCho) { rebuildMasses(); buildExits(); }   // cả hai đều gọi rebuildCustom()
       banDoiChua(false);
       this.trangThai('Đã tải bản mới nhất (' + new Date(row.cap_nhat_luc).toLocaleTimeString() + ')');
     } catch (e) {
