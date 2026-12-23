@@ -303,6 +303,8 @@
         <div class="num"><label>Chiều cao cửa (m)</label><input type="number" id="dDoorH" value="2.1" step="0.05" min="1"></div>
         <div class="num"><label>Loại cửa</label><select id="dDoorKind"><option value="don">Cửa đơn (1 cánh)</option><option value="doi">Cửa đôi (2 cánh)</option><option value="cuon">Cửa cuốn</option></select></div>
         <div class="num"><label>Cửa mở sang</label><select id="dFlip"><option value="0">Bên trái</option><option value="1">Bên phải</option></select></div>
+        <div class="num"><label>Biển tên phòng (dấu | để xuống dòng)</label><input type="text" id="dBien" placeholder="P604|Phòng tủ kích từ"></div>
+        <div class="num"><label>Biển gắn mặt</label><select id="dBienMat"><option value="1">Mặt trước</option><option value="-1">Mặt sau</option></select></div>
         <div class="sub">Chiều cao tường = 0 nghĩa là cao hết tầng; cầu thang cũng dùng ô này,
         để 0 là thang lên đúng cao trình kế tiếp.</div>
       </div>
@@ -420,7 +422,7 @@
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.js" } }
 </script>
-<script type="module" src="./app.js?v=1797999914"></script>
+<script type="module" src="./app.js?v=1798001010"></script>
 <div id="wkHud" style="display:none;position:fixed;left:50%;bottom:26px;transform:translateX(-50%);
      background:rgba(16,21,28,.88);border:1px solid #2b3540;border-radius:10px;padding:10px 16px;
      color:#e6edf3;font:13px/1.5 system-ui;z-index:50;text-align:center;min-width:280px"></div>

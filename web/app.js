@@ -2708,6 +2708,7 @@ function rebuildCustom() {
         }
       }
       if (mesh.isGroup && !mesh.userData.gonSan) mesh = gopNhom(mesh);     // gộp để giảm số lệnh vẽ
+      if (o.type === 'door' && o.bien) ganBienPhong(f, mesh, o, (o.h || 2.1) * state.explode, storey);
       mesh.userData.obj = o;
       mesh.userData.page = f.page;               // để đánh mã số khỏi phải dò lại
       // Ở MẶT BẰNG 2D phải vẽ SAU tấm ảnh bản vẽ. Vật liệu tường đặt
@@ -2910,6 +2911,7 @@ function docSoDo(o) {
     dat('#dDoorH', o.h || 2.1);
     if ($('#dDoorKind')) $('#dDoorKind').value = o.kind || 'don';
     if ($('#dFlip')) $('#dFlip').value = o.flip ? '1' : '0';
+    if ($('#dBien')) { $('#dBien').value = o.bien || ''; $('#dBienMat').value = o.bienMat < 0 ? '-1' : '1'; }
   }
 }
 
@@ -2944,6 +2946,10 @@ function apDungSoDo(im) {
     o.h = Math.max(1, so('#dDoorH') || 2.1);
     o.kind = $('#dDoorKind').value;
     o.flip = $('#dFlip').value === '1';
+    if ($('#dBien')) {
+      const ten = $('#dBien').value.trim();
+      if (ten) { o.bien = ten; o.bienMat = +$('#dBienMat').value; } else { delete o.bien; delete o.bienMat; }
+    }
   }
   saveCustom(); rebuildCustom();
   if (o.type === 'door' || o.type === 'lo' || o.type === 'san') rebuildMasses();
@@ -4230,6 +4236,47 @@ function makeDoor(rong, cao, loai, lat, chon, caoTren, dayTuong) {
   if (loai === 'doi') { canh(-rong / 2, rong / 2, 1); canh(rong / 2, rong / 2, -1); }
   else canh(-rong / 2, rong, 1);
   return g;
+}
+
+// Biển tên phòng: ghi ở chính cái cửa (`bien` = 'P604|Phòng tủ kích từ', `bienMat` = 1 / -1 là
+// mặt tường phía người đi tới). Dời hay xoá cửa thì biển đi theo.
+const BIEN_PHONG = {};
+function matBienPhong(chu) {
+  if (BIEN_PHONG[chu]) return BIEN_PHONG[chu];
+  const dong = String(chu).split('|').map(q => q.trim()).filter(Boolean).slice(0, 3);
+  const c = document.createElement('canvas'), x = c.getContext('2d');
+  const co = dong.map((q, i) => i === 0 ? 74 : 44), font = i => `bold ${co[i]}px sans-serif`;
+  let w = 0; dong.forEach((q, i) => { x.font = font(i); w = Math.max(w, x.measureText(q).width); });
+  c.width = Math.ceil(Math.max(200, w + 64)); c.height = Math.ceil(co.reduce((a, b) => a + b * 1.16, 40));
+  x.fillStyle = '#10406f'; x.fillRect(0, 0, c.width, c.height);
+  x.strokeStyle = '#ffffff'; x.lineWidth = 5; x.strokeRect(9, 9, c.width - 18, c.height - 18);
+  x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  let y = 20; dong.forEach((q, i) => { x.font = font(i); y += co[i] * 1.16; x.fillText(q, c.width / 2, y - co[i] * .55); });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return (BIEN_PHONG[chu] = { rong: c.width / 230, cao: c.height / 230,
+    mat: new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .35, roughness: .6 }) });
+}
+const BIEN_CHO = {};               // chỗ đã canh ra mặt tường thật, nhớ theo cửa để dựng lại khỏi canh lại
+const khoaBien = o => [o.u0, o.v0, o.u1, o.v1, o.h, o.bien, o.bienMat, state.explode].join();
+const MAT_CANH_BIEN = new THREE.MeshStandardMaterial({ color: 0x0b2f52, roughness: .7 });
+function ganBienPhong(f, mesh, o, caoCua, tran) {
+  const b = matBienPhong(o.bien), ben = o.bienMat < 0 ? -1 : 1, m = MAT_CANH_BIEN;
+  const h = new THREE.Mesh(new THREE.BoxGeometry(b.rong, b.cao, .04), [m, m, m, m, b.mat, m]);
+  const t = tuongGanNhat(f, mesh.position.x, mesh.position.z);
+  const lui = (t && t.d < 1 ? t.day : .22) / 2 + .07, r = mesh.rotation.y;
+  const wx = mesh.position.x + Math.sin(r) * ben * lui, wz = mesh.position.z + Math.cos(r) * ben * lui;
+  // gần góc tường thì nhích ra, chật quá thì thu nhỏ
+  const nua = b.rong / 2 + .04, tx = Math.cos(r), tz = -Math.sin(r);
+  const P = hoTuong(f, wx, wz, tx, tz, 2 * nua), T = hoTuong(f, wx, wz, -tx, -tz, 2 * nua);
+  let d = P < nua ? P - nua : T < nua ? nua - T : 0, k = 1;
+  if (P + T < 2 * nua) { d = (P - T) / 2; k = Math.max(.45, (P + T) / (2 * nua)); }
+  h.scale.setScalar(k);
+  h.position.set(d, Math.min(caoCua + (o.kind === 'cuon' ? .42 : .16) + b.cao * k / 2, tran - b.cao * k / 2 - .05), ben * lui);
+  if (ben < 0) h.rotation.y = Math.PI;
+  const nho = BIEN_CHO[o.id];
+  if (nho && nho.khoa === khoaBien(o)) { h.position.set(nho.d, nho.y, ben * nho.ra); h.scale.setScalar(nho.k); }
+  h.userData.bienPhong = o.bien;
+  mesh.add(h);
 }
 
 // ---- vẽ bằng chuột trên mặt sàn của cao trình đang chọn
@@ -7377,6 +7424,64 @@ function chinhBienExit(f) {
   nhom.forEach(g => { if (Array.isArray(g.userData.mt)) muiTenDen(g, g.userData.mt); });
 }
 
+// Biển tên phòng: tường, lanh tô mỗi chỗ dày một khác nên dò bằng tia xem mặt tường
+// thật nằm đâu rồi dán lên đó; vướng đèn EXIT hay gờ tường thì nhích ngang ra.
+function chinhBienPhong(f) {
+  const cua = customMeshes.filter(g => g.userData.page === f.page && g.userData.obj && g.userData.obj.bien);
+  if (!cua.length) return;
+  const vat = [wkTuong, massGroup].concat(customMeshes.filter(g => g.userData.page === f.page && g.userData.obj && g.userData.obj.type === 'wall'));
+  vat.forEach(v => v.updateMatrixWorld(true));
+  const den = exitMeshes.concat(customMeshes.filter(g => g.userData.obj && g.userData.obj.type === 'exit'));
+  const XA = 1.9, rc = new THREE.Raycaster(), c3 = new THREE.Vector3(), hop = new THREE.Box3(), e3 = new THREE.Vector3();
+  for (const g of cua) {
+    const o = g.userData.obj, h = g.children.find(q => q.userData.bienPhong); if (!h) continue;
+    g.updateMatrixWorld(true);
+    const ben = o.bienMat < 0 ? -1 : 1, r = g.rotation.y, nx = Math.sin(r) * ben, nz = Math.cos(r) * ben, tx = Math.cos(r), tz = -Math.sin(r);
+    const k = h.scale.x, nua = h.geometry.parameters.width * k / 2, nuaY = h.geometry.parameters.height * k / 2, y = h.position.y, d0 = h.position.x;
+    // đèn EXIT ở cùng phía cửa: khoảng nó chiếm, tính theo trục cửa
+    const chiem = [];
+    for (const e of den) {
+      e.getWorldPosition(e3).sub(g.position);
+      const ra = e3.x * nx + e3.z * nz; if (ra < -.1 || ra > 1.5 || Math.abs(e3.x * tx + e3.z * tz) > 5) continue;
+      hop.setFromObject(e); if (hop.max.y < g.position.y + y - nuaY || hop.min.y > g.position.y + y + nuaY) continue;
+      const giua = e3.x * tx + e3.z * tz, rong = Math.abs(Math.cos(e.rotation.y - r)) > .7 ? .31 * e.scale.x : .1;
+      chiem.push([giua - rong, giua + rong]);
+    }
+    for (const e of cua) if (e !== g) {        // biển của cửa bên cạnh
+      const q = e.children.find(q => q.userData.bienPhong); if (!q) continue;
+      e.updateMatrixWorld(true); q.getWorldPosition(e3).sub(g.position);
+      if (Math.abs(e3.x * nx + e3.z * nz) > .9 || Math.abs(Math.cos(e.rotation.y - r)) < .7) continue;
+      const giua = e3.x * tx + e3.z * tz, rong = q.geometry.parameters.width * q.scale.x / 2;
+      if (Math.abs(giua) < 5) chiem.push([giua - rong, giua + rong]);
+    }
+    const doTuong = d => {
+      const kq = [];
+      for (let i = 0; i < 13; i++) {
+        const a = d + (i / 6 - 1) * (nua + .02);
+        c3.set(g.position.x + tx * a + nx * XA, g.position.y + y, g.position.z + tz * a + nz * XA);
+        rc.set(c3, e3.set(-nx, 0, -nz)); rc.near = 0; rc.far = XA + .4;
+        const q = rc.intersectObjects(vat.concat(g), true).filter(t => t.object !== h).map(t => XA - t.distance).find(t => t < .95);
+        kq.push(q === undefined ? null : q);
+      }
+      return kq;
+    };
+    let tot = null;
+    for (let i = 0; i <= 28; i++) {
+      const d = d0 + Math.ceil(i / 2) * .15 * (i % 2 ? 1 : -1);
+      if (tot && Math.abs(d - d0) >= tot.diem) break;
+      const co = doTuong(d), th = co.filter(q => q !== null);
+      let diem = Math.abs(d - d0) + (13 - th.length) * .15;
+      if (th.length) diem += Math.max(0, Math.max(...th) - Math.min(...th) - .05) * 5;
+      if (chiem.some(c => c[0] < d + nua + .04 && c[1] > d - nua - .04)) diem += 6;
+      if (th.length && (!tot || diem < tot.diem)) tot = { d, diem, ra: Math.max(...th) + .035 };
+    }
+    if (!tot) continue;
+    h.position.set(tot.d, y, ben * tot.ra);
+    BIEN_CHO[o.id] = { khoa: khoaBien(o), d: tot.d, y, ra: tot.ra, k };
+    h.userData.diem = tot.diem;
+  }
+}
+
 function dungVachNet(f) {
   wkTuong.traverse(o => { if (o.geometry) o.geometry.dispose(); });
   wkTuong.clear();
@@ -7436,6 +7541,7 @@ function dungVachNet(f) {
   if (renderer.shadowMap.enabled) wkTuong.traverse(o => {
     if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
   });
+  setTimeout(() => chinhBienPhong(f), 0);
   chinhBienExit(f);                   // biển EXIT nào bị che thì tự đẩy ra chỗ thấy được
   return true;
 }
@@ -8028,6 +8134,9 @@ function vachCuaTang(f, gioiHan) {
       {
         const dx = (b[0] - a[0]) / rong, dz = (b[1] - a[1]) / rong;
         const cheo = Math.abs(dx * wuz - dz * wux);      // 0 = song song, 1 = vuông góc
+        // cửa vẽ tay luôn nằm DỌC ô cửa và đã có mảng tường riêng phía trên: đừng đắp thêm
+        // lên bức tường chạy ngang bên cạnh (thành mảng lơ lửng trước cửa)
+        if (o && cheo > 0.5) continue;
         if (cheo > 0.5) {                                // nét cửa là CÁNH: bản lề là đầu sát tường
           const ban = lech(a) <= lech(b) ? a : b, ngon = ban === a ? b : a;
           const tb = doc(ban);
@@ -8059,6 +8168,12 @@ function vachCuaTang(f, gioiHan) {
         s0 = tb - rong; s1 = tb + rong;
       } else { s0 = t0 - .06; s1 = t1 + .06; }
       const tg = (s0 + s1) / 2;
+      // ký hiệu cửa cũ của bản vẽ mà người dùng đã vẽ lại cửa ở vách khác ngay cạnh: bỏ
+      if (!o && ds.some(([p, q, c]) => {
+        if (!c) return false;
+        const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], xa = lech(m);
+        return Math.hypot(m[0] - cx, m[1] - cz) < 1.6 && xa > Math.max(.45, day) && Math.max(doc(p), doc(q)) > s0 && Math.min(doc(p), doc(q)) < s1;
+      })) break;
       const px = wx0 + wux * tg, pz = wz0 + wuz * tg, goc = -Math.atan2(wuz, wux);
       const g = new THREE.BoxGeometry(s1 - s0, cao - hC + .08, Math.max(.12, day * .96));
       const m = new THREE.Matrix4().makeRotationY(goc);
@@ -9005,6 +9120,21 @@ function batNgoiThu3(bat) {
 window.IALY = {
   // Kiem tra den EXIT va nut an cua mot cao trinh: cho dung that cach ky hieu tren ban ve bao xa,
   // cach mat tuong / cua gan nhat bao nhieu, co chong len nhau khong.
+  bienPhong(page) {
+    const ra = [];
+    customMeshes.forEach(g => { if (g.userData.page !== page) return; const h = g.children.find(q => q.userData.bienPhong); if (!h) return;
+      const p = h.getWorldPosition(new THREE.Vector3()), q = h.getWorldQuaternion(new THREE.Quaternion()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(q);
+      let gan = 9; exitMeshes.concat(customMeshes.filter(e => e.userData.obj && e.userData.obj.type === 'exit')).forEach(e => { gan = Math.min(gan, e.position.distanceTo(p)); });
+      // đứng trước biển 1,7 m và 3 m, ngang tầm mắt: mấy trong 7 điểm trên biển nhìn thấy được, cái gì che
+      const vatC = [wkTuong, customGroup, exitGroup], cheBoi = [], thay = [1.7, 3].map(xa => { let c = 0;
+        const mat = new THREE.Vector3(p.x + n.x * xa, floorY(floorOf(page)) + 1.65 * state.explode, p.z + n.z * xa);
+        for (let i = 0; i < 7; i++) { const e = (i / 6 - .5) * .92 * h.geometry.parameters.width * h.scale.x, d = new THREE.Vector3(p.x + n.z * e + n.x * .03, p.y, p.z - n.x * e + n.z * .03).sub(mat), L = d.length();
+          const t = new THREE.Raycaster(mat, d.normalize(), 0, L - .02).intersectObjects(vatC, true).find(q => { let a = q.object; while (a) { if (a.visible === false) return false; a = a.parent; } return true; });
+          if (!t) c++; else { let a = t.object; while (a && !(a.userData && (a.userData.obj || a.userData.exit)) && a.parent) a = a.parent; const m = a.userData.obj ? a.userData.obj.type + ' ' + a.userData.obj.name : a.userData.exit ? 'EXIT ' + a.userData.exit.id : 'tuong'; if (!cheBoi.includes(m)) cheBoi.push(m); } }
+        return c; });
+      ra.push({ thay, cheBoi, loai: 'BIEN', ten: h.userData.bienPhong, cua: g.userData.obj.name, x: +p.x.toFixed(2), z: +p.z.toFixed(2), cao: +(p.y - floorY(floorOf(page))).toFixed(2), huong: +Math.atan2(n.x, n.z).toFixed(2), rong: +(h.geometry.parameters.width * h.scale.x).toFixed(2), co: +h.scale.x.toFixed(2), exit: +gan.toFixed(2), diem: +(h.userData.diem || 0).toFixed(2), dai: +h.position.x.toFixed(2), ra: +h.position.z.toFixed(2) }); });
+    return ra;
+  },
   denVaNut(page) {
     const f = floorOf(page), ra = [];
     // dang di bo: dem so cho dung di duoc (1-5 m phia truoc mat den) nhin thay den / nut
