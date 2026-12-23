@@ -53,7 +53,7 @@
   button.pri{background:#243244;border-color:#3b5570}
   .btns{display:flex;gap:6px;flex-wrap:wrap}
   label.lbl{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px}
-  #view{flex:1;position:relative}
+  #view{flex:1;min-width:0;overflow:hidden;position:relative}
   canvas{display:block}
   #tip{position:absolute;pointer-events:none;background:#0b0e13ee;border:1px solid var(--line);
     border-radius:6px;padding:6px 9px;font-size:12px;display:none;z-index:5;white-space:nowrap}
@@ -219,6 +219,31 @@
   #ktBang .ktLy{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 6px 70px}
   #ktBang .ktLy button{font-size:13px;padding:9px 10px;background:#2a1716;border-color:#7a2f2b}  #dhint{position:absolute;left:50%;transform:translateX(-50%);bottom:42px;background:#0b0e13e6;
     border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:12px;display:none}
+  /* Bản mặt bằng 2D cho máy yếu */
+  #mb2d{position:absolute;inset:0;display:none;background:#e9edf1}
+  #mb2d canvas{width:100%;height:100%;touch-action:none;cursor:grab}
+  #mb2d .mbTren{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:7px;align-items:center;flex-wrap:wrap;background:#11161df0;border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+  #app.collapsed #mb2d .mbTren{left:56px}
+  #mb2d select,#mb2d .mbTren button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:8px 9px;font-size:13px}
+  #mb2d .mbTang{max-width:290px;flex:0 1 auto;min-width:0}
+  #mb2d .mbKT{background:#1d3a24!important;border-color:#2f6a3c!important}#mb2d .mbKT:disabled{opacity:.45}
+  #mb2d .mbTien{font-size:12.5px;flex:1;min-width:130px}
+  #mb2d .mbNut{position:absolute;right:12px;bottom:14px;display:flex;flex-direction:column;gap:6px}
+  #mb2d .mbNut button{width:40px;height:40px;font-size:18px;padding:0;border-radius:9px;background:#11161df0}
+  #mb2d .mbChu{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 200px);display:flex;flex-wrap:wrap;gap:3px 11px;background:#ffffffe0;color:#2b3641;border-radius:8px;padding:5px 9px;font-size:11.5px;pointer-events:none}
+  #mb2d .mbChu span{white-space:nowrap}
+  #mb2d .mbChu i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+  #mb2d .mbChu i.v{border-radius:2px}#mb2d .mbChu i.t{border-radius:0;background:#ffd23f;border:1px solid #8a6d00;width:8px;height:8px;transform:rotate(45deg)}
+  #mb2d .mbLy{position:absolute;left:10px;top:66px;background:#fff6dc;color:#5a4300;border:1px solid #e5c76b;border-radius:8px;padding:6px 10px;font-size:12.5px}
+  #mb2d .mbLy:empty{display:none}#mb2d .mbLy span{cursor:pointer;margin-left:10px;padding:2px 4px}
+  #mb2d .mbDs{position:absolute;display:none;width:290px;max-width:calc(100% - 16px);max-height:55%;overflow-y:auto;background:#11161df7;border:1px solid var(--line);border-radius:10px;padding:6px;z-index:2}
+  #mb2d .mbDs button{display:block;width:100%;text-align:left;margin-top:4px;padding:8px 9px;font-size:13px}
+  #mb2d .mbDs small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+  #mb2d .mbTd{font-size:11.5px;color:var(--muted);padding:3px 5px}
+  body.chi2d #hud,body.chi2d #tabDesign,body.chi2d #allOn,body.chi2d #top,body.chi2d #plan2d,body.chi2d #walk,body.chi2d #walk3,body.chi2d #xem2d,
+  body.chi2d #xepKhu,body.chi2d #floors .mat,body.chi2d #floors + .sub{display:none!important}
+  body.chi2d #info{z-index:3}
+  @media (max-width:760px){#mb2d .mbTang{flex:1 1 130px}#mb2d .mbTien{order:3}#mb2d .mbChu{font-size:10.5px;max-width:calc(100% - 74px)}#mb2d .mbLy{top:112px}body.chi2d #info.the{left:6px;right:6px;top:6px;width:auto;max-height:92vh}}
 </style>
 </head>
 <body>
@@ -393,6 +418,7 @@
           <button id="plan2d">Bản vẽ mặt bằng (đang tắt)</button>
           <button id="paper" style="display:none">Nền giấy trắng</button>
           <button id="frame" style="display:none" class="pri">Khung bao khối (tab Thiết kế)</button>
+          <button id="xem2d">🗺 Mặt bằng 2D (máy yếu)</button>
           <button id="walk">🚶 Góc nhìn thứ nhất</button>
           <button id="walk3">🧍 Góc nhìn thứ ba</button>
           <button id="dsThay">🔄 Bình đã thay mới</button>
@@ -422,7 +448,7 @@
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.js" } }
 </script>
-<script type="module" src="./app.js?v=1798008416"></script>
+<script type="module" src="./app.js?v=1798045569"></script>
 <div id="wkHud" style="display:none;position:fixed;left:50%;bottom:26px;transform:translateX(-50%);
      background:rgba(16,21,28,.88);border:1px solid #2b3540;border-radius:10px;padding:10px 16px;
      color:#e6edf3;font:13px/1.5 system-ui;z-index:50;text-align:center;min-width:280px"></div>
