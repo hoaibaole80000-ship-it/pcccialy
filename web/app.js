@@ -661,6 +661,80 @@ function matMauKhoi(mau) {
   return MAU_KHOI[mau] || (MAU_KHOI[mau] = new THREE.MeshStandardMaterial({ color: mau, roughness: .55, metalness: .25 }));
 }
 
+// ---- máy biến áp 500 kV chi tiết (dựng bằng 3D Builds, lưới nhẹ ở data/mba500.bin)
+// File: 4 byte độ dài + JSON danh sách bộ phận {ten, mau, dinh, chi, dat:[ma trận 3x4, mm, Z lên]}
+// rồi tới toạ độ (int16), pháp tuyến (int8 x4), chỉ số (uint16) của từng bộ phận.
+// Tải một lần khi gặp máy đầu tiên; chưa tải xong (hoặc mất mạng) thì vẽ máy đơn giản.
+const MBA500 = { hinh: null, tai: null, CAO: 9.69, DAI: 8.07, RONG: 5.44, bien: {} };
+function taiMBA500() {
+  if (MBA500.tai) return;
+  MBA500.tai = fetch('./data/mba500.bin').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => {
+    const n = new DataView(b).getUint32(0, true);
+    const ds = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n)));
+    const theoMau = new Map();
+    let p = 4 + n;
+    const bon = x => (x + 3) & ~3;
+    // mm, Z hướng lên  ->  mét, Y hướng lên
+    const doi = new THREE.Matrix4().set(.001, 0, 0, 0, 0, 0, .001, 0, 0, -.001, 0, 0, 0, 0, 0, 1);
+    for (const d of ds) {
+      const vt = new Float32Array(new Int16Array(b, p, d.dinh * 3)); p += bon(d.dinh * 6);
+      const n4 = new Int8Array(b, p, d.dinh * 4); p += d.dinh * 4;
+      const chi = new Uint16Array(b, p, d.chi); p += bon(d.chi * 2);
+      const pt = new Float32Array(d.dinh * 3);
+      for (let i = 0; i < d.dinh; i++) for (let j = 0; j < 3; j++) pt[i * 3 + j] = n4[i * 4 + j] / 127;
+      const goc = new THREE.BufferGeometry();
+      goc.setAttribute('position', new THREE.BufferAttribute(vt, 3));
+      goc.setAttribute('normal', new THREE.BufferAttribute(pt, 3));
+      goc.setIndex(new THREE.BufferAttribute(chi, 1));
+      if (!theoMau.has(d.mau)) theoMau.set(d.mau, []);
+      for (const m of d.dat) theoMau.get(d.mau).push(goc.clone().applyMatrix4(
+        new THREE.Matrix4().set(...m, 0, 0, 0, 1).premultiply(doi)));
+    }
+    MBA500.hinh = [...theoMau].map(([mau, hs]) => {
+      let nd = 0, nc = 0; hs.forEach(h => { nd += h.attributes.position.count; nc += h.index.count; });
+      const P = new Float32Array(nd * 3), N = new Float32Array(nd * 3), I = new Uint32Array(nc);
+      let a = 0, c = 0;
+      for (const h of hs) {
+        P.set(h.attributes.position.array, a * 3); N.set(h.attributes.normal.array, a * 3);
+        const x = h.index.array; for (let i = 0; i < x.length; i++) I[c + i] = x[i] + a;
+        a += h.attributes.position.count; c += x.length;
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(P, 3));
+      g.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+      g.setIndex(new THREE.BufferAttribute(I, 1));
+      const su = mau === '7b4632';
+      return { g, vl: new THREE.MeshStandardMaterial({ color: '#' + mau, roughness: su ? .28 : .55, metalness: su ? .05 : .3 }) };
+    });
+    rebuildCustom();
+  }).catch(e => { console.warn('Không tải được mô hình máy biến áp', e); MBA500.tai = null; MBA500.hong = true; });
+}
+function bienMBA(ten) {                           // biển tên T5, T6 ghi trên thân máy
+  if (!MBA500.bien[ten]) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+    const x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, 256, 128); x.strokeStyle = '#b3201a'; x.lineWidth = 8; x.strokeRect(6, 6, 244, 116);
+    x.fillStyle = '#b3201a'; x.font = 'bold 96px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ten, 128, 70);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    MBA500.bien[ten] = new THREE.MeshStandardMaterial({ map: t, roughness: .6 });
+  }
+  return MBA500.bien[ten];
+}
+function makeMBA500(w, d, h, chon, ten) {
+  if (!MBA500.hinh) { if (!MBA500.hong) taiMBA500(); return null; }
+  const g = new THREE.Group();
+  for (const { g: hinh, vl } of MBA500.hinh) g.add(new THREE.Mesh(hinh, chon ? MAT_TRA.sel : vl));
+  const m = /\bT\d+\b/.exec(ten || '');
+  if (m) for (const [x, y, z, r] of [[3.14, 3.4, -.45, Math.PI / 2], [-3.49, 5.35, 1.95, 0], [-3.49, 5.35, -1.95, Math.PI], [-4.04, 5.35, 0, -Math.PI / 2]]) {
+    const b = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .55), bienMBA(m[0]));
+    b.position.set(x, y, z); b.rotation.y = r; g.add(b);
+  }
+  const t = Math.min(w / MBA500.DAI, d / MBA500.RONG);
+  g.scale.set(t, h / MBA500.CAO, t);
+  g.userData.gonSan = true;                      // đã gộp sẵn theo màu, hai máy dùng chung hình
+  return g;
+}
+
 function makeTransformer(w, d, h, selected) {
   // Máy biến áp dầu 3 pha. Các chi tiết được dựng theo KÍCH THƯỚC THẬT (mét) chứ
   // không co giãn theo khung: máy to lên thì SỐ LƯỢNG cánh tản nhiệt, gân thùng,
@@ -2461,7 +2535,8 @@ function rebuildCustom() {
           mesh.rotation.y = (o.rot || 0);
         } else if (o.type === 'tra') {
           const wq = Math.max(.6, Math.abs(bx - ax)), dq = Math.max(.6, Math.abs(bz - az));
-          mesh = makeTransformer(wq, dq, h, state.sel === 'c:' + o.id);
+          mesh = (o.mau3d === 'mba500' && makeMBA500(wq, dq, h, state.sel === 'c:' + o.id, o.name)) ||
+                 makeTransformer(wq, dq, h, state.sel === 'c:' + o.id);
           mesh.position.set((ax + bx) / 2, y, (az + bz) / 2);
           mesh.rotation.y = (o.rot || 0);
         } else if (o.type === 'wall') {
@@ -2531,7 +2606,7 @@ function rebuildCustom() {
           mesh.rotation.y = (o.rot || 0);
         }
       }
-      if (mesh.isGroup) mesh = gopNhom(mesh);     // gộp để giảm số lệnh vẽ
+      if (mesh.isGroup && !mesh.userData.gonSan) mesh = gopNhom(mesh);     // gộp để giảm số lệnh vẽ
       mesh.userData.obj = o;
       mesh.userData.page = f.page;               // để đánh mã số khỏi phải dò lại
       // Ở MẶT BẰNG 2D phải vẽ SAU tấm ảnh bản vẽ. Vật liệu tường đặt
@@ -6890,8 +6965,11 @@ function dungLuoi(f) {
     const a = worldXZ(f, o.u0, o.v0), b = worldXZ(f, o.u1, o.v1);
     if (o.type === 'box' || o.type === 'tra') {          // khối đặc: giữ hộp bao
       const t = (o.t || .22) / 2;
-      can.push({ x0: Math.min(a[0], b[0]) - t, x1: Math.max(a[0], b[0]) + t,
-                 z0: Math.min(a[1], b[1]) - t, z1: Math.max(a[1], b[1]) + t });
+      // khối đã xoay thì vùng chặn cũng phải xoay theo (hộp bao của khối sau khi xoay)
+      const cs = Math.abs(Math.cos(o.rot || 0)), sn = Math.abs(Math.sin(o.rot || 0));
+      const nx = Math.abs(b[0] - a[0]) / 2, nz = Math.abs(b[1] - a[1]) / 2;
+      const rx = nx * cs + nz * sn + t, rz = nx * sn + nz * cs + t, mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+      can.push({ x0: mx - rx, x1: mx + rx, z0: mz - rz, z1: mz + rz });
     } else themDoan(a, b, o.type === 'rail' ? .10 : (o.t || .22) / 2);
   }
   const chamDoan = (x, z) => {
