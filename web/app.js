@@ -666,9 +666,23 @@ function matMauKhoi(mau) {
 // rồi tới toạ độ (int16), pháp tuyến (int8 x4), chỉ số (uint16) của từng bộ phận.
 // Tải một lần khi gặp máy đầu tiên; chưa tải xong (hoặc mất mạng) thì vẽ máy đơn giản.
 const MBA500 = { hinh: null, tai: null, CAO: 9.69, DAI: 8.07, RONG: 5.44, bien: {} };
+// Mạng chập chờn có lúc lệnh tải treo hẳn, không báo lỗi: quá 6 giây thì huỷ và tải lại.
+async function taiFileLai(duong, lan = 6) {
+  for (let i = 1; ; i++) {
+    const huy = new AbortController(), hen = setTimeout(() => huy.abort(), 6000 * i);
+    try {
+      const r = await fetch(duong, { signal: huy.signal });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return await r.arrayBuffer();
+    } catch (e) {
+      if (i >= lan) throw e;
+      await new Promise(x => setTimeout(x, 1000));
+    } finally { clearTimeout(hen); }
+  }
+}
 function taiMBA500() {
   if (MBA500.tai) return;
-  MBA500.tai = fetch('./data/mba500.bin').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => {
+  MBA500.tai = taiFileLai('./data/mba500.bin?v=1').then(b => {
     const n = new DataView(b).getUint32(0, true);
     const ds = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n)));
     const theoMau = new Map();
