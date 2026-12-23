@@ -1831,6 +1831,17 @@ function matTuongCuaBien(f, x, z) {
   return { lech: day / 2 + .07, nx: nx, nz: nz };
 }
 
+// Đèn EXIT có ghi `tu` = [u, v]: chỗ người chạy TỪ ĐÓ tới (theo mũi tên trên bản vẽ).
+// Đèn phải nằm ở mặt tường / mặt cửa quay về phía đó thì họ mới nhìn thấy.
+function matTheoHuong(f, g, tu, x, z, goc, lui) {
+  const [tx, tz] = worldXZ(f, tu[0], tu[1]);
+  const nx = Math.sin(goc), nz = Math.cos(goc);
+  const ben = (tx - x) * nx + (tz - z) * nz >= 0 ? 1 : -1;
+  g.position.x = x + nx * ben * lui; g.position.z = z + nz * ben * lui;
+  g.rotation.y = goc + (ben < 0 ? Math.PI : 0);
+  g.userData.matTay = true;                  // đã biết mặt -> chinhBienExit không lật nữa
+}
+
 function makeExitSign() {
   const [canh, mat] = matExit();
   const w = 0.62, h = 0.24, d = 0.07;
@@ -1953,7 +1964,16 @@ function buildExits() {
     }
     g.position.set(x + (hai ? hai.nx * hai.lech : 0), y, z + (hai ? hai.nz * hai.lech : 0));
     g.rotation.y = goc;
-    g.scale.setScalar(state.exitScale);
+    if (it.tu && !doi && !mat) {
+      const m = cua || t;
+      if (cua || (t && t.d < 4)) matTheoHuong(f, g, it.tu, m.x, m.z, cua ? cua.ang : -Math.atan2(t.uz, t.ux), (t && t.d < 4 ? t.day : .22) / 2 + (cua ? .12 : .05));
+    }
+    if (it.treo && it.tu && !doi) {            // treo ngang lối đi hẹp, mặt quay về phía người đi tới
+      const [tx, tz] = worldXZ(f, it.tu[0], it.tu[1]);
+      g.position.x = wx; g.position.z = wz; g.rotation.y = Math.atan2(tx - wx, tz - wz);
+      g.userData.matTay = true;
+    }
+    g.scale.setScalar(it.treo ? Math.min(state.exitScale, 1.8) : state.exitScale);
     g.userData.exit = it;
     exitGroup.add(g); exitMeshes.push(g);
 
@@ -2066,7 +2086,9 @@ function applyVisibility() {
     // cao ngang đầu người.
     const coKyHieu = (typeof wk !== 'undefined' && wk.on)
       ? 0.26 * state.explode : state.mkScale;
-    const s = coKyHieu * (state.selected === it.id ? 1.9 : 1);
+    // Nút ấn vẽ sẵn đúng cỡ và tự nằm ở 1,4 m: thu theo cỡ bình thì nó tụt xuống chân tường.
+    const goc = loaiBinh(it) === 'NUTBAO' ? state.explode : coKyHieu;
+    const s = goc * (state.selected === it.id ? 1.9 : 1);
     m.scale.setScalar(s);
     if (m.userData.abc) {                        // bình ABC / CO₂ dùng vật liệu chung
       const V = m.userData.vl || vlABC();
@@ -2414,6 +2436,10 @@ function rebuildCustom() {
         }
         mesh.position.set(x, yd, z);
         mesh.rotation.y = goc;
+        if (o.tu && !o.rot) {
+          const m = cua || t;
+          if (cua || (t && t.d < 4)) matTheoHuong(f, mesh, o.tu, m.x, m.z, cua ? cua.ang : -Math.atan2(t.uz, t.ux), (t && t.d < 4 ? t.day : .22) / 2 + (cua ? .12 : .05));
+        }
         mesh.scale.setScalar(state.exitScale * (state.sel === 'c:' + o.id ? 1.3 : 1));
       } else if (o.type === 'san' || o.type === 'lo') {
         // gờ chạy vòng quanh miệng lỗ, bám đúng đa giác đã vẽ
@@ -2436,7 +2462,8 @@ function rebuildCustom() {
         // makeNutBao() tu nang minh len 1,4 m; o day dat lai nen phai cong vao,
         // neu khong nut se nam bet duoi san.
         mesh = makeNutBao(state.sel === 'c:' + o.id);
-        mesh.position.set(ax, y + (o.h || 1.4), az);
+        mesh.position.set(ax, y + (o.h || 1.4) * state.explode, az);
+        mesh.scale.setScalar(state.explode);
         mesh.rotation.y = (o.rot || 0);
         xoayNutBao(mesh, f, ax, az);            // áp lưng vào tường gần nhất
       } else if (o.type === 'hong' && (o.ngoai || HONG_NGOAI.has(o.id))) {
@@ -8915,6 +8942,36 @@ function batNgoiThu3(bat) {
 
 // ---- chẩn đoán hiệu năng: gõ IALY.thongKe() trong Console để xem số liệu
 window.IALY = {
+  // Kiem tra den EXIT va nut an cua mot cao trinh: cho dung that cach ky hieu tren ban ve bao xa,
+  // cach mat tuong / cua gan nhat bao nhieu, co chong len nhau khong.
+  denVaNut(page) {
+    const f = floorOf(page), ra = [];
+    // dang di bo: dem so cho dung di duoc (1-5 m phia truoc mat den) nhin thay den / nut
+    const thay = g => {
+      const L = wk.on && wk.f === f && wk.luoi; if (!L) return null;
+      const yM = floorY(f) + CAO_MAT * state.explode, p = g.getWorldPosition(new THREE.Vector3());
+      if (p.y < floorY(f) + .5) p.y += 1.4 * g.scale.y;
+      const n = new THREE.Vector3(Math.sin(g.rotation.y), 0, Math.cos(g.rotation.y)); p.addScaledVector(n, .1);
+      let co = 0, tong = 0;
+      for (const R of [1.2, 2, 3, 4.5]) for (let a = -60; a <= 60; a += 30) {
+        const q = g.rotation.y + a * Math.PI / 180, x = p.x + Math.sin(q) * R, z = p.z + Math.cos(q) * R;
+        const i = L.iOf(x), j = L.jOf(z); if (i < 0 || j < 0 || i >= L.nx || j >= L.nz || !L.o[i * L.nz + j]) continue;
+        tong++; const o = new THREE.Vector3(x, yM, z), h = p.clone().sub(o), kc = h.length();
+        const rc = new THREE.Raycaster(o, h.normalize(), 0, kc - .02);
+        if (!rc.intersectObject(wkTuong, true).length && !rc.intersectObject(massGroup, true).length) co++;
+      }
+      return co + '/' + tong;
+    };
+    const them = (loai, ten, g, u, v) => {
+      const [wx, wz] = worldXZ(f, u, v), p = g.position, t = tuongGanNhat(f, p.x, p.z), c = cuaGanNhat(f, p.x, p.z, 1);
+      ra.push({ loai, ten, u: +u.toFixed(1), v: +v.toFixed(1), x: +p.x.toFixed(2), z: +p.z.toFixed(2), cao: +(p.y - floorY(f)).toFixed(2),
+        lech: +Math.hypot(p.x - wx, p.z - wz).toFixed(2), huong: +g.rotation.y.toFixed(2), coVe: g.scale.x, thay: thay(g), tuong: t ? +t.d.toFixed(2) : null, cua: c ? c.cua.name : null });
+    };
+    exitMeshes.forEach(g => { const e = g.userData.exit; if (e.floor === page) { const m = editsOf(page).movExit[e.id]; them('EXIT', e.id, g, m ? m[0] : e.bx, m ? m[1] : e.by); } });
+    customMeshes.forEach(g => { const o = g.userData.obj; if (g.userData.page === page && (o.type === 'exit' || o.type === 'nutbao')) them(o.type === 'exit' ? 'EXIT' : 'NUT', o.name, g, o.u0, o.v0); });
+    markers.forEach(g => { const i = g.userData.item; if (i && i.floor === page && i.type === 'NUTBAO') { const m = editsOf(page).movItem[i.id]; them('NUT', i.id, g, m ? m[0] : i.bx, m ? m[1] : i.by); } });
+    return ra;
+  },
   // Kiem tra tung o cua tren cao trinh dang di bo: phia TREN cua co tuong khong?
   viSao(ten) {                 // vi sao o cua nay khong co lanh to
     const f = wk.f, y = floorY(f);
