@@ -1790,34 +1790,58 @@ function buildMassing(f) {
 let exitMeshes = [];
 const EXIT_H = 2.4;                    // cao độ lắp đèn (m)
 
-function exitTexture() {
+// Mặt biển vẽ đúng theo ký hiệu trên bản vẽ: '' chỉ chữ EXIT, 'thang' mũi tên lên
+// (đi thẳng qua cửa), 'trai' / 'phai' mũi tên ngang. Có mũi tên thì có hình người chạy.
+function exitTexture(kieu) {
   const c = document.createElement('canvas');
   c.width = 256; c.height = 96;
   const x = c.getContext('2d');
   x.fillStyle = '#0a7a3c'; x.fillRect(0, 0, 256, 96);
   x.strokeStyle = '#ffffff'; x.lineWidth = 5; x.strokeRect(6, 6, 244, 84);
-  // mũi tên
-  x.fillStyle = '#ffffff';
-  x.beginPath();
-  x.moveTo(34, 48); x.lineTo(70, 24); x.lineTo(70, 38); x.lineTo(96, 38);
-  x.lineTo(96, 58); x.lineTo(70, 58); x.lineTo(70, 72); x.closePath(); x.fill();
-  x.font = 'bold 54px sans-serif'; x.textBaseline = 'middle';
-  x.fillText('EXIT', 112, 50);
+  x.fillStyle = '#ffffff'; x.textBaseline = 'middle'; x.textAlign = 'center';
+  if (!kieu) { x.font = 'bold 62px sans-serif'; x.fillText('EXIT', 128, 51); }
+  else {
+    const trai = kieu === 'trai', cx = trai ? 42 : 214, cn = trai ? 94 : 162;
+    x.font = 'bold 48px sans-serif'; x.fillText('EXIT', trai ? 180 : 76, 51, 118);
+    // mũi tên: vẽ chỉ lên rồi xoay
+    x.save(); x.translate(cx, 48); x.rotate(trai ? -Math.PI / 2 : kieu === 'phai' ? Math.PI / 2 : 0);
+    x.beginPath(); x.moveTo(0, -30); x.lineTo(25, 2); x.lineTo(10, 2); x.lineTo(10, 29);
+    x.lineTo(-10, 29); x.lineTo(-10, 2); x.lineTo(-25, 2); x.closePath(); x.fill(); x.restore();
+    // người chạy, quay mặt về phía mũi tên
+    x.save(); x.translate(cn, 48); if (trai) x.scale(-1, 1);
+    x.beginPath(); x.arc(7, -24, 6.5, 0, 7); x.fill();
+    x.strokeStyle = '#ffffff'; x.lineCap = x.lineJoin = 'round';
+    const net = (w, ...p) => { x.lineWidth = w; x.beginPath(); p.forEach((q, k) => k ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); x.stroke(); };
+    net(10, [3, -10], [-3, 7]); net(6, [-3, 7], [9, 14], [6, 29]); net(6, [-4, 7], [-9, 18], [-20, 20]);
+    net(5, [3, -11], [13, -2], [20, -7]); net(5, [2, -11], [-10, -8], [-13, 2]); x.restore();
+  }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
-let MAT_EXIT = null;
-function matExit() {
-  if (!MAT_EXIT) {
-    const t = exitTexture();
-    MAT_EXIT = [
-      new THREE.MeshStandardMaterial({ color: 0x0a7a3c, roughness: .6 }),   // cạnh
-      new THREE.MeshStandardMaterial({ map: t, emissive: 0x0a7a3c, emissiveMap: t,
-        emissiveIntensity: 1.1, roughness: .5 })                            // hai mặt chữ
-    ];
+const MAT_EXIT = {};
+function matExit(kieu) {
+  if (!MAT_EXIT.canh) MAT_EXIT.canh = new THREE.MeshStandardMaterial({ color: 0x0a7a3c, roughness: .6 });
+  if (!MAT_EXIT['m' + kieu]) {
+    const t = exitTexture(kieu);
+    MAT_EXIT['m' + kieu] = new THREE.MeshStandardMaterial({ map: t, emissive: 0x0a7a3c, emissiveMap: t,
+      emissiveIntensity: 1.1, roughness: .5 });
   }
-  return MAT_EXIT;
+  return [MAT_EXIT.canh, MAT_EXIT['m' + kieu]];
+}
+// Mũi tên của đèn: `mt` = 'thang' hoặc [du, dv] là hướng chạy trên mặt bằng. Hai mặt biển
+// nhìn từ hai phía nên mũi tên mỗi mặt một bên; gọi lại mỗi khi biển bị xoay.
+function muiTenDen(g, mt) {
+  const h = g.children[0]; if (!h) return;
+  g.userData.mt = mt;
+  let a = '', b = '';
+  if (Array.isArray(mt)) {
+    const doc = mt[0] * Math.cos(g.rotation.y) - mt[1] * Math.sin(g.rotation.y);
+    if (Math.abs(doc) < .5) a = b = 'thang'; else { a = doc > 0 ? 'phai' : 'trai'; b = doc > 0 ? 'trai' : 'phai'; }
+  } else if (mt) a = b = mt;
+  g.userData.kieu = a;
+  const canh = matExit('')[0];
+  h.material = [canh, canh, canh, canh, matExit(a)[1], matExit(b)[1]];
 }
 
 
@@ -1843,7 +1867,7 @@ function matTheoHuong(f, g, tu, x, z, goc, lui) {
 }
 
 function makeExitSign() {
-  const [canh, mat] = matExit();
+  const [canh, mat] = matExit('');
   const w = 0.62, h = 0.24, d = 0.07;
   // thứ tự mặt của BoxGeometry: +x, -x, +y, -y, +z, -z
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d),
@@ -1857,12 +1881,13 @@ function makeExitSign() {
 }
 
 // Tìm bức tường gần nhất (bóc từ bản vẽ hoặc tự vẽ) để áp đèn vào.
-function tuongGanNhat(f, wx, wz) {
+function tuongGanNhat(f, wx, wz, doc) {     // doc = [du, dv]: chỉ lấy tường chạy dọc theo hướng này
   let tot = null;
   const xet = (ax, az, bx, bz, day, cao) => {
     const L = Math.hypot(bx - ax, bz - az);
     if (L < 1e-6) return;
     const ux = (bx - ax) / L, uz = (bz - az) / L;
+    if (doc && Math.abs(ux * doc[0] + uz * doc[1]) < .8) return;
     let t = (wx - ax) * ux + (wz - az) * uz;
     t = Math.max(0, Math.min(L, t));
     const px = ax + ux * t, pz = az + uz * t;
@@ -1919,6 +1944,39 @@ function cuaGanNhat(f, wx, wz, banKinh) {
   return tot;
 }
 
+// Khoảng trống từ (x, z) theo hướng (dx, dz) tới mặt tường gần nhất, xa nhất là `toi`.
+function hoTuong(f, x, z, dx, dz, toi) {
+  let m = toi;
+  const xet = (ax, az, bx, bz, day) => {
+    const ex = bx - ax, ez = bz - az, mau = dx * ez - dz * ex, L = Math.hypot(ex, ez);
+    if (L < 1e-6 || Math.abs(mau) < .3 * L) return;             // gần song song: chính là tường đang gắn
+    const t = ((ax - x) * ez - (az - z) * ex) / mau, k = ((ax - x) * dz - (az - z) * dx) / mau;
+    if (t > 0 && k > -.12 / L && k < 1 + .12 / L) m = Math.min(m, Math.max(0, t - day / 2));
+  };
+  const ed = editsOf(f.page);
+  (f.walls || []).forEach((r, i) => {
+    if (ed.delWall.indexOf(i) >= 0 || ed.toCab.indexOf(i) >= 0 || duoiLanCan(f, r)) return;
+    const ngang = (r[2] - r[0]) >= (r[3] - r[1]), day = (ngang ? r[3] - r[1] : r[2] - r[0]) * mpp();
+    const a = worldXZ(f, ngang ? r[0] : (r[0] + r[2]) / 2, ngang ? (r[1] + r[3]) / 2 : r[1]);
+    const b = worldXZ(f, ngang ? r[2] : (r[0] + r[2]) / 2, ngang ? (r[1] + r[3]) / 2 : r[3]);
+    xet(a[0], a[1], b[0], b[1], day);
+  });
+  for (const o of customOf(f.page)) if (o.type === 'wall') {
+    const a = worldXZ(f, o.u0, o.v0), b = worldXZ(f, o.u1, o.v1); xet(a[0], a[1], b[0], b[1], o.t || .22);
+  }
+  return m;
+}
+// Biển nằm sát góc thì tường bên ăn mất một đầu chữ: nhích ngang ra, chật quá thì thu nhỏ.
+function neGoc(f, g, nua) {
+  const tx = Math.cos(g.rotation.y), tz = -Math.sin(g.rotation.y), can = nua * g.scale.x + .05;
+  const nx = Math.sin(g.rotation.y) * .08, nz = Math.cos(g.rotation.y) * .08;
+  const P = hoTuong(f, g.position.x + nx, g.position.z + nz, tx, tz, 2 * can), T = hoTuong(f, g.position.x + nx, g.position.z + nz, -tx, -tz, 2 * can);
+  if (P >= can && T >= can) return;
+  let d = P < can ? -(can - P) : can - T;
+  if (P + T < 2 * can) { d = (P - T) / 2; g.scale.setScalar(Math.max(.9, g.scale.x * (P + T) / (2 * can))); }
+  g.position.x += tx * d; g.position.z += tz * d;
+}
+
 function buildExits() {
   exitMeshes.forEach(m => { exitGroup.remove(m); });
   exitMeshes = [];
@@ -1931,7 +1989,8 @@ function buildExits() {
     const doi = ed.movExit[it.id];
     const [wx, wz] = worldXZ(f, doi ? doi[0] : it.bx, doi ? doi[1] : it.by);
     const g = makeExitSign();
-    const t = tuongGanNhat(f, wx, wz);
+    const ngang = Array.isArray(it.mt) && !doi;    // mũi tên ngang: gắn lên tường dọc lối chạy, không treo nóc cửa
+    const t = tuongGanNhat(f, wx, wz, ngang ? it.mt : null);
     let x = wx, z = wz, goc;
     if (t && t.d < 4) {                       // gắn áp vào mặt tường
       const nx = -t.uz, nz = t.ux;            // pháp tuyến của tường
@@ -1945,7 +2004,7 @@ function buildExits() {
     }
     const storey = Math.max(1.2, floorHeight(f) * state.explode - MASS.slab);
     let y = floorY(f) + Math.min(EXIT_H * state.explode, storey - 0.4);
-    const cua = cuaGanNhat(f, wx, wz);          // ở gần cửa thì treo ngay trên cửa
+    const cua = ngang ? null : cuaGanNhat(f, wx, wz);          // ở gần cửa thì treo ngay trên cửa
     let hai = null;
     if (cua) {
       x = cua.x; z = cua.z; goc = cua.ang;
@@ -1974,7 +2033,8 @@ function buildExits() {
       g.userData.matTay = true;
     }
     g.scale.setScalar(it.treo ? Math.min(state.exitScale, 1.8) : state.exitScale);
-    g.userData.exit = it;
+    if (!mat && !doi) neGoc(f, g, .31);
+    g.userData.exit = it; muiTenDen(g, it.mt);
     exitGroup.add(g); exitMeshes.push(g);
 
   }
@@ -7314,6 +7374,7 @@ function chinhBienExit(f) {
       if (bi(g)) { g.position.copy(p0).addScaledVector(h, .6); }
     }
   }
+  nhom.forEach(g => { if (Array.isArray(g.userData.mt)) muiTenDen(g, g.userData.mt); });
 }
 
 function dungVachNet(f) {
@@ -8965,7 +9026,7 @@ window.IALY = {
     const them = (loai, ten, g, u, v) => {
       const [wx, wz] = worldXZ(f, u, v), p = g.position, t = tuongGanNhat(f, p.x, p.z), c = cuaGanNhat(f, p.x, p.z, 1);
       ra.push({ loai, ten, u: +u.toFixed(1), v: +v.toFixed(1), x: +p.x.toFixed(2), z: +p.z.toFixed(2), cao: +(p.y - floorY(f)).toFixed(2),
-        lech: +Math.hypot(p.x - wx, p.z - wz).toFixed(2), huong: +g.rotation.y.toFixed(2), coVe: g.scale.x, thay: thay(g), tuong: t ? +t.d.toFixed(2) : null, cua: c ? c.cua.name : null });
+        lech: +Math.hypot(p.x - wx, p.z - wz).toFixed(2), huong: +g.rotation.y.toFixed(2), coVe: g.scale.x, mt: JSON.stringify(g.userData.mt || ''), kieu: g.userData.kieu || '', thay: thay(g), tuong: t ? +t.d.toFixed(2) : null, cua: c ? c.cua.name : null });
     };
     exitMeshes.forEach(g => { const e = g.userData.exit; if (e.floor === page) { const m = editsOf(page).movExit[e.id]; them('EXIT', e.id, g, m ? m[0] : e.bx, m ? m[1] : e.by); } });
     customMeshes.forEach(g => { const o = g.userData.obj; if (g.userData.page === page && (o.type === 'exit' || o.type === 'nutbao')) them(o.type === 'exit' ? 'EXIT' : 'NUT', o.name, g, o.u0, o.v0); });
