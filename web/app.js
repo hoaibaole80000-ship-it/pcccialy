@@ -207,8 +207,74 @@ function floorY(f) {
 
 function worldXZ(f, bx, by) {
   if (f.georef === 'standalone') return [bx + 110, by - 40];        // công trình riêng, dời sang bên
-  const s = mpp();
-  return [bx * s, by * s];
+  const s = mpp(), l = lechXep(f);
+  return [(bx + l[0]) * s, (by + l[1]) * s];
+}
+// HIỆN CẢ TÒA NHÀ: mỗi bản vẽ tầng của Nhà PK có gốc toạ độ riêng, chồng thẳng lên nhau thì
+// lệch tới 7–8 m. Khi xem cả toà, dời từng tầng cho lõi thang máy trùng nhau (so với tầng 07).
+// Dữ liệu không đổi; bấm về một tầng, đi bộ hay thiết kế là thôi dời.
+const LECH_PK = { 15: [-6, -21], 16: [-14, -52], 17: [-7, -51.5], 18: [0, -20], 19: [-10, -38],
+                  20: [6.8, 1.9], 21: [14.2, 22.1], 22: [0, 0], 23: [.8, -9.8], 24: [.6, .8] };
+const KHONG_LECH = [0, 0];
+function lechXep(f) { return (state.xepKhu && LECH_PK[f.page]) || KHONG_LECH; }
+function datXepKhu(khu) {
+  khu = khu || null;
+  if ((state.xepKhu || null) === khu) return;
+  state.xepKhu = khu;
+  relayout(); buildExits();
+  const b = document.querySelector('#xepKhu'); if (b) b.classList.toggle('pri', !!khu);
+}
+// Còn đúng là đang xem cả toà không; không thì trả các tầng về chỗ cũ.
+function soatXepKhu() {
+  if (!state.xepKhu) return false;
+  const ds = [...state.visible].map(floorOf);
+  if (ds.length > 1 && state.mode !== 'design' && !state.plan && !(typeof wk !== 'undefined' && wk.on) &&
+      ds.every(f => khuNha(f) === state.xepKhu)) return false;
+  if (state.mode === 'design') { state.visible = new Set([state.activeFloor ?? ds[0].page]); syncFloorRows(); }
+  datXepKhu(null);
+  return true;
+}
+function thoiXepKhu() {                        // trước khi đi bộ / vẽ mặt bằng: về đúng một tầng
+  if (!state.xepKhu) return;
+  state.visible = new Set([activeFloorObj().page]);
+  syncFloorRows(); datXepKhu(null);
+}
+// Đường bao lồi của các bức tường trong một tầng (toạ độ mô hình).
+function vienTuong(f) {
+  const P = [], ed = editsOf(f.page);
+  (f.walls || []).forEach((w, i) => { if (ed.delWall.indexOf(i) < 0) P.push(worldXZ(f, w[0], w[1]), worldXZ(f, w[2], w[3])); });
+  for (const o of customOf(f.page)) if (o.type === 'wall') P.push(worldXZ(f, o.u0, o.v0), worldXZ(f, o.u1, o.v1));
+  P.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const nua = ds => { const H = [];
+    for (const q of ds) {
+      while (H.length > 1 && (H[H.length - 1][0] - H[H.length - 2][0]) * (q[1] - H[H.length - 2][1]) -
+             (H[H.length - 1][1] - H[H.length - 2][1]) * (q[0] - H[H.length - 2][0]) <= 0) H.pop();
+      H.push(q);
+    }
+    H.pop(); return H; };
+  return nua(P).concat(nua(P.slice().reverse()));
+}
+function hienCaToa(khu) {
+  const ds = state.data.floors.filter(f => khuNha(f) === khu).sort((a, b) => a.elevation - b.elevation);
+  state.khuMo = khu;
+  state.visible = new Set(ds.map(f => f.page));
+  if (!state.visible.has(state.activeFloor)) state.activeFloor = ds[0].page;
+  document.querySelectorAll('#floors .row').forEach(r => r.style.outline = '');
+  if (state.xepKhu === khu) applyVisibility(); else datXepKhu(khu);
+  syncFloorRows();
+  const box = new THREE.Box3();
+  customMeshes.forEach(m => { if (m.userData.obj.type === 'wall') box.expandByObject(m); });
+  if (box.isEmpty()) return;
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()), r = Math.max(s.x, s.y, s.z) * 1.22;
+  const lech = Math.hypot(s.x, s.z) / 2 + 5;                    // tên tầng đứng bên trái toà nhà
+  labels.forEach((l, i) => {
+    const f = floorMeshes[i].userData.floor;
+    if (!state.visible.has(f.page)) return;
+    l.position.set(c.x - .84 * lech, floorY(f) + 2.4, c.z - .55 * lech); l.renderOrder = 50;
+  });
+  controls.target.copy(c);
+  camera.position.set(c.x - r * .75, c.y + r * .55, c.z + r * 1.15);
+  controls.update();
 }
 
 function labelSprite(text, color = '#9aa7b4', px = 96) {
@@ -1537,7 +1603,8 @@ function buildMassing(f) {
 
   // ----- sàn: ưu tiên các tấm sàn người dùng khoanh; nếu không có thì lấy cả khung
   const lo = loSanCuaTang(f);
-  const tam = tamSanCuaTang(f);
+  let tam = tamSanCuaTang(f);
+  if (!tam.length && state.xepKhu && LECH_PK[f.page]) tam = [vienTuong(f)].filter(q => q.length > 2);  // sàn ôm theo nhà, không xoè cả tờ giấy
   if (tam.length) {
     for (const pts of tam) {
       const sh = new THREE.Shape();
@@ -2132,6 +2199,7 @@ function ganMaSo() {
 }
 
 function applyVisibility() {
+  if (soatXepKhu()) return;                    // relayout() bên trong đã gọi lại hàm này
   const q = state.query.trim().toUpperCase();
   for (const m of markers) {
     const it = m.userData.item;
@@ -2170,7 +2238,7 @@ function applyVisibility() {
     }
   });
   labels.forEach((l, i) => { l.visible = state.visible.has(floorMeshes[i].userData.floor.page); });
-  labels.forEach((l, i) => { l.visible = floorMeshes[i].visible; });
+  labels.forEach((l, i) => { l.visible = floorMeshes[i].visible || (!!state.xepKhu && state.visible.has(floorMeshes[i].userData.floor.page)); });
   exitMeshes.forEach(m => {
     m.visible = state.exitOn && state.visible.has(m.userData.exit.floor);
   });
@@ -2290,8 +2358,8 @@ function customOf(page) {
 }
 function baseFromWorld(f, x, z) {
   if (f.georef === 'standalone') return [x - 110, z + 40];
-  const s = mpp();
-  return [x / s, z / s];
+  const s = mpp(), l = lechXep(f);
+  return [x / s - l[0], z / s - l[1]];
 }
 
 
@@ -5352,6 +5420,7 @@ function resetChan(page) {
 }
 
 function focusFloor(page, top = false) {
+  soatXepKhu();
   resetChan(page);
   const m = floorMeshes.find(x => x.userData.floor.page === page);
   if (!m) return;
@@ -5415,6 +5484,16 @@ function renderSidebar() {
         mo(!dangMo);
       };
       oKhu[khu] = { dau, than, mo };
+      if (khu === 'Nhà PK') {
+        const ca = el('button', state.xepKhu === khu ? 'pri' : '', '🏢 Hiện cả ' + soCT + ' tầng cùng lúc');
+        ca.id = 'xepKhu'; ca.style.cssText = 'width:100%;margin:4px 0';
+        ca.onclick = () => {
+          if (wk.on) { hint('Đang đi bộ — thoát đi bộ rồi mới xem được cả tòa nhà'); setTimeout(() => hint(''), 2600); return; }
+          if (state.xepKhu !== khu) { hienCaToa(khu); return; }
+          const row = document.querySelector('#floors .row[data-page="' + state.activeFloor + '"]'); if (row) row.click();
+        };
+        than.appendChild(ca);
+      }
       fl.appendChild(dau); fl.appendChild(than);
       mo(khu === moSan);
     }
@@ -5442,7 +5521,11 @@ function renderSidebar() {
     eye.onclick = ev => {
       ev.stopPropagation();
       if (state.visible.has(f.page)) state.visible.delete(f.page); else state.visible.add(f.page);
-      syncFloorRows(); applyVisibility();
+      syncFloorRows();
+      // bật thêm tầng Nhà PK bằng nút mắt: cũng căn các tầng thẳng nhau
+      const ds = [...state.visible].map(floorOf);
+      if (!wk.on && !state.xepKhu && ds.length > 1 && ds.every(q => khuNha(q) === 'Nhà PK')) datXepKhu('Nhà PK');
+      else applyVisibility();
     };
     row.appendChild(eye);
     (chiaKhu ? oKhu[khuNha(f)].than : fl).appendChild(row);
@@ -5477,6 +5560,12 @@ function syncFloorRows() {
   });
 }
 
+function soDenSuCo() {
+  let n = 0;
+  for (const p of Object.keys(state.custom)) for (const o of state.custom[p]) if (o.type === 'emg') n++;
+  return n;
+}
+
 function renderSidebarCounts() {
   const shown = markers.filter(m => m.visible).length;
   const d = state.data;
@@ -5486,7 +5575,8 @@ function renderSidebarCounts() {
     `<div class="chip">Tổng<b>${d.items.length}</b></div>
      <div class="chip">Đang hiện<b>${shown}</b></div>
      <div class="chip">Cao trình<b>${d.floors.length}</b></div>
-     <div class="chip">Đèn EXIT<b>${((state.exitData && state.exitData.items) || []).length}</b></div>`;
+     <div class="chip">Đèn EXIT<b>${((state.exitData && state.exitData.items) || []).length}</b></div>${soDenSuCo() ? `
+     <div class="chip">Đèn sự cố<b>${soDenSuCo()}</b></div>` : ''}`;
 }
 
 function showInfo(it) {
@@ -6650,6 +6740,7 @@ function resize() {
 
 // ---- chế độ MẶT BẰNG 2D: khoá xoay, nhìn vuông góc từ trên xuống
 function matBang(bat) {
+  if (bat) thoiXepKhu();
   state.plan = bat;
   const f = activeFloorObj();
   const b = $('#d2d');
@@ -8277,6 +8368,7 @@ function dungThangDuoi(f) {
 
 function vaoDiBo() {
   const f = activeFloorObj();
+  thoiXepKhu();
   wk.f = f; wk.on = true;
   wk.luoi = dungLuoi(f); wk.daMo = false; wk.daMoRa = false; wk.soLanMo = 0;
   const fp = footprintWorld(f);
@@ -9135,6 +9227,17 @@ window.IALY = {
       ra.push({ thay, cheBoi, loai: 'BIEN', ten: h.userData.bienPhong, cua: g.userData.obj.name, x: +p.x.toFixed(2), z: +p.z.toFixed(2), cao: +(p.y - floorY(floorOf(page))).toFixed(2), huong: +Math.atan2(n.x, n.z).toFixed(2), rong: +(h.geometry.parameters.width * h.scale.x).toFixed(2), co: +h.scale.x.toFixed(2), exit: +gan.toFixed(2), diem: +(h.userData.diem || 0).toFixed(2), dai: +h.position.x.toFixed(2), ra: +h.position.z.toFixed(2) }); });
     return ra;
   },
+  // cho dung nhin thay den: thu lan luot [cach, goc], tra ve cho dau tien khong bi tuong che
+  thayTu(x, cao, z, huong, ds) {
+    const f = wk.f, y0 = floorY(f), p = new THREE.Vector3(x + Math.sin(huong) * .35, y0 + cao + .25, z + Math.cos(huong) * .35);
+    const vat = [wkTuong, massGroup].concat(customMeshes.filter(g => g.userData.page === f.page && g.userData.obj && g.userData.obj.type !== 'emg'));
+    for (const [R, g] of ds) {
+      const o = new THREE.Vector3(x + Math.sin(huong + g) * R, y0 + CAO_MAT * state.explode, z + Math.cos(huong + g) * R), h = p.clone().sub(o), kc = h.length();
+      const rc = new THREE.Raycaster(o, h.normalize(), 0, kc - .05);
+      if (!vat.some(v => rc.intersectObject(v, true).length)) return [R, g];
+    }
+    return null;
+  },
   denVaNut(page) {
     const f = floorOf(page), ra = [];
     // dang di bo: dem so cho dung di duoc (1-5 m phia truoc mat den) nhin thay den / nut
@@ -9159,7 +9262,7 @@ window.IALY = {
         lech: +Math.hypot(p.x - wx, p.z - wz).toFixed(2), huong: +g.rotation.y.toFixed(2), coVe: g.scale.x, mt: JSON.stringify(g.userData.mt || ''), kieu: g.userData.kieu || '', thay: thay(g), tuong: t ? +t.d.toFixed(2) : null, cua: c ? c.cua.name : null });
     };
     exitMeshes.forEach(g => { const e = g.userData.exit; if (e.floor === page) { const m = editsOf(page).movExit[e.id]; them('EXIT', e.id, g, m ? m[0] : e.bx, m ? m[1] : e.by); } });
-    customMeshes.forEach(g => { const o = g.userData.obj; if (g.userData.page === page && (o.type === 'exit' || o.type === 'nutbao')) them(o.type === 'exit' ? 'EXIT' : 'NUT', o.name, g, o.u0, o.v0); });
+    customMeshes.forEach(g => { const o = g.userData.obj; if (g.userData.page === page && (o.type === 'exit' || o.type === 'nutbao' || o.type === 'emg')) them(o.type === 'exit' ? 'EXIT' : o.type === 'emg' ? 'EMG' : 'NUT', o.name, g, o.u0, o.v0); });
     markers.forEach(g => { const i = g.userData.item; if (i && i.floor === page && i.type === 'NUTBAO') { const m = editsOf(page).movItem[i.id]; them('NUT', i.id, g, m ? m[0] : i.bx, m ? m[1] : i.by); } });
     return ra;
   },
