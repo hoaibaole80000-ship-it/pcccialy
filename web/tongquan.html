@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tổng quan bình chữa cháy — 2 nhà máy Ialy</title>
+<style>
+  :root{color-scheme:dark;--nen:#0e1116;--the:#161b22;--the2:#1c232c;--vien:#2b3441;--chu:#e6edf3;--phu:#9aa7b4;
+    --mr:#338ced;--nm:#e76624;--dat:#0aac23;--khong:#dc3c3d;--chua:#5b6775;--luoi:#28313c}
+  @media print{:root{color-scheme:light;--nen:#fff;--the:#fff;--the2:#f5f6f8;--vien:#cfd4da;--chu:#191919;--phu:#555;
+    --mr:#257de0;--nm:#f47230;--chua:#b9c0c8;--luoi:#e4e7ea}}
+  *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{margin:0;background:var(--nen);color:var(--chu);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+  main{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-size:21px;margin:0}h2{font-size:14.5px;margin:0 0 2px;font-weight:600}
+  .phu{color:var(--phu);font-size:12.5px}
+  .dau{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+  button,.nut{font:inherit;font-size:13px;color:var(--chu);background:var(--the2);border:1px solid var(--vien);border-radius:7px;padding:7px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+  button:hover,.nut:hover{border-color:var(--phu)}button:disabled{opacity:.35;cursor:default}
+  button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--mr);outline-offset:2px}
+  .loc{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:16px 0}
+  .loc>div{display:flex;align-items:center}
+  .doan button{border-radius:0;margin-left:-1px}.doan button:first-child{border-radius:7px 0 0 7px}.doan button:last-child{border-radius:0 7px 7px 0}
+  .doan button.on{background:#243c57;border-color:#3f6a97}
+  #thang{min-width:128px;text-align:center;font-weight:600}
+  .the{background:var(--the);border:1px solid var(--vien);border-radius:10px;padding:14px 16px;min-width:0}
+  .luoi{display:grid;gap:12px;margin-bottom:12px}
+  .so{grid-template-columns:repeat(5,1fr)}.hai{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+  .so b{display:block;font-size:28px;line-height:1.2;font-weight:600}
+  .dauNM{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.dauNM b{font-size:26px;font-weight:600;margin-left:auto}
+  .cham{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+  .thanh{display:flex;gap:2px;height:8px;margin:10px 0 8px}.thanh i{border-radius:4px;min-width:4px}
+  .chuThich{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--phu);margin:6px 0 10px}
+  .chuThich span{display:inline-flex;align-items:center;gap:6px}
+  .loai{display:grid;grid-template-columns:104px 1fr;gap:4px 10px;align-items:center;margin-bottom:12px}
+  .loai .ten{grid-row:span 2}.loai.mot .ten{grid-row:auto}
+  .thanhNgang{display:flex;align-items:center;gap:7px;height:16px}
+  .thanhNgang i{height:14px;border-radius:0 4px 4px 0;min-width:2px}.thanhNgang:hover i,.cot:hover i{filter:brightness(1.18)}
+  .bieu{position:relative;height:190px;margin:6px 0 0 38px}
+  .bieu .vach{position:absolute;left:0;right:0;border-top:1px solid var(--luoi)}
+  .bieu .vach span{position:absolute;right:100%;margin-right:7px;top:-9px;font-size:11.5px;color:var(--phu)}
+  .cots{position:absolute;inset:0 0 24px;display:grid;grid-template-columns:repeat(12,1fr)}
+  .cot{position:relative;display:flex;gap:2px;justify-content:center;align-items:flex-end;cursor:pointer;border-radius:6px 6px 0 0}
+  .cot.on{background:#ffffff0d}.cot i{width:34%;max-width:20px;border-radius:4px 4px 0 0}
+  .cot em{position:absolute;top:100%;left:0;right:0;text-align:center;font-style:normal;font-size:11.5px;color:var(--phu);padding-top:4px}
+  .cot.on em{color:var(--chu);font-weight:700}.cot.sau{cursor:default}.cot.sau em{opacity:.5}
+  .cuon{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+  th{color:var(--phu);font-weight:500;font-size:12px;text-align:right;padding:7px 8px;border-bottom:1px solid var(--vien);white-space:nowrap}
+  td{padding:6px 8px;border-bottom:1px solid var(--luoi);text-align:right}th:first-child,td:first-child,.trai,.trai td,.trai th{text-align:left}
+  tr.nm td{font-weight:600;background:var(--the2)}tr.con td:first-child{padding-left:40px;color:var(--phu)}tr.khu td:first-child{padding-left:18px}
+  tr.khu button{all:unset;cursor:pointer}tr.khu button:focus-visible{outline:2px solid var(--mr)}
+  td.loi{font-weight:700}td.khong0{color:var(--phu)}
+  a{color:#6ab0ff}@media print{a{color:inherit;text-decoration:none}}
+  .bao{border:1px solid #6b5518;background:#2a220e;color:#f0d08a;border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:13px}
+  #meo{position:fixed;z-index:9;pointer-events:none;background:#05080c;color:#e6edf3;border:1px solid #3b4654;border-radius:8px;padding:8px 11px;font-size:12.5px;display:none;max-width:260px}
+  #meo div{display:flex;gap:7px;align-items:center;white-space:nowrap}#meo u{width:12px;height:3px;border-radius:2px;flex:none}
+  @media(max-width:760px){.so{grid-template-columns:repeat(2,1fr)}.so>:first-child{grid-column:1/-1}main{padding:14px 10px 30px}.loai{grid-template-columns:84px 1fr}}
+  @media print{.loc,.anIn,#meo{display:none!important}main{max-width:none;padding:0}.the{break-inside:avoid}.the.dai{break-inside:auto}tr{break-inside:avoid}.cot.on{background:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="dau"><div><h1>Tổng quan bình chữa cháy</h1><div class="phu" id="capNhat">Đang tải dữ liệu hai nhà máy…</div></div>
+    <a class="nut anIn" href="./">← Về sơ đồ 3D</a></div>
+  <div class="loc">
+    <div><button id="lui" aria-label="Tháng trước">◀</button><span id="thang"></span><button id="toi" aria-label="Tháng sau">▶</button></div>
+    <div class="doan" id="chon"><button data-c="tat">Cả hai nhà máy</button><button data-c="mr">Ialy mở rộng</button><button data-c="nm">Nhà máy Ialy</button></div>
+    <button id="in">🖨 In / PDF</button>
+  </div>
+  <div id="noi"></div>
+</main>
+<div id="meo" role="status"></div>
+<script src="config.js"></script>
+<script>
+'use strict';
+// Bang tong quan hai nha may. CHI DOC du lieu, dem dung theo cach cua app.js
+// (dsPhuongTien, kqThang): sua cach dem ben do thi sua ca o day.
+const NM = {
+  mr: { ten: 'Ialy mở rộng', duong: 'data/', kho: 'ialy', doc: 'ialy-mo-rong' },
+  nm: { ten: 'Nhà máy Ialy', duong: 'data/ialy/', kho: 'ialy.nm', doc: 'ialy-nha-may' }
+};
+const LOAI = [['bot', 'Bột ABC'], ['co2', 'CO₂ xách tay'], ['xe', 'CO₂ xe đẩy'], ['fm', 'Khí FM-200']];
+const NHOM = l => (l === 'CO224' ? 'xe' : /^CO2/.test(l) ? 'co2' : /^fm200$/i.test(l) ? 'fm' : 'bot');
+const TEN = Object.fromEntries(LOAI);
+const TT = [['dat', 'Đạt', '✔'], ['khong', 'Không đạt', '✖'], ['chua', 'Chưa kiểm tra', '○']];
+const VT = { ABC8: 'BỘT', CO25: 'CO2', CO224: 'CO2', CO2: 'CO2', FM200: 'FM200', fm200: 'FM200' };
+const KHU = ['Cửa nhận nước', 'Nhà PK', 'Gian biến áp', 'Gian máy', 'Trạm 500kV', 'Công trình phụ trợ'];
+const khuNha = f => { const t = f.name.toUpperCase();
+  return t.includes('TRẠM 500KV') ? KHU[4] : t.startsWith('CNN') || t.includes('CỬA NHẬN NƯỚC') ? KHU[0] : t.includes('NHÀ PK') ? KHU[1]
+    : t.includes('GIAN BIẾN ÁP') ? KHU[2] : t.includes('GIAN MÁY') || t.includes('SÀN ') ? KHU[3] : KHU[5]; };
+const KHONG_DAT = /không|khong|hỏng|hư|thất\s*bại|mất\s*áp|ko\b|k\.?\s*đ/i;
+const gon = s => String(s || '').replace(/\s+/g, ''), hai = n => String(n).padStart(2, '0');
+const nay = new Date(), $ = s => document.querySelector(s);
+const S = { nam: nay.getFullYear(), thang: nay.getMonth() + 1, chon: 'tat', mo: new Set(), het: false };
+let DL = null, API = {};
+
+function el(the, lop, ...con) {                  // moi chu deu qua textContent
+  const e = document.createElement(the); if (lop) e.className = lop;
+  for (const c of con.flat()) if (c != null) e.append(c); return e;
+}
+const cham = m => { const i = el('i', 'cham'); i.style.background = 'var(--' + m + ')'; return i; };
+const doc = (u, macDinh) => fetch(u).then(r => (r.ok ? r.json() : macDinh)).catch(() => macDinh);
+async function may(q) {                          // Supabase tra toi da 1000 dong mot lan -> doc theo trang
+  const c = window.IALY_CLOUD || {}, ra = [];
+  for (let i = 0; ; i += 1000) {
+    const r = await fetch(c.url.replace(/\/$/, '') + '/rest/v1/ialy_thiet_ke?' + q + '&order=doc&limit=1000&offset=' + i,
+      { headers: { apikey: c.key, Authorization: 'Bearer ' + c.key } });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json(); ra.push(...d); if (d.length < 1000) return ra;
+  }
+}
+const kho = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+
+async function nap(ma) {
+  const N = NM[ma], v = '?v=' + Date.now(); let loi = false;
+  const [plant, phieu, ve, kt] = await Promise.all([doc(N.duong + 'plant.json' + v, null), doc(N.duong + 'ketqua.json' + v, {}),
+    may('doc=eq.' + N.doc + '&select=doc,du_lieu').catch(() => { loi = true; return []; }),
+    may('doc=like.' + encodeURIComponent(N.doc + '@kt:') + '*&select=doc,du_lieu').catch(() => { loi = true; return []; })]);
+  if (!plant) throw new Error('Không tải được danh sách bình của ' + N.ten);
+  let b = ve[0] && ve[0].du_lieu;
+  if (!b) b = kho(N.kho + '.custom') ? { custom: kho(N.kho + '.custom'), edits: kho(N.kho + '.edits') } : await doc(N.duong + 'custom.json' + v, {});
+  const custom = b.custom || {}, edits = b.edits || {}, du = {};
+  for (const r of kt) { const m = r.doc.slice(N.doc.length + 4).match(/^(\d{4}-\d{2}):(.+)$/); if (m) (du[m[1]] = du[m[1]] || {})[m[2]] = r.du_lieu; }
+  for (const c of kho(N.kho + '.kt.cho') || []) (du[c.thang] = du[c.thang] || {})[c.khoa] = c.v;
+  const ds = [], tang = new Map(plant.floors.map(f => [f.page, f]));
+  const them = (khoa, f, loai, ky) => ds.push({ ma, khoa, f, loai: NHOM(loai), ky, the: ((edits[f.page] || {}).the || {})[khoa] || {} });
+  for (const it of plant.items) {
+    const f = tang.get(it.floor), e = f && edits[f.page] || {};
+    if (!f || (e.delItem || []).includes(it.id)) continue;
+    const l = (e.loaiItem || {})[it.id] || it.type;
+    if (l !== 'NUTBAO' && l !== 'HONG') them('i:' + it.id, f, l, it.ky || it.ma || VT[l] + '-' + it.id);
+  }
+  for (const f of plant.floors) { const dem = {};
+    for (const o of custom[f.page] || []) {
+      if (o.type !== 'bin' && o.type !== 'fm200') continue;
+      const n = dem[o.type] = (dem[o.type] || 0) + 1, l = o.type === 'bin' ? o.binh || 'ABC8' : 'fm200';
+      them('c:' + o.id, f, l, o.ky || o.ma || VT[l] + ' (vẽ thêm) ' + hai(f.page + 1) + '-' + hai(n));
+    } }
+  return { ma, ds, du, phieu: phieu || {}, loi };
+}
+
+function ketQua(p, nam, t) {
+  const sau = nam * 100 + t - (nay.getFullYear() * 100 + nay.getMonth() + 1);
+  if (sau > 0) return { tt: 'sau' };
+  const D = DL[p.ma], d = p.the, namNay = nam === nay.getFullYear();
+  let tay = (((d.nam || {})[nam] || {}).hang || [])[t - 1];
+  if (!tay && d.hang && d.hang[t - 1] && String(d.hang[t - 1].ngay || '').endsWith('/' + nam)) tay = d.hang[t - 1];
+  tay = tay || {};
+  const k = (D.du[nam + '-' + hai(t)] || {})[p.khoa];
+  const cu = Object.keys(API).length && Object.keys(API).every(x => /^\d{1,2}$/.test(x));
+  const vb = (((cu ? (namNay ? API : {}) : API[nam]) || {})[t] || {})[gon(p.ky)];
+  const tu = (k && k.kq ? k : null) || (vb && /^\d{2}\/\d{2}\/\d{4}$/.test(vb.ngay || '') ? vb : null) || (namNay ? (D.phieu[p.khoa] || {})[t] : null) || {};
+  const r = { ngay: tay.ngay || tu.ngay || '', kq: tay.kq || tu.kq || '', nguoi: tay.nguoi || tu.nguoi || '' };
+  r.tt = !r.kq && !r.ngay ? 'chua' : KHONG_DAT.test(r.kq) ? 'khong' : 'dat';
+  if (r.tt === 'chua' && sau === 0 && nay.getDate() < 20) r.tt = 'sau';      // dot kiem tra lam tu khoang ngay 20
+  return r;
+}
+function dem(ds, nam, t) {
+  const g = { tong: ds.length, dat: 0, khong: 0, chua: 0, sau: 0, ngay: '', bot: 0, co2: 0, xe: 0, fm: 0 };
+  const so = n => n.split('/').reverse().join('');
+  for (const p of ds) { const r = ketQua(p, nam, t); g[r.tt]++; g[p.loai]++; if (r.ngay && so(r.ngay) > so(g.ngay)) g.ngay = r.ngay; }
+  g.kt = g.dat + g.khong; g.pc = g.tong ? Math.floor(g.kt * 100 / g.tong) : 0; return g;
+}
+
+function meo(e, tieu, dong) {
+  e.tabIndex = 0; e.setAttribute('aria-label', tieu + ': ' + dong.map(d => d[1] + ' ' + d[2]).join(', '));
+  const M = $('#meo'), hien = (x, y) => {
+    M.replaceChildren(el('div', 'phu', tieu), ...dong.map(([m, so, chu]) => { const u = el('u'); u.style.background = 'var(--' + m + ')'; return el('div', '', u, el('b', '', String(so)), chu); }));
+    M.style.display = 'block'; const r = M.getBoundingClientRect();
+    M.style.left = Math.max(6, Math.min(x + 14, innerWidth - r.width - 8)) + 'px'; M.style.top = Math.max(6, y - r.height - 12) + 'px'; };
+  e.onpointermove = v => hien(v.clientX, v.clientY); e.onfocus = () => { const r = e.getBoundingClientRect(); hien(r.left, r.top); };
+  e.onpointerleave = e.onblur = () => { M.style.display = 'none'; };
+}
+const chuThich = ds => el('div', 'chuThich', ds.map(m => el('span', '', cham(m), NM[m].ten)));
+
+function ve() {
+  const { nam, thang } = S, mas = ['mr', 'nm'].filter(m => S.chon === 'tat' || S.chon === m);
+  const cuoi = nam * 100 + thang >= nay.getFullYear() * 100 + nay.getMonth() + 1;
+  $('#thang').textContent = 'Tháng ' + thang + '/' + nam; $('#toi').disabled = cuoi;
+  document.querySelectorAll('#chon button').forEach(b => { b.classList.toggle('on', b.dataset.c === S.chon); b.setAttribute('aria-pressed', b.dataset.c === S.chon); });
+  if (!DL) return;
+  const noi = $('#noi'), ra = [], ds = mas.flatMap(m => DL[m].ds), T = dem(ds, nam, thang), G = {};
+  for (const m of mas) G[m] = dem(DL[m].ds, nam, thang);
+  if (mas.some(m => DL[m].loi)) ra.push(el('div', 'bao', '⚠ Không kết nối được đám mây, số liệu dưới đây có thể chưa đủ. Kiểm tra mạng rồi tải lại trang.'));
+  if (T.sau) ra.push(el('div', 'bao', '⏳ ' + T.sau + ' bình chưa tới đợt kiểm tra tháng ' + thang + ' (làm từ khoảng ngày 20), không tính là chưa kiểm tra.'));
+
+  // cac con so
+  const o = (chu, so, phu) => el('div', 'the', el('span', 'phu', chu), el('b', '', String(so)), el('span', 'phu', phu));
+  const chia = k => mas.map(m => NM[m].ten.replace('Nhà máy ', '') + ' ' + G[m][k]).join(' · ');
+  ra.push(el('div', 'luoi so', o('Tổng số bình', T.tong, chia('tong')), o('Đã kiểm tra', T.pc + '%', T.kt + ' / ' + T.tong + ' bình'),
+    o('✔ Đạt', T.dat, chia('dat')), o('✖ Không đạt', T.khong, chia('khong')), o('○ Chưa kiểm tra', T.chua, chia('chua'))));
+
+  // the tung nha may
+  ra.push(el('div', 'luoi hai', mas.map(m => {
+    const g = G[m], thanh = el('div', 'thanh');
+    for (const [k, chu] of [...TT, ['sau', 'Chưa tới đợt']]) if (g[k]) { const i = el('i'); i.style.cssText = 'flex:' + g[k] + ' 0 0;background:var(--' + (k === 'sau' ? 'luoi' : k) + ')'; meo(i, NM[m].ten, [[k === 'sau' ? 'luoi' : k, g[k], chu]]); thanh.append(i); }
+    const mo = el('a', 'anIn', 'Mở sơ đồ →'); mo.href = './'; mo.onclick = () => { try { localStorage.setItem('ialy.nhamay', m); } catch (e) { } };
+    return el('section', 'the', el('div', 'dauNM', cham(m), el('h2', '', NM[m].ten), el('b', '', String(g.tong)), el('span', 'phu', 'bình')), thanh,
+      el('div', 'chuThich', TT.map(([k, chu, dau]) => el('span', '', cham(k), dau + ' ' + chu + ' ' + g[k]))),
+      el('div', 'dau', el('span', 'phu', g.ngay ? 'Lần kiểm tra gần nhất trong tháng: ' + g.ngay : g.kt ? 'Kết quả tháng này chưa ghi ngày kiểm tra' : 'Tháng này chưa có kết quả'), mo)); })));
+
+  // theo loai + 12 thang
+  const max = Math.max(1, ...mas.flatMap(m => LOAI.map(([k]) => G[m][k])));
+  const loai = el('section', 'the', el('h2', '', 'Số bình theo loại'), mas.length > 1 ? chuThich(mas) : el('div', 'chuThich', NM[mas[0]].ten),
+    LOAI.map(([k, chu]) => el('div', 'loai' + (mas.length < 2 ? ' mot' : ''), el('span', 'ten', chu), mas.map(m => {
+      const i = el('i'); i.style.cssText = 'background:var(--' + m + ');width:calc((100% - 44px)*' + G[m][k] / max + ')' + (G[m][k] ? '' : ';min-width:0');
+      const d = el('div', 'thanhNgang', i, el('span', '', String(G[m][k]))); meo(d, chu, [[m, G[m][k], NM[m].ten]]); return d; }))));
+  const cots = el('div', 'cots');
+  for (let t = 1; t <= 12; t++) {
+    const g = mas.map(m => dem(DL[m].ds, nam, t)), sau = nam * 100 + t > nay.getFullYear() * 100 + nay.getMonth() + 1;
+    const c = el('div', 'cot' + (t === thang ? ' on' : '') + (sau ? ' sau' : ''), g.map((x, n) => { const i = el('i'); i.style.cssText = 'height:' + x.pc + '%;background:var(--' + mas[n] + ')'; return i; }), el('em', '', 'T' + t));
+    if (!sau) { meo(c, 'Tháng ' + t + '/' + nam, g.map((x, n) => [mas[n], x.pc + '%', NM[mas[n]].ten + ' (' + x.kt + '/' + x.tong + ')']));
+      c.setAttribute('role', 'button'); c.onclick = () => { S.thang = t; $('#meo').style.display = 'none'; ve(); }; c.onkeydown = e => { if (e.key === 'Enter') c.onclick(); }; }
+    cots.append(c);
+  }
+  const bieu = el('div', 'bieu', [0, 50, 100].map(v => { const h = el('div', 'vach', el('span', '', v + '%')); h.style.bottom = 'calc(24px + (100% - 24px)*' + v / 100 + ')'; return h; }), cots);
+  ra.push(el('div', 'luoi hai', loai, el('section', 'the', el('h2', '', 'Tỉ lệ bình đã kiểm tra từng tháng, năm ' + nam),
+    mas.length > 1 ? chuThich(mas) : el('div', 'chuThich', NM[mas[0]].ten), bieu, el('div', 'phu anIn', 'Bấm vào một tháng để xem tháng đó.'))));
+
+  // bang theo khu vuc
+  const cot = g => [g.tong, ...LOAI.map(([k]) => g[k]), g.kt, g.khong, g.chua].map((v, i) => el('td', i && !v ? 'khong0' : i === 6 && v ? 'loi' : '', i && !v ? '–' : String(v)));
+  const than = el('tbody');
+  for (const m of mas) {
+    than.append(el('tr', 'nm', el('td', '', cham(m), ' ' + NM[m].ten), cot(G[m])));
+    const tang = new Map(); for (const p of DL[m].ds) (tang.get(p.f) || tang.set(p.f, []).get(p.f)).push(p);
+    const dsT = [...tang].sort((a, b) => b[0].elevation - a[0].elevation);
+    const dong = (f, d, lop) => el('tr', lop, el('td', '', f.name), cot(dem(d, nam, thang)));
+    if (m === 'mr') { for (const [f, d] of dsT) than.append(dong(f, d, 'khu')); continue; }
+    for (const k of KHU) {
+      const x = dsT.filter(([f]) => khuNha(f) === k); if (!x.length) continue;
+      const mo = S.mo.has(k), b = el('button', '', (mo ? '▾ ' : '▸ ') + k + ' (' + x.length + (k === KHU[5] ? ' nơi)' : ' tầng / khu)'));
+      b.setAttribute('aria-expanded', mo); b.onclick = () => { mo ? S.mo.delete(k) : S.mo.add(k); ve(); };
+      than.append(el('tr', 'khu', el('td', '', b), cot(dem(x.flatMap(y => y[1]), nam, thang))));
+      if (mo) for (const [f, d] of x) than.append(dong(f, d, 'con'));
+    }
+  }
+  if (mas.length > 1) than.append(el('tr', 'nm', el('td', '', 'Cả hai nhà máy'), cot(T)));
+  ra.push(el('section', 'the dai', el('h2', '', 'Chi tiết theo khu vực, tháng ' + thang + '/' + nam),
+    el('div', 'cuon', el('table', '', el('thead', '', el('tr', '', ['Khu vực / cao trình', 'Tổng', ...LOAI.map(l => l[1]), 'Đã kiểm tra', 'Không đạt', 'Chưa'].map(c => el('th', '', c)))), than))));
+
+  // binh can xu ly
+  const can = ds.map(p => [p, ketQua(p, nam, thang)]).filter(x => x[1].tt === 'khong' || x[1].tt === 'chua').sort((a, b) => (a[1].tt === 'khong' ? 0 : 1) - (b[1].tt === 'khong' ? 0 : 1));
+  const hien = S.het ? can : can.slice(0, 20), hop = el('section', 'the dai', el('h2', '', 'Bình cần xử lý' + (can.length ? ' (' + can.length + ')' : '')));
+  hop.style.marginTop = '12px';
+  if (!can.length) hop.append(el('div', 'phu', T.kt === T.tong ? '✔ Không có. Tất cả bình đã kiểm tra và đạt.' : 'Chưa có bình nào không đạt.'));
+  else {
+    hop.append(el('div', 'cuon', el('table', '', el('thead', '', el('tr', 'trai', ['Ký mã hiệu', 'Loại', 'Nhà máy', 'Vị trí', 'Tình trạng'].map(c => el('th', '', c)))),
+      el('tbody', '', hien.map(([p, r]) => { const a = el('a', '', p.ky); a.href = './?tb=' + p.ma + '~' + encodeURIComponent(p.khoa);
+        return el('tr', 'trai', el('td', '', a), el('td', '', TEN[p.loai]), el('td', '', NM[p.ma].ten), el('td', '', p.f.name), el('td', '', r.tt === 'khong' ? '✖ ' + r.kq + (r.ngay ? ' (' + r.ngay + ')' : '') : '○ Chưa kiểm tra')); })))));
+    if (can.length > hien.length) { const b = el('button', 'anIn', 'Xem cả ' + can.length + ' bình'); b.style.marginTop = '10px'; b.onclick = () => { S.het = true; ve(); }; hop.append(b); }
+  }
+  ra.push(hop); noi.replaceChildren(...ra);
+}
+
+async function tai() {
+  try {
+    const api = doc('/api/kiemtra', {}).then(d => { API = d && typeof d === 'object' ? d : {}; });
+    const [mr, nm] = await Promise.all([nap('mr'), nap('nm')]);
+    await Promise.race([api, new Promise(r => setTimeout(r, 6000))]);
+    DL = { mr, nm }; const n = new Date();
+    $('#capNhat').textContent = 'Nhà máy thủy điện Ialy và Ialy mở rộng · số liệu lúc ' + hai(n.getHours()) + ':' + hai(n.getMinutes()) + ' ngày ' + hai(n.getDate()) + '/' + hai(n.getMonth() + 1) + '/' + n.getFullYear();
+    ve(); api.then(ve);                          // bang Excel tren Drive ve cham thi ve lai
+  } catch (e) { if (!DL) $('#capNhat').textContent = '⚠ ' + e.message + '. Kiểm tra mạng rồi tải lại trang.'; }
+}
+$('#lui').onclick = () => { if (--S.thang < 1) { S.thang = 12; S.nam--; } ve(); };
+$('#toi').onclick = () => { if (++S.thang > 12) { S.thang = 1; S.nam++; } ve(); };
+document.querySelectorAll('#chon button').forEach(b => b.onclick = () => { S.chon = b.dataset.c; ve(); });
+$('#in').onclick = () => print();
+ve(); tai();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tai(); });
+</script>
+</body>
+</html>
