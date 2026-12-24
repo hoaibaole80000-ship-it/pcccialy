@@ -10420,27 +10420,29 @@ function mbDungNet(f) {
 // thiết bị bấm được ngay trên ký hiệu của bản vẽ. Toạ độ lúc này là điểm giấy (842 × 595,5).
 // mb2d.json: t = phép quy đổi mô hình -> giấy; vt = [x, y trên giấy, u, v lúc gắn] của từng thiết bị.
 const MB_BAN = '1', TO = { dl: null, anh: new Map() };
+// Mạng chậm quá 5 giây thì vẽ tạm kiểu cũ cho dùng được, tải xong tự đổi sang tờ sơ đồ.
+const mbQuaLau = tu => { const con = 5000 - (performance.now() - tu); if (con <= 0) return true; setTimeout(() => { if (MB.on && MB.hinh && MB.hinh.giay && !MB.hinh.to) { MB.page = null; mbVe(); } }, con + 30); return false; };
 function mbTaiTo(f) {                           // trả về: tờ đã sẵn sàng / null = đang tải / false = không có, vẽ kiểu cũ
   if (TO.dl === null) {
-    TO.dl = undefined;
-    fetch(duongDL('mb2d.json?v=' + MB_BAN)).then(r => r.ok ? r.json() : false).catch(() => false).then(d => { TO.dl = d; if (!d) MB.page = null; mbVe(); });
+    TO.dl = undefined; TO.tu = performance.now();
+    fetch(duongDL('mb2d.json?v=' + MB_BAN)).then(r => r.ok ? r.json() : false).catch(() => false).then(d => { TO.dl = d; MB.page = null; mbVe(); });
   }
-  if (TO.dl === undefined) return null;
+  if (TO.dl === undefined) return mbQuaLau(TO.tu) ? false : null;
   const q = TO.dl && TO.dl[f.page]; if (!q) return false;
   let a = TO.anh.get(f.page);
   if (!a) {
-    TO.anh.set(f.page, a = { q, tt: 'cho' });
+    TO.anh.set(f.page, a = { q, tt: 'cho', tu: performance.now() });
     const im = a.im = new Image();
     im.onload = () => {
       a.nho = document.createElement('canvas'); a.nho.width = im.naturalWidth / 2; a.nho.height = im.naturalHeight / 2;   // bản nhỏ để vẽ nhanh khi nhìn cả tờ
       const c = a.nho.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, 0, 0, a.nho.width, a.nho.height);
-      a.tt = 'xong'; mbVe();
+      a.tt = 'xong'; if (MB.hinhPage === f.page && MB.hinh && !MB.hinh.to) MB.page = null; mbVe();
     };
     im.onerror = () => { a.tt = 'hong'; MB.page = null; mbVe(); };
     im.src = duongDL('mb2d/' + String(f.page).padStart(2, '0') + '.webp?v=' + MB_BAN);
     for (const [k, v] of TO.anh) if (TO.anh.size > 3 && k !== f.page && v.tt === 'xong') TO.anh.delete(k);
   }
-  return a.tt === 'xong' ? a : a.tt === 'cho' ? null : false;
+  return a.tt === 'xong' ? a : a.tt === 'cho' && !mbQuaLau(a.tu) ? null : false;
 }
 function mbDungTo(f, to) {                      // vị trí từng thiết bị trên tờ giấy
   const H = { to, giay: true, phu: [], hop: [8, 8, 834, 588], xoa: [] }, q = to && to.q, daVe = new Set();
