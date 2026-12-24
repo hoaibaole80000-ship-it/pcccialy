@@ -6446,9 +6446,13 @@ function ktApi(duong, opt = {}) {
 // Nap ket qua kiem tra cua nam hien tai va nam truoc
 async function ktNap() {
   try {
-    const r = await ktApi('ialy_thiet_ke?doc=like.' + encodeURIComponent(ktTien()) + '*&select=doc,du_lieu');
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const rows = await r.json();
+    const rows = [];
+    for (;;) {                                     // máy chủ chỉ trả tối đa 1000 dòng mỗi lượt
+      const r = await ktApi('ialy_thiet_ke?doc=like.' + encodeURIComponent(ktTien()) + '*&select=doc,du_lieu&order=doc&limit=1000&offset=' + rows.length);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const them = await r.json(); rows.push(...them);
+      if (them.length < 1000) break;
+    }
     const du = {};
     for (const row of rows) {
       const m = row.doc.slice(ktTien().length).match(/^(\d{4}-\d{2}):(.+)$/);
@@ -9491,7 +9495,7 @@ function batNgoiThu3(bat) {
 
 
 // ---- chẩn đoán hiệu năng: gõ IALY.thongKe() trong Console để xem số liệu
-window.IALY = {
+window.IALY = { MB,
   // Kiem tra den EXIT va nut an cua mot cao trinh: cho dung that cach ky hieu tren ban ve bao xa,
   // cach mat tuong / cua gan nhat bao nhieu, co chong len nhau khong.
   bienPhong(page) {
@@ -10334,8 +10338,8 @@ if (btnWalk3) btnWalk3.onclick = function () {
 
 
 // ===========================================================================
-// BẢN MẶT BẰNG 2D: cho máy quá cũ hoặc không có đồ hoạ 3D. Vẽ bằng canvas thường, từng cao
-// trình một, đọc cùng dữ liệu với bản 3D. Vẫn xem được vị trí bình, mở thẻ, tìm kiếm và cập
+// BẢN MẶT BẰNG 2D: cho máy quá cũ hoặc không có đồ hoạ 3D. Nền là tờ sơ đồ PCCC gốc của từng
+// cao trình (không tải được tờ sơ đồ thì tự vẽ nét từ mô hình), đọc cùng dữ liệu với bản 3D. Vẫn xem được vị trí bình, mở thẻ, tìm kiếm và cập
 // nhật kiểm tra hằng tháng. Tự mở khi máy không chạy được 3D; máy khác thì bấm nút để mở.
 // ===========================================================================
 const MB_MAU = { nen: '#e9edf1', san: '#ffffff', tuong: '#3c4650', manh: '#8d99a5', chu: '#1d2731',
@@ -10412,6 +10416,85 @@ function mbDungNet(f) {
   return H;
 }
 
+// ---- Tờ sơ đồ: nền là đúng bản vẽ trong bộ "Sơ đồ chỉ dẫn thoát nạn và bố trí phương tiện PCCC&CNCH",
+// thiết bị bấm được ngay trên ký hiệu của bản vẽ. Toạ độ lúc này là điểm giấy (842 × 595,5).
+// mb2d.json: t = phép quy đổi mô hình -> giấy; vt = [x, y trên giấy, u, v lúc gắn] của từng thiết bị.
+const MB_BAN = '1', TO = { dl: null, anh: new Map() };
+function mbTaiTo(f) {                           // trả về: tờ đã sẵn sàng / null = đang tải / false = không có, vẽ kiểu cũ
+  if (TO.dl === null) {
+    TO.dl = undefined;
+    fetch(duongDL('mb2d.json?v=' + MB_BAN)).then(r => r.ok ? r.json() : false).catch(() => false).then(d => { TO.dl = d; if (!d) MB.page = null; mbVe(); });
+  }
+  if (TO.dl === undefined) return null;
+  const q = TO.dl && TO.dl[f.page]; if (!q) return false;
+  let a = TO.anh.get(f.page);
+  if (!a) {
+    TO.anh.set(f.page, a = { q, tt: 'cho' });
+    const im = a.im = new Image();
+    im.onload = () => {
+      a.nho = document.createElement('canvas'); a.nho.width = im.naturalWidth / 2; a.nho.height = im.naturalHeight / 2;   // bản nhỏ để vẽ nhanh khi nhìn cả tờ
+      const c = a.nho.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, 0, 0, a.nho.width, a.nho.height);
+      a.tt = 'xong'; mbVe();
+    };
+    im.onerror = () => { a.tt = 'hong'; MB.page = null; mbVe(); };
+    im.src = duongDL('mb2d/' + String(f.page).padStart(2, '0') + '.webp?v=' + MB_BAN);
+    for (const [k, v] of TO.anh) if (TO.anh.size > 3 && k !== f.page && v.tt === 'xong') TO.anh.delete(k);
+  }
+  return a.tt === 'xong' ? a : a.tt === 'cho' ? null : false;
+}
+function mbDungTo(f, to) {                      // vị trí từng thiết bị trên tờ giấy
+  const H = { to, giay: true, phu: [], hop: [8, 8, 834, 588], xoa: [] }, q = to && to.q, daVe = new Set();
+  H.tb = MB.ds().filter(p => p.f.page === f.page).map(p => {
+    if (!q) return { p, x: 0, z: 0 };
+    const [u, v] = p.it ? viTriBinh(p.it) : [(p.obj.u0 + p.obj.u1) / 2, (p.obj.v0 + p.obj.v1) / 2], s = q.vt[p.khoa], t = q.t;
+    if (s && Math.abs(s[2] - u) < .6 && Math.abs(s[3] - v) < .6) { daVe.add(p.khoa); return { p, x: s[0], z: s[1] }; }
+    return { p, x: t[0] * u + t[1] * v + t[2], z: t[3] * u + t[4] * v + t[5], ve: true };       // thêm mới hoặc đã dời: tự vẽ ký hiệu
+  });
+  if (q) for (const k in q.vt) if (!daVe.has(k)) H.xoa.push(q.vt[k]);                            // đã xoá / dời đi: che ký hiệu cũ
+  return H;
+}
+function mbVeKyHieuTo(c, x, y, k, loai) {       // ký hiệu theo đúng phần CHÚ DẪN của sơ đồ
+  const s = 4.3 * k, tg = (r, dy) => { c.beginPath(); c.moveTo(x, y - r + dy); c.lineTo(x + r, y + r * .75 + dy); c.lineTo(x - r, y + r * .75 + dy); c.closePath(); };
+  c.lineWidth = Math.max(1, .7 * k); c.strokeStyle = '#000';
+  if (/nutbao/i.test(loai)) { c.fillStyle = '#cc1f26'; tg(s, 0); c.fill(); return; }
+  if (/hong/i.test(loai)) {
+    c.strokeStyle = c.fillStyle = '#e8110f'; c.beginPath(); c.arc(x, y, s * .85, 0, 7); c.save(); c.fillStyle = '#fff'; c.fill(); c.restore(); c.stroke();
+    c.beginPath(); c.arc(x, y, s * .85, 0, Math.PI); c.fill(); return;
+  }
+  if (/fm200/i.test(loai)) { c.fillStyle = '#ee7575'; c.fillRect(x - s * .45, y - s, s * .9, s * 2); c.strokeRect(x - s * .45, y - s, s * .9, s * 2); return; }
+  c.fillStyle = '#fff'; tg(s, 0); c.fill(); c.stroke(); c.fillStyle = '#d3161c';
+  if (/^(CO2|MT)/i.test(loai)) { tg(s * .42, s * .14); c.fill(); } else c.fillRect(x - s * .32, y - s * .05, s * .64, s * .6);
+}
+function mbVeTo(c, d, w, h, f) {
+  const H = MB.hinh, k = MB.k, X = x => (x - MB.x) * k + w / 2, Y = z => (z - MB.z) * k + h / 2, q = H.to.q, tim = !!state.query.trim();
+  c.setTransform(d, 0, 0, d, 0, 0); c.fillStyle = '#c9d0d7'; c.fillRect(0, 0, w, h);
+  c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+  c.drawImage(k * d < 2.2 ? H.to.nho : H.to.im, X(0), Y(0), q.w * k, q.h * k);
+  c.fillStyle = '#fff'; for (const v of H.xoa) { c.beginPath(); c.arc(X(v[0]), Y(v[1]), 5 * k, 0, 7); c.fill(); }
+  // bảng tiến độ kiểm tra tháng đang xem, đặt vào khung tên của tờ
+  const [x0, y0, x1, y1] = q.k, dem = { dat: 0, khong: 0, chua: 0, sau: 0 };
+  H.tb.forEach(t => { if (LA_BINH(t.p.loai)) dem[mbTrang(t.p)]++; });
+  const cao = (y1 - y0) / 4.6, co = Math.min(cao * .72, 11.5), chu = (s, x, y, dam, mau) => { c.fillStyle = mau || '#111'; c.font = (dam ? '700 ' : '') + co * k + 'px Arial,"Segoe UI",sans-serif'; c.fillText(s, X(x), Y(y)); };
+  c.textAlign = 'center'; c.textBaseline = 'middle'; chu('KIỂM TRA BÌNH THÁNG ' + MB.thang + '/' + MB.nam, (x0 + x1) / 2, y0 + cao * .85, true);
+  c.textAlign = 'left';
+  [['dat', 'Đạt'], ['khong', 'Không đạt'], ['chua', dem.chua || !dem.sau ? 'Chưa kiểm tra' : 'Chưa tới kỳ kiểm tra']].forEach(([m, ten], i) => {
+    const y = y0 + cao * (1.95 + i), n = m === 'chua' ? dem.chua + dem.sau : dem[m];
+    mbDau(c, X(x0 + 34), Y(y), co * .42 * k, m); chu(ten, x0 + 46, y); c.textAlign = 'right'; chu(n + ' bình', x1 - 34, y, true); c.textAlign = 'left';
+  });
+  // thiết bị: ký hiệu đã có sẵn trên bản vẽ, chỉ thêm dấu tình trạng, vòng chọn và vòng tìm kiếm
+  MB.r = 4.6 * k; MB.cham = [];
+  const ds = H.tb.filter(t => !t.p.it || state.typeOn.has(t.p.loai));
+  c.fillStyle = '#ffffffd0'; for (const t of H.tb) if (!t.ve && !ds.includes(t)) { c.beginPath(); c.arc(X(t.x), Y(t.z), 5 * k, 0, 7); c.fill(); }
+  for (const t of ds) {
+    const x = X(t.x), y = Y(t.z); if (x < -30 || y < -30 || x > w + 30 || y > h + 30) continue;
+    if (t.ve) mbVeKyHieuTo(c, x, y, k, t.p.loai);
+    if (tim && mbHop(t.p)) { c.strokeStyle = '#ffb300'; c.lineWidth = Math.max(2.5, k); c.beginPath(); c.arc(x, y, Math.max(8, 6 * k), 0, 7); c.stroke(); }
+    if (MB.chon === t.p.khoa) { c.fillStyle = '#1f6feb30'; c.strokeStyle = '#1f6feb'; c.lineWidth = Math.max(2.5, .8 * k); c.beginPath(); c.arc(x, y, Math.max(9, 7 * k), 0, 7); c.fill(); c.stroke(); }
+    MB.cham.push({ x, y, r: MB.r, ds: [t.p] });
+  }
+  for (const t of ds) mbDau(c, X(t.x) + 3.3 * k, Y(t.z) - 3.6 * k, Math.max(3, Math.min(9, 1.9 * k)), mbTrang(t.p));
+}
+
 // Chữ ngắn ghi trong ký hiệu: số thứ tự bình theo sơ đồ.
 function mbSo(p) {
   if (p.loai === 'hong' || p.loai === 'HONG') return 'H';
@@ -10443,7 +10526,8 @@ function mbKyHieu(c, x, y, r, p, mo) {
 }
 function mbDau(c, x, y, r, tt) {               // chấm nhỏ ở góc: đã đạt / không đạt / chưa kiểm tra
   if (!MB_MAU[tt]) return;
-  c.fillStyle = MB_MAU[tt]; c.strokeStyle = '#fff'; c.lineWidth = 1.2; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.stroke();
+  c.fillStyle = MB_MAU[tt]; c.strokeStyle = '#fff'; c.lineWidth = r < 3.6 ? .7 : 1.2; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.stroke();
+  if (r < 3.6) return;                         // nhìn xa: chỉ còn chấm màu
   c.lineWidth = Math.max(1.2, r * .34); c.beginPath();
   if (tt === 'dat') { c.moveTo(x - r * .45, y); c.lineTo(x - r * .1, y + r * .38); c.lineTo(x + r * .5, y - r * .38); }
   else if (tt === 'khong') { c.moveTo(x - r * .4, y - r * .4); c.lineTo(x + r * .4, y + r * .4); c.moveTo(x + r * .4, y - r * .4); c.lineTo(x - r * .4, y + r * .4); }
@@ -10477,10 +10561,21 @@ function mbVeNgay() {
   const doi = !MB.hinh;
   if (doi || MB.hinhPage !== f.page) {
     MB.dsNho = null; MB.api = kqApiNam(MB.nam);
-    MB.hinh = mbDungNet(f); MB.hinhPage = f.page; mbThanh(f);
+    const to = mbTaiTo(f);
+    MB.hinh = to === false ? mbDungNet(f) : mbDungTo(f, to); MB.hinhPage = f.page; MB.goc.classList.toggle('to', !!MB.hinh.giay); mbThanh(f);
   }
   if (MB.page !== f.page) { MB.page = f.page; MB.tay = false; mbVua(); }
-  const H = MB.hinh, c = cv.getContext('2d'), k = MB.k, px = 1 / k;
+  const c = cv.getContext('2d');
+  if (MB.hinh.giay && !MB.hinh.to) {
+    c.setTransform(d, 0, 0, d, 0, 0); c.fillStyle = '#c9d0d7'; c.fillRect(0, 0, w, h); MB.cham = [];
+    c.fillStyle = '#3c4650'; c.font = '15px "Segoe UI",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Đang tải sơ đồ…', w / 2, h / 2); return;
+  }
+  if (MB.dua) {                                  // đưa thiết bị vừa chọn vào giữa màn hình
+    const q = MB.hinh.tb.find(t => t.p.khoa === MB.dua); MB.dua = null;
+    if (q) { MB.k = Math.max(MB.k, MB.hinh.giay ? 3.2 : 16); MB.x = q.x + (MB.w > 760 ? 195 / MB.k : 0); MB.z = q.z; MB.tay = true; }   // lệch sang trái cho thẻ khỏi che
+  }
+  if (MB.hinh.giay) { mbVeTo(c, d, w, h, f); return; }
+  const H = MB.hinh, k = MB.k, px = 1 / k;
   c.setTransform(d, 0, 0, d, 0, 0); c.fillStyle = MB_MAU.nen; c.fillRect(0, 0, w, h);
   c.setTransform(d * k, 0, 0, d * k, d * (w / 2 - MB.x * k), d * (h / 2 - MB.z * k));
   c.fillStyle = MB_MAU.san; c.fill(H.san); c.fillStyle = '#dfe4e9'; c.fill(H.lo); c.strokeStyle = MB_MAU.manh; c.lineWidth = px; c.setLineDash([4 * px, 3 * px]); c.stroke(H.lo); c.setLineDash([]);
@@ -10533,11 +10628,16 @@ function mbVeNgay() {
 }
 function mbVua() {
   const [x0, z0, x1, z1] = MB.hinh.hop, tren = MB.goc.querySelector('.mbTren').offsetHeight + 24, duoi = MB.goc.querySelector('.mbChu').offsetHeight + 28;
+  if (MB.hinh.giay) {
+    const cao = MB.h - tren - 10, le = MB.w > 760 ? 58 : 0;      // chừa cột nút phóng to
+    MB.k = Math.max(.2, Math.min((MB.w - 12 - le) / (x1 - x0), cao / (z1 - z0)));
+    MB.x = (x0 + x1) / 2 + le / 2 / MB.k; MB.z = (z0 + z1) / 2 - (tren - 10) / 2 / MB.k; return;
+  }
   MB.k = Math.max(.5, Math.min((MB.w - 90) / Math.max(4, x1 - x0), (MB.h - tren - duoi) / Math.max(4, z1 - z0), 60));
   MB.x = (x0 + x1) / 2; MB.z = (z0 + z1) / 2 - (tren - duoi) / 2 / MB.k;
 }
 function mbPhong(ti, x = MB.w / 2, y = MB.h / 2) {
-  const k = Math.max(.5, Math.min(160, MB.k * ti)), gx = MB.x + (x - MB.w / 2) / MB.k, gz = MB.z + (y - MB.h / 2) / MB.k;
+  const g = MB.hinh && MB.hinh.giay, k = Math.max(g ? .2 : .5, Math.min(g ? 14 : 160, MB.k * ti)), gx = MB.x + (x - MB.w / 2) / MB.k, gz = MB.z + (y - MB.h / 2) / MB.k;
   MB.k = k; MB.x = gx - (x - MB.w / 2) / k; MB.z = gz - (y - MB.h / 2) / k; MB.tay = true; mbDongDs(); mbXin();
 }
 
@@ -10577,7 +10677,7 @@ function moTheThietBi(p) {                      // mở thẻ kiểm tra mà kh�
 function mbToi(p, dua = true) {                 // tới đúng cao trình, đúng chỗ của thiết bị rồi mở thẻ
   MB.chon = p.khoa;
   if (state.activeFloor !== p.f.page) mbTang(p.f.page);
-  if (dua) { mbVeNgay(); const [x, z] = viTriThietBi(p); MB.k = Math.max(MB.k, 16); MB.x = x + (MB.w > 760 ? 195 / MB.k : 0); MB.z = z; MB.tay = true; }   // lệch sang trái cho thẻ khỏi che
+  if (dua) MB.dua = p.khoa;
   moTheThietBi(p); mbXin();
 }
 function mbTang(page) {
@@ -10593,9 +10693,9 @@ function mbTao() {
     '<div class="mbLy"></div><div class="mbDs"></div><div class="mbNut"><button data-p="1.4" title="Phóng to">＋</button><button data-p="0.714" title="Thu nhỏ">－</button><button data-p="0" title="Vừa màn hình">⤢</button></div>' +
     '<div class="mbChu"></div>');
   g.id = 'mb2d'; view.prepend(g); MB.cv = g.querySelector('canvas');
-  const cham = (m, t) => '<span><i style="background:' + m + '"></i>' + t + '</span>';
-  g.querySelector('.mbChu').innerHTML = Object.entries(state.data.types).filter(([, t]) => !/nút/i.test(t.label)).map(([l, t]) => cham(mbMau(l), esc(t.label.replace(/ chữa cháy xách tay| \(.*\)/g, '')))).join('') +
-    '<span><i class="v" style="background:#b3261e"></i>Họng nước</span><span><i class="v" style="background:#e0a030"></i>Nút ấn</span><span><i class="v" style="background:#0b7a3b;width:16px"></i>EXIT</span><span><i class="t"></i>Đèn sự cố</span>' +
+  const cham = (m, t, k) => '<span' + (k ? ' class="k"' : '') + '><i style="background:' + m + '"></i>' + t + '</span>';
+  g.querySelector('.mbChu').innerHTML = Object.entries(state.data.types).filter(([, t]) => !/nút/i.test(t.label)).map(([l, t]) => cham(mbMau(l), esc(t.label.replace(/ chữa cháy xách tay| \(.*\)/g, '')), 1)).join('') +
+    '<span class="k"><i class="v" style="background:#b3261e"></i>Họng nước</span><span class="k"><i class="v" style="background:#e0a030"></i>Nút ấn</span><span class="k"><i class="v" style="background:#0b7a3b;width:16px"></i>EXIT</span><span class="k"><i class="t"></i>Đèn sự cố</span>' +
     '<span>Chấm ở góc bình:</span>' + cham(MB_MAU.dat, 'đạt') + cham(MB_MAU.khong, 'không đạt') + cham(MB_MAU.chua, 'chưa kiểm tra');
   if (LY_DO_2D === 'may') {
     setTimeout(() => { g.querySelector('.mbLy').style.display = 'none'; }, 9000);
@@ -10613,7 +10713,7 @@ function mbTao() {
   const cv = MB.cv, ngon = new Map(); let di = 0, cu = 0;
   const xy = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const cach = () => { const [a, b] = [...ngon.values()]; return [Math.hypot(a[0] - b[0], a[1] - b[1]), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
-  cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch (er) { } if (!ngon.size) di = 0; ngon.set(e.pointerId, xy(e)); if (ngon.size === 2) { cu = cach(); di = 99; } });
+  cv.addEventListener('pointerdown', e => { MB.ngon = e.pointerType === 'touch'; try { cv.setPointerCapture(e.pointerId); } catch (er) { } if (!ngon.size) di = 0; ngon.set(e.pointerId, xy(e)); if (ngon.size === 2) { cu = cach(); di = 99; } });
   cv.addEventListener('pointermove', e => {
     const q = xy(e), t = ngon.get(e.pointerId);
     if (!t) { const o = mbTim(q[0], q[1]); cv.style.cursor = o ? 'pointer' : 'grab'; mbChuThich(o, q); return; }
@@ -10628,6 +10728,12 @@ function mbTao() {
   addEventListener('resize', mbXin);
 }
 function mbTim(x, y) {
+  if (MB.hinh && MB.hinh.giay) {                 // trên tờ sơ đồ: lấy ký hiệu gần nhất; ngón tay che nhiều ký hiệu thì đưa danh sách
+    const g = (MB.cham || []).map(t => [Math.hypot(t.x - x, t.y - y), t]).filter(t => t[0] < Math.max(MB.ngon ? 15 : 10, MB.r)).sort((a, b) => a[0] - b[0]);
+    if (!g.length) return null;
+    const gan = MB.ngon ? g.filter(t => t[0] < Math.max(g[0][0] + 6, 11)) : g.filter(t => t[0] - g[0][0] < 1.2 && MB.r < 9);
+    return gan.length > 1 ? { ...g[0][1], ds: gan.map(t => t[1].ds[0]) } : g[0][1];
+  }
   let tot = null, xa = Math.max(16, MB.r * 1.25);
   for (const t of MB.cham || []) { const d = Math.hypot(t.x - x, t.y - y); if (d < Math.max(xa, t.ds.length > 1 ? t.r : 0)) { xa = d; tot = t; } }
   return tot;
