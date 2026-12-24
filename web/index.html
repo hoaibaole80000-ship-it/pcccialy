@@ -2,6 +2,14 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<script>
+// Mới mở app thì vào trang Tổng quan trước. Đã bấm vào sơ đồ (?sodo), hoặc mở bằng liên kết từng bình (?tb=…),
+// ?kiemtra thì vào thẳng; trong cùng một thẻ trình duyệt, tải lại hay đổi nhà máy vẫn ở nguyên sơ đồ.
+try {
+  if (!location.search && !sessionStorage.getItem('ialy.vaoSoDo')) location.replace('tongquan.html');
+  else { sessionStorage.setItem('ialy.vaoSoDo', '1'); if (location.search === '?sodo') history.replaceState(null, '', location.pathname); }
+} catch (e) { }
+</script>
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sơ đồ chỉ dẫn thoát nạn và bố trí phương tiện PCCC & CNCH VHIALY </title>

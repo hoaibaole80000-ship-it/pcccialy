@@ -62,7 +62,7 @@
 <body>
 <main>
   <div class="dau"><div><h1>Tổng quan bình chữa cháy</h1><div class="phu" id="capNhat">Đang tải dữ liệu hai nhà máy…</div></div>
-    <a class="nut anIn" href="./">← Về sơ đồ 3D</a></div>
+    <a class="nut anIn" href="./?sodo">Vào sơ đồ 3D →</a></div>
   <div class="loc">
     <div><button id="lui" aria-label="Tháng trước">◀</button><span id="thang"></span><button id="toi" aria-label="Tháng sau">▶</button></div>
     <div class="doan" id="chon"><button data-c="tat">Cả hai nhà máy</button><button data-c="mr">Ialy mở rộng</button><button data-c="nm">Nhà máy Ialy</button></div>
@@ -195,7 +195,7 @@ function ve() {
   ra.push(el('div', 'luoi hai', mas.map(m => {
     const g = G[m], thanh = el('div', 'thanh');
     for (const [k, chu] of [...TT, ['sau', 'Chưa tới đợt']]) if (g[k]) { const i = el('i'); i.style.cssText = 'flex:' + g[k] + ' 0 0;background:var(--' + (k === 'sau' ? 'luoi' : k) + ')'; meo(i, NM[m].ten, [[k === 'sau' ? 'luoi' : k, g[k], chu]]); thanh.append(i); }
-    const mo = el('a', 'anIn', 'Mở sơ đồ →'); mo.href = './'; mo.onclick = () => { try { localStorage.setItem('ialy.nhamay', m); } catch (e) { } };
+    const mo = el('a', 'anIn', 'Mở sơ đồ →'); mo.href = './?sodo'; mo.onclick = () => { try { localStorage.setItem('ialy.nhamay', m); } catch (e) { } };
     return el('section', 'the', el('div', 'dauNM', cham(m), el('h2', '', NM[m].ten), el('b', '', String(g.tong)), el('span', 'phu', 'bình')), thanh,
       el('div', 'chuThich', TT.map(([k, chu, dau]) => el('span', '', cham(k), dau + ' ' + chu + ' ' + g[k]))),
       el('div', 'dau', el('span', 'phu', g.ngay ? 'Lần kiểm tra gần nhất trong tháng: ' + g.ngay : g.kt ? 'Kết quả tháng này chưa ghi ngày kiểm tra' : 'Tháng này chưa có kết quả'), mo)); })));
