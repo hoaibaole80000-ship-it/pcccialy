@@ -6,7 +6,10 @@
 // Mới mở app thì vào trang Tổng quan trước. Đã bấm vào sơ đồ (?sodo), hoặc mở bằng liên kết từng bình (?tb=…),
 // ?kiemtra thì vào thẳng; trong cùng một thẻ trình duyệt, tải lại hay đổi nhà máy vẫn ở nguyên sơ đồ.
 try {
-  if (!location.search && !sessionStorage.getItem('ialy.vaoSoDo')) location.replace('tongquan.html');
+  if (!location.search && !sessionStorage.getItem('ialy.vaoSoDo')) {
+    const h = document.documentElement.style; h.background = '#0e1116'; h.visibility = 'hidden'; setTimeout(() => { h.visibility = ''; }, 6000);   // khỏi nháy hình; không chuyển được trang thì hiện sơ đồ
+    location.replace('tongquan.html');
+  }
   else { sessionStorage.setItem('ialy.vaoSoDo', '1'); if (location.search === '?sodo') history.replaceState(null, '', location.pathname); }
 } catch (e) { }
 </script>
