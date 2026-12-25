@@ -10419,7 +10419,7 @@ function mbDungNet(f) {
 // ---- Tờ sơ đồ: nền là đúng bản vẽ trong bộ "Sơ đồ chỉ dẫn thoát nạn và bố trí phương tiện PCCC&CNCH",
 // thiết bị bấm được ngay trên ký hiệu của bản vẽ. Toạ độ lúc này là điểm giấy (842 × 595,5).
 // mb2d.json: t = phép quy đổi mô hình -> giấy; vt = [x, y trên giấy, u, v lúc gắn] của từng thiết bị.
-const MB_BAN = '1', TO = { dl: null, anh: new Map() };
+const MB_BAN = '2', TO = { dl: null, anh: new Map() };
 // Mạng chậm quá 5 giây thì vẽ tạm kiểu cũ cho dùng được, tải xong tự đổi sang tờ sơ đồ.
 const mbQuaLau = tu => { const con = 5000 - (performance.now() - tu); if (con <= 0) return true; setTimeout(() => { if (MB.on && MB.hinh && MB.hinh.giay && !MB.hinh.to) { MB.page = null; mbVe(); } }, con + 30); return false; };
 function mbTaiTo(f) {                           // trả về: tờ đã sẵn sàng / null = đang tải / false = không có, vẽ kiểu cũ
